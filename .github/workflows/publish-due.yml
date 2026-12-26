@@ -1,0 +1,61 @@
+name: Publish due posts
+
+# A post with a publishDate appears only with an image built after that moment.
+# This workflow looks for posts that are due but missing on the live website and
+# builds the image again from main, independent of merges and of the outcome
+# figures. fruehlux picks the new image up like any other.
+#
+# Several runs a day, because GitHub starts scheduled runs late or drops some;
+# the first one shortly after midnight in Germany (23:12 UTC). Without a missing
+# post a run ends after the check. A post missing for more than 18 hours fails the
+# run, so that the owner is notified.
+
+on:
+  schedule:
+    - cron: "12 2,5,8,11,14,17,20,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-due
+
+jobs:
+  check:
+    name: Look for missing posts
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      missing: ${{ steps.due.outputs.missing }}
+      overdue: ${{ steps.due.outputs.overdue }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare due posts with the live website
+        id: due
+        run: python3 tools/check_due.py
+
+  image:
+    name: Build again
+    needs: check
+    if: needs.check.outputs.missing == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/image.yml
+
+  overdue:
+    name: Report an overdue post
+    needs: [check, image]
+    if: always() && needs.check.outputs.overdue == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail, so that the owner is notified
+        run: |
+          echo "::error::A post is missing for more than 18 hours. The image was built again; check 'Update images' in fruehlux."
+          exit 1
