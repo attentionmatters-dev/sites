@@ -9,7 +9,7 @@ translationKey: "privacy"
 
 *This is a translation for convenience. The German version ([Datenschutzerklärung](/de/datenschutz/)) is legally binding.*
 
-Last updated: 22 December 2026
+Last updated: 27 December 2026
 
 ## 1. Controller
 
@@ -23,7 +23,7 @@ I have not appointed a data protection officer, as there is no obligation to do 
 
 ## 2. In short
 
-- These websites set **no cookies** (exception: one technically necessary cookie in the chat on wuffchat.de, section 6) and use no advertising and no social media plugins. On attentionmatters.dev I count page views and clicks on contact links with a tool I run myself, without cookies and without passing data to third parties (section 7).
+- These websites set **no cookies** (exception: one technically necessary cookie in the chat on wuffchat.de, section 6) and use no advertising and no social media plugins. On attentionmatters.dev I count page views and clicks on contact links with a tool I run myself, without cookies and without passing single visits to third parties (section 7).
 - No fonts, scripts or images are loaded from third-party servers.
 - All sites run on my own server at Hetzner Online GmbH in a data centre in the EU.
 - Only the chat on **wuffchat.de** passes content to a third party: your messages are sent to OpenAI's API so that an answer can be generated (section 6).
@@ -85,7 +85,7 @@ On attentionmatters.dev I want to know which pages are read and where visits com
 
 A checksum that changes every day is formed from your IP address and your browser identifier. This lets me add up the views of one day, but not recognise you across several days. Your IP address is not stored for this. No cookies are set.
 
-The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is to improve the content. I delete individual records after 90 days, and in backup copies no later than 14 days after that. After that, only monthly totals remain, which are not linked to any single visit. If your browser sends the signal "Do Not Track" or "Global Privacy Control", nothing is counted.
+The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is to improve the content. I delete individual records after 90 days, and in backup copies no later than 14 days after that. After that, only totals remain, which are not linked to any single visit. I also store such totals, for example views per page and day, on GitHub and analyse them with ChatGPT from OpenAI. If your browser sends the signal "Do Not Track" or "Global Privacy Control", nothing is counted.
 
 ## 8. Contact by email
 
