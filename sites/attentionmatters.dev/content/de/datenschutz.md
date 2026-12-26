@@ -8,7 +8,7 @@ translationKey: "privacy"
 translate: false
 ---
 
-Stand: 22. Dezember 2026
+Stand: 27. Dezember 2026
 
 ## 1. Verantwortlicher
 
@@ -22,7 +22,7 @@ Einen Datenschutzbeauftragten habe ich nicht benannt, da dazu keine Pflicht best
 
 ## 2. Das Wichtigste in Kürze
 
-- Diese Websites setzen **keine Cookies** (Ausnahme: ein technisch notwendiges Cookie im Chat auf wuffchat.de, Abschnitt 6) und nutzen keine Werbung und keine Social-Media-Plugins. Auf attentionmatters.dev zähle ich Seitenaufrufe und Klicks auf Kontaktlinks mit einem selbst betriebenen Werkzeug, ohne Cookies und ohne Weitergabe an Dritte (Abschnitt 7).
+- Diese Websites setzen **keine Cookies** (Ausnahme: ein technisch notwendiges Cookie im Chat auf wuffchat.de, Abschnitt 6) und nutzen keine Werbung und keine Social-Media-Plugins. Auf attentionmatters.dev zähle ich Seitenaufrufe und Klicks auf Kontaktlinks mit einem selbst betriebenen Werkzeug, ohne Cookies und ohne Weitergabe einzelner Besuche an Dritte (Abschnitt 7).
 - Es werden keine Schriftarten, Skripte oder Bilder von fremden Servern nachgeladen.
 - Alle Seiten laufen auf einem eigenen Server bei der Hetzner Online GmbH in einem Rechenzentrum in der EU.
 - Nur der Chat auf **wuffchat.de** gibt Inhalte an einen Dritten weiter: Deine Nachrichten gehen an die KI-Schnittstelle von OpenAI, damit eine Antwort erzeugt werden kann (Abschnitt 6).
@@ -84,7 +84,7 @@ Auf attentionmatters.dev möchte ich wissen, welche Seiten gelesen werden und wo
 
 Aus deiner IP-Adresse und deiner Browser-Kennung wird eine Prüfsumme gebildet, die täglich wechselt. So kann ich Aufrufe eines Tages zusammenzählen, dich aber nicht über mehrere Tage wiedererkennen. Deine IP-Adresse wird dafür nicht gespeichert. Es werden keine Cookies gesetzt.
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist es, die Inhalte zu verbessern. Einzeldaten lösche ich nach 90 Tagen, in Sicherungskopien spätestens 14 Tage danach. Danach bleiben nur Monatssummen, die keinem einzelnen Besuch zugeordnet sind. Sendet dein Browser das Signal „Do Not Track“ oder „Global Privacy Control“, wird nicht gezählt.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist es, die Inhalte zu verbessern. Einzeldaten lösche ich nach 90 Tagen, in Sicherungskopien spätestens 14 Tage danach. Danach bleiben nur Summen, die keinem einzelnen Besuch zugeordnet sind. Solche Summen, zum Beispiel Aufrufe je Seite und Tag, speichere ich auch bei GitHub und werte sie mit ChatGPT von OpenAI aus. Sendet dein Browser das Signal „Do Not Track“ oder „Global Privacy Control“, wird nicht gezählt.
 
 ## 8. Kontakt per E-Mail
 
