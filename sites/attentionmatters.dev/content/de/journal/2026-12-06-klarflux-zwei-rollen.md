@@ -24,4 +24,4 @@ Ich bekomme die Entwürfe erst zu sehen, wenn beide Rollen fertig sind, und lese
 
 Beide Rollen übernimmt dasselbe Modell, unabhängig ist die Prüfung also nur so weit, wie der Kontext getrennt ist.
 
-**Was ich daraus mitnehme:** Ein Generator-Critic-Muster trennt den Kontext von Erstellung und Review, damit die Prüfung unvoreingenommen liest. Ein kurzes Briefing mit wenigen Kernanforderungen gibt beiden Rollen denselben Maßstab. Der Mensch bleibt die letzte Prüfung (Human in the Loop).
+**Was ich daraus mitnehme:** Ein Generator-Critic-Muster trennt den Kontext von Erstellung und Review, damit die Prüfung unvoreingenommen liest. Ein kurzes Briefing mit wenigen Kernanforderungen gibt beiden Rollen denselben Maßstab. Der Mensch bleibt die letzte Prüfung ({{< g "human-in-the-loop" >}}Human in the Loop{{< /g >}}).

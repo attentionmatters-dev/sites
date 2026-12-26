@@ -4,7 +4,7 @@ description: "How an architect agent finds leftovers, contradictions and missing
 date: 2026-12-21
 publishDate: 2026-12-29
 projects: ["Attention Matters"]
-sourceHash: "2735531a94f77cb1"
+sourceHash: "425a8a90ce08630e"
 machineTranslated: true
 ---
 
@@ -24,4 +24,4 @@ Another finding shows particularly well why a second look is worthwhile. One fix
 
 One of the corrections already came out of such a report as a pull request, after I had approved the finding. A fixed check rejects changes to rules, workflows, prompts and dependencies, and a pull request like this does not merge itself. A language model that checks others can be wrong too, so the decision stays with me.
 
-**What I take away from this:** A quality agent does not replace CI, it complements it, just as internal audit complements the day-to-day controls. Anything with a clear rule belongs in a deterministic check, and that check needs a test of its own. For everything that takes judgement, such as outdated documentation or dead code, an agent is a good fit if it reports findings and leaves the decision to a human (human in the loop).
+**What I take away from this:** A quality agent does not replace CI, it complements it, just as internal audit complements the day-to-day controls. Anything with a clear rule belongs in a deterministic check, and that check needs a test of its own. For everything that takes judgement, such as outdated documentation or dead code, an agent is a good fit if it reports findings and leaves the decision to a human ({{< g "human-in-the-loop" >}}human in the loop{{< /g >}}).
