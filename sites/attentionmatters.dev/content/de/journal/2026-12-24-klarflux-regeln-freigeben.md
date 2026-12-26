@@ -12,7 +12,7 @@ tags: ["klarflux", "human-in-the-loop", "llm", "feedback", "regeln"]
 
 ## Kontext
 
-Wenn eine KI für mich vorsortiert, liegt ein Gedanke nahe: Sie könnte aus jeder Ablehnung lernen. Lehne ich heute einen Vorschlag ab, zeigt sie mir morgen nichts Ähnliches mehr. Aber woher weiß sie, was ich mit der Ablehnung gemeint habe?
+Eine KI, die für mich vorsortiert, könnte aus jeder Ablehnung lernen. Wenn ich heute einen Vorschlag ablehne, soll sie mir dann morgen alle ähnlichen Vorschläge vorenthalten? Dafür müsste sie wissen, warum ich ihn abgelehnt habe.
 
 Angenommen, ein Restaurant würde so arbeiten: Ich lasse einmal den Fisch zurückgehen, und beim nächsten Besuch steht keiner mehr auf meiner Karte. Vielleicht war mir nur die Soße zu salzig. Gesagt hat mir niemand etwas, und der Karte sehe ich nicht an, was fehlt.
 
@@ -30,6 +30,6 @@ Ein Beispiel ist die Liste meiner Ausschlusskriterien, etwa zum Reiseanteil. Es 
 
 Widerspricht eine Anzeige einem Kriterium, kommt die Stelle nicht auf meine Auswahlliste. Sie steht dann mit dem Grund in einer [eigenen Liste](https://github.com/attentionmatters-dev/klarflux/pull/258). Ich muss also nicht jede Stelle selbst prüfen und kann trotzdem nachsehen, warum eine fehlt. Was ich zuletzt ausdrücklich behalten wollte, wird nicht aussortiert.
 
-Dafür lernt klarflux langsamer. Ob sich das lohnt, haben wir am 24. Dezember [an früheren Entscheidungen nachgerechnet](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/research/spikes/0016-learning-from-dismissal-reasons.md): Was hätte ein automatischer Filter gebracht? Jede getestete Methode, die mir spürbar Arbeit abgenommen hätte, hätte auch Stellen aussortiert, die ich behalten hatte. Deshalb bleibt es bei der Freigabe.
+Dafür lernt klarflux langsamer. Wie viel Arbeit mir ein automatischer Filter erspart hätte, haben wir am 24. Dezember [mit meinen früheren Entscheidungen über Stellenanzeigen durchgespielt](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/research/spikes/0016-learning-from-dismissal-reasons.md). Alle getesteten Verfahren, die mir spürbar Arbeit abgenommen hätten, hätten auch Stellen aussortiert, die ich behalten wollte. Deshalb wird aus meinen Ablehnungen weiterhin keine Regel, die ohne meine Freigabe gilt.
 
 **Was ich daraus mitnehme:** Feedback zu einem einzelnen Vorschlag und eine Regel für alle künftigen sind zwei verschiedene Entscheidungen. Human in the Loop heißt für mich nicht, jedes Ergebnis zu prüfen. Ein Mensch gibt die Regel frei, die Prüfung danach kann automatisch laufen, und ein Protokoll zeigt, welche Regel gegriffen hat.

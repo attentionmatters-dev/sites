@@ -8,10 +8,10 @@ sourceHash: "0000000000000000"
 machineTranslated: true
 ---
 
-Human in the loop means that a person takes part in the decision at a defined point in an automated process and so influences the result. They might approve a rule, correct a result or take over the unclear cases. They don't have to check every single result. Some people use the term more narrowly, only for processes in which a person confirms every decision.
+Human in the loop means that a person takes part in the decision at a defined point in an automated process and so influences the result. They might approve a rule, correct a result or take over the unclear cases. They don't have to check every single result.
 
-On a sorting line for apples, a person sets the minimum size and decides that bruised apples are taken out. After that, the machine sorts on its own. Only when it can't tell whether a mark is a bruise does someone take another look. A person decides in both cases, but not about every apple.
+Say a machine that sorts apples finds a dark spot but can't tell whether it is a bruise. It sets the apple aside, and a person looks at it and decides where it goes. The machine sorts all the clear cases on its own.
 
-In klarflux, the application I use for my job search, I decide on the rules. [I approve](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md) which exclusion criteria apply. The software then compares the postings with these criteria.
+In klarflux, the application I use for my job search, my decision comes earlier, at the rules. If a change is proposed, [I have to approve it](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md) before it affects future postings. The software then compares the postings with the approved exclusion criteria.
 
-Shadow mode answers a different question: what would a filter exclude? The filter runs alongside as a trial before its decisions have any effect. In klarflux, I still approve the rules myself after that. My approval doesn't guarantee correct results, because a person can approve an unsuitable rule too.
+Shadow mode answers a different question: what would a filter exclude? The filter runs alongside as a trial before its decisions have any effect. In klarflux, I still approve changes to the rules myself after that. My approval doesn't guarantee correct results, because a person can approve an unsuitable rule too.

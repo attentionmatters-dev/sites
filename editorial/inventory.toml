@@ -713,7 +713,7 @@ question = "Wer entscheidet, was eine KI künftig aussortiert?"
 recipe = 2
 reviewed = "2026-12-27"
 result = "rewritten"
-text = "f4c30149d54d"
+text = "3df6d4da33a1"
 
 [glossary."adr"]
 sources = [
@@ -811,7 +811,7 @@ question = "Muss bei Human in the Loop ein Mensch jedes Ergebnis prüfen?"
 recipe = 2
 reviewed = "2026-12-27"
 result = "rewritten"
-text = "efb7c10a1c03"
+text = "4054eba5a09d"
 note = "Links the decision directly: the klarflux page shows the shadow mode, not the approval of rules."
 
 [glossary."kubernetes"]
