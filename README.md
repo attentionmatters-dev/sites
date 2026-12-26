@@ -29,7 +29,7 @@ The project tiles on the home page and on the projects page show the status from
 
 ## Writing
 
-Page texts and journal posts follow the owner's tone-of-voice guide, which is kept privately: one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing. Posts that touch a red flag (security details, private infrastructure, internal figures and others listed in [`CLAUDE.md`](CLAUDE.md)) wait for the owner: the CI step *Red flags* matches changed German content against terms from the secret `SITES_RED_FLAGS` (locally the git-ignored file `.redflags`) and fails until the owner sets the label `red-flag-ok`.
+Page texts and journal posts follow the owner's tone-of-voice guide, which is kept privately: one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing. The owner merges every change to a text. Posts that touch a red flag (security details, private infrastructure, internal figures and others listed in [`CLAUDE.md`](CLAUDE.md)) need the owner's attention in particular: the CI step *Red flags* matches changed German content against terms from the secret `SITES_RED_FLAGS` (locally the git-ignored file `.redflags`) and fails until the owner sets the label `red-flag-ok`.
 
 The glossary (`content/de/glossar/`, footer link, English `/en/glossary/`) explains one term per page by the same guide, as schema.org `DefinedTerm` in microdata. Its front matter lists the spellings under `match`; `tools/link_glossary.py` links the first use of each term in every German post and entry with the shortcode `{{< g "key" >}}…{{< /g >}}`, which shows the definition on hover and leads to the entry. *Checks* fails when a term is used without its link. Linking does not change the text, so a current English page gets the link too (spellings under `matchEn`) and is not translated again. Each entry lists the posts that link to it.
 
@@ -37,11 +37,11 @@ The glossary (`content/de/glossar/`, footer link, English `/en/glossary/`) expla
 
 Journal posts and glossary entries are generated once and then frozen, like a container image: the result is stored in Git, and the website build uses no language model.
 
-1. **Recipe:** the owner's editorial session, with a recipe kept outside this repository, does the steps: collect facts from the public repositories fruehlux, klarflux, dogbot and halokline (this repository may support a story, never start one), choose the moment, write by the guide, review with a fresh context, link the glossary. The owner starts it in a Claude session, for example with "Schreib den nächsten Beitrag".
+1. **Recipe:** the owner's editorial session, with a recipe kept outside this repository, does the steps: collect facts from the public repositories fruehlux, klarflux, dogbot and halokline (this repository may support a story, never start one), choose the moment, write by the guide, review with a fresh context, link the glossary. The owner starts every text and releases it with the merge.
 2. **Inventory:** [`editorial/inventory.toml`](editorial/inventory.toml) records for every text its sources, the reader's question, the review and a fingerprint of the reviewed text. It lies outside `content/`, so that a change there does not trigger a new translation.
 3. **Check:** `tools/check_editorial.py` (part of `tools/check.sh`) fails when a text has no entry, an address, date or project changed, a source is not public, a text has more than 500 words, or a reviewed text was changed without a new review. Texts from recipe 2 on also need a search title (`seoTitle`), a description of 70 to 160 characters and a link that leads on. `--open` lists the texts still to do.
 
-A failed run leaves the published text in place, and every change is a pull request that can be reverted. A text is only written again for a reason: a wrong fact, a changed rule or the owner's request.
+A failed run leaves the published text in place, and every change is a pull request that can be reverted. A published post is only changed for a factual error or a legal or security requirement, apart from a one-time revision of the older texts; a glossary entry may be updated at any time. Better rules apply to future texts.
 
 ## Navigation and look
 
