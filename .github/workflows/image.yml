@@ -8,11 +8,17 @@ name: Image
 # commit time in UTC. A tag that already exists is never overwritten. The
 # package is public. Uses the
 # Docker CLI of the runner only; no third-party actions besides checkout.
+#
+# The workflow "Publish due posts" calls this one to build main again without a
+# new commit. That image gets the start time of the build as its timestamp, so
+# that it sorts after the last one. The time is taken before the checkout: a
+# commit merged meanwhile is either in this image or sorts after it.
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -31,20 +37,28 @@ jobs:
       packages: write
     env:
       IMAGE: ghcr.io/${{ github.repository }}
+      # Built again by "Publish due posts" (schedule or by hand), not by a push or pull request.
+      AGAIN: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
+      - name: Note the start time
+        id: start
+        run: echo "stamp=$(date -u +%Y%m%d%H%M%S)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Built again: the newest main, not the commit that was newest when the run was planned.
+          ref: ${{ env.AGAIN == 'true' && 'main' || '' }}
           persist-credentials: false
 
       # The state before the change, to notice a published address that would
       # disappear (tools/check_addresses.py).
       - name: Build the pages before the change
         env:
-          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before || 'main' }}
         run: |
           tools/install_hugo.sh "$RUNNER_TEMP/bin"
           git fetch --no-tags --quiet --depth=1 origin "$BEFORE"
-          git worktree add --quiet --detach "$RUNNER_TEMP/before" "$BEFORE"
+          git worktree add --quiet --detach "$RUNNER_TEMP/before" FETCH_HEAD
           for dir in "$RUNNER_TEMP"/before/sites/*/; do
             "$RUNNER_TEMP/bin/hugo" --source "$dir" --quiet --destination "$RUNNER_TEMP/pages/$(basename "$dir")"
           done
@@ -103,13 +117,15 @@ jobs:
           docker rm -f sites
 
       - name: Publish
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ACTOR: ${{ github.actor }}
-          SHA: ${{ github.sha }}
+          START: ${{ steps.start.outputs.stamp }}
         run: |
+          SHA=$(git rev-parse HEAD)
           stamp=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S "$SHA")
+          if [ "$AGAIN" = true ]; then stamp=$START; fi
           tags="sha-$SHA main-$stamp-${SHA::7}"
           echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
           for tag in $tags; do
