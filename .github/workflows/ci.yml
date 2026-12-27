@@ -11,7 +11,8 @@ on:
   push:
   pull_request:
     # ready_for_review: the English pages are checked once a draft is ready (ADR-0026).
-    # labeled, unlabeled: the owner's label red-flag-ok releases red flag findings.
+    # labeled, unlabeled: owner-review holds a pull request, the owner's label
+    # red-flag-ok releases it and red flag findings.
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
 
 permissions:
@@ -77,13 +78,14 @@ jobs:
       # pages of its German changes (workflow Translate, ADR-0026 in fruehlux).
       # Changed German pages and journal posts are matched against the red flag
       # terms from the secret SITES_RED_FLAGS (never stored here). A finding
-      # fails until the owner sets the label red-flag-ok (CLAUDE.md).
+      # or the label owner-review fails until the owner sets red-flag-ok (CLAUDE.md).
       - name: Red flags
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           SITES_RED_FLAGS: ${{ secrets.SITES_RED_FLAGS }}
           RED_FLAG_OK: ${{ contains(github.event.pull_request.labels.*.name, 'red-flag-ok') }}
+          OWNER_REVIEW: ${{ contains(github.event.pull_request.labels.*.name, 'owner-review') }}
           RED_FLAGS_REQUIRED: "true"
         run: |
           git fetch --no-tags --quiet origin "$BASE_SHA"
