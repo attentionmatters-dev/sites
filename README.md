@@ -77,7 +77,7 @@ A page can carry `seoTitle` and `seoDescription`, its title and text for search 
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
 | `editorial/` | Inventory of the journal and glossary texts: their sources and reviews. |
 | `docs/factory.md` | Building blocks shared with the other projects and their status |
-| `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) the site checks and the translation tool `translate.py`. |
+| `tools/` | The shared quality gate (`gate.sh`), attribution removal and public write guard, the site checks and the translation tool `translate.py`. |
 
 ## Add a project page
 
@@ -95,7 +95,7 @@ The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev
 
 ```bash
 tools/install_hugo.sh ~/.local/bin   # pinned, checksum-verified Hugo
-tools/check.sh                       # build, site rules, Hugo pin, action pins, commit hygiene
+tools/check.sh                       # build, site rules, Hugo pin, tests, quality gate (needs uv)
 ```
 
 CI runs the same checks, a secret scan (gitleaks) and builds the image. It smoke-tests the image as fruehlux runs it (non-root, read-only) and, on `main`, publishes it to `ghcr.io/attentionmatters-dev/sites` with the tags `sha-<commit>` and `main-<YYYYMMDDHHMMSS>-<short sha>`.
