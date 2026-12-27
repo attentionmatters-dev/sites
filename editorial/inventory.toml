@@ -158,7 +158,7 @@ question = "Kann dasselbe Sprachmodell seinen eigenen Text prüfen?"
 recipe = 2
 reviewed = "2026-12-27"
 result = "rewritten"
-text = "464b2ce4e822"
+text = "606030663358"
 
 [journal."2026-12-07-klarflux-post-mortem"]
 date = "2026-12-07"

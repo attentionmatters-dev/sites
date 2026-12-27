@@ -11,7 +11,7 @@ tags: ["klarflux", "ki", "skills", "claude", "generator-critic", "review"]
 
 ## Kontext
 
-Mehr Regeln machen einen Text nicht besser, wenn derselbe Blick schreibt und prüft. klarflux ist eine Software, die unter anderem Entwürfe für Anschreiben und Lebenslauf erstellt. Das macht ein Claude-Skill, also eine Anleitung, der die KI Schritt für Schritt folgt. Bisher sammelte eine einzige Session alles ein, schrieb und prüfte am Ende selbst.
+Mehr Regeln machen einen Text nicht besser, wenn derselbe Blick schreibt und prüft. klarflux ist eine Software, die unter anderem Unterlagen passend zu einer Stellenanzeige entwirft. Das macht ein Claude-Skill, also eine Anleitung, der die KI Schritt für Schritt folgt. Bisher sammelte eine einzige Session alles ein, schrieb und prüfte am Ende selbst.
 
 Dabei zeigten sich zwei Schwächen. Die Texte erzählten gern eine schöne Geschichte, statt mit der Aufgabe zu beginnen, um die es ging. Und ob sie zur Anzeige passten, wurde erst ganz am Schluss geprüft, als die Entwürfe schon fertig waren.
 
