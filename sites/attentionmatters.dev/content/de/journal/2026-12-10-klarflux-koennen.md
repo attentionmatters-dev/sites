@@ -1,25 +1,32 @@
 ---
 title: "Nicht nur wollen, sondern können"
-description: "Wie klarflux bei der Passung einer Stelle jetzt auch Fähigkeiten prüft, per kurzem Kompetenzprofil im Prompt und einer Regel im Code."
+seoTitle: "KI-Matching: Interesse und Fähigkeit getrennt prüfen"
+description: "Ein Matching sollte nicht nur fragen, was jemand will, sondern auch, was jemand kann. Warum dafür ein kurzes Profil reicht und ein Titel als Beleg nicht genügt."
 date: 2026-12-10
 draft: false
 textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "llm", "prompt", "evaluation", "jobsuche"]
+tags: ["klarflux", "llm", "prompt", "evaluation", "matching"]
 ---
 
 ## Kontext
 
-Eine Stelle, die gut klingt, ist noch keine Stelle, die ich ausfüllen kann. Ein guter Bergführer fragt deshalb nicht nur, welche Tour jemand gehen möchte, sondern auch nach Kondition und Ausrüstung. Die Passungsprüfung in klarflux hat bis zum 10. Dezember vor allem gefragt, ob ich eine Rolle will. Bei der Durchsicht der Shortlist habe ich mir deshalb angesehen, warum ich Stellen ablehne, die als passend galten. Am häufigsten ging es um Erfahrung und Fähigkeiten, nach denen die Prüfung gar nicht gefragt hatte, und Stellen, die nur anhand ihres Titels als passend galten, habe ich am seltensten behalten. Die Prüfung war also an zwei Stellen zu großzügig.
+Eine Option, die gut klingt, ist noch keine, die passt. Ein guter Bergführer fragt deshalb nicht nur, welche Tour jemand gehen möchte, sondern auch nach Kondition und Ausrüstung.
+
+klarflux ist eine Software, die Stellenanzeigen mit dem Profil eines Nutzers abgleicht. Ihre Passungsprüfung, ein kleines Sprachmodell, hat bisher vor allem gefragt, ob jemand eine Rolle will. Ob jemand sie auch ausfüllen kann, kam nicht vor. Dazu kam eine zweite Lücke: Manche Anzeigen liegen nur mit Titel vor, und auch die konnten als passend gelten, obwohl über die Anforderungen nichts bekannt war.
 
 ## Vorgehen
 
-Naheliegend wäre gewesen, dem Modell mein komplettes Erfahrungsinventar mitzugeben. Das sind aber rund 70.000 Zeichen pro Aufruf, voller Details, die für diese Frage keine Rolle spielen. Wir haben stattdessen einen kurzen Steckbrief in meinem Profil angelegt, so wie ihn auch ein Bergführer vor der Tour abfragt, in drei Gruppen: was ich kann, was ich gerade aufbaue und was mir fehlt. Ich habe ihn selbst geprüft und freigegeben, und er liegt nur im Profil, nicht im Repository.
+Naheliegend wäre gewesen, dem Modell alles mitzugeben, was über die Erfahrung des Nutzers gespeichert ist. Das ist aber viel Text mit vielen Details, die für diese Frage keine Rolle spielen. Wir haben das Profil stattdessen um einen kurzen Abschnitt zu den Fähigkeiten ergänzt, mit drei Gruppen: was jemand kann, was gerade im Aufbau ist und was fehlt. Er ist kurz genug, dass ihn der Nutzer vollständig prüfen und freigeben kann.
 
-Fordert eine Anzeige etwas zwingend und zentral, das mir fehlt, passt die Stelle nicht. Wünschenswertes oder Lernbares schließt dagegen nie aus, und aus Wörtern wie „Senior“ oder „Lead“ allein zieht das Modell keine Schlüsse. Dass ein Titel allein nie für „passt“ reicht, ist eine Regel und keine Einschätzung, deshalb setzt sie zusätzlich der Code durch: Kommt ohne Anzeigentext trotzdem „passt“ zurück, macht der Code daraus „unsicher“. Die Entscheidung steht in ADR-0033, weil sie die bisherige, bewusst großzügige Linie ablöst.
+Verlangt eine Anzeige etwas zwingend, das fehlt und für die Rolle zentral ist, passt sie nicht. Was nur wünschenswert ist oder sich lernen lässt, schließt dagegen nie aus.
+
+Ein Titel allein reicht nie für „passt“. Weil das eine feste Regel ist und keine Einschätzung, setzt sie [zusätzlich der Code](https://github.com/attentionmatters-dev/klarflux/blob/main/src/klarflux/role_fit.py) durch: Antwortet das Modell ohne Anzeigentext trotzdem mit „passt“, macht der Code daraus „unsicher“.
 
 ## Ergebnis
 
-Der Testsatz wurde gezielt um Stellen mit fehlender Pflichtanforderung und um Stellen mit nur wünschenswerten Anforderungen erweitert. In zehn Läufen hat der neue Prompt keine passende Stelle verloren, und das {{< g "quality-gate" >}}Quality Gate{{< /g >}} misst ab jetzt gegen diese neue Baseline. Offene Stellen bewertet klarflux in den nächsten Läufen einmal neu. Die Passungsprüfung beantwortet damit zwei Fragen statt einer: ob ich eine Rolle will und ob ich sie ausfüllen kann.
+Die Passungsprüfung beantwortet jetzt zwei Fragen statt einer. Ob sie dabei zu streng wird, haben wir mit einem Testsatz aus erfundenen Anzeigen geprüft, den wir um Fälle mit fehlender Pflichtanforderung und mit nur wünschenswerten Anforderungen erweitert haben. Wir haben die 19 Testfälle zehnmal durchlaufen lassen, und in keinem Lauf hat sie eine passende Anzeige als unpassend eingestuft. Ein bis zwei passende galten je Lauf allerdings als „unsicher“, und ein Testsatz zeigt nur, was in ihm vorkommt.
 
-**Was ich daraus mitnehme:** Ein kurzes, kuratiertes Kompetenzprofil im Prompt ist gutes Context Engineering: Es enthält nur, was für die Frage zählt, und lässt sich vollständig prüfen. Was eine feste Regel ist, gehört als Guardrail in den Code und nicht nur in den Prompt, und jede Prompt-Änderung braucht erweiterte Testfälle und eine neue Baseline.
+Das {{< g "quality-gate" >}}Quality Gate{{< /g >}} misst künftige Änderungen jetzt an diesem neuen Stand.
+
+**Was ich daraus mitnehme:** Interesse und Fähigkeit sind zwei Fragen und brauchen eigene Belege. Ein kurzes, geprüftes Kompetenzprofil im Prompt ist gutes Context Engineering, weil es nur enthält, was für die Frage zählt. Was eine feste Regel ist, gehört als Guardrail in den Code und nicht nur in den Prompt.
