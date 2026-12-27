@@ -696,6 +696,25 @@ reviewed = "2026-12-22"
 result = "kept"
 text = "46111bdaec8a"
 
+[journal."2026-12-24-klarflux-regeln-freigeben"]
+date = "2026-12-24"
+publish_date = "2026-12-30T00:00:00+01:00"
+projects = ["klarflux"]
+sources = [
+  "klarflux:docs/architecture/adr/0008-human-approval-for-decisions.md",
+  "klarflux:docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md",
+  "klarflux#217",
+  "klarflux#258",
+  "klarflux:docs/research/spikes/0016-learning-from-dismissal-reasons.md",
+  "klarflux:docs/product/glossary.md",
+]
+state = "reviewed"
+question = "Wer entscheidet, was eine KI künftig aussortiert?"
+recipe = 2
+reviewed = "2026-12-27"
+result = "rewritten"
+text = "3df6d4da33a1"
+
 [glossary."adr"]
 sources = [
   "fruehlux:docs/architecture/adr/adr-process.md",
@@ -780,6 +799,20 @@ recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
 text = "c05b3a3ae00c"
+
+[glossary."human-in-the-loop"]
+sources = [
+  "klarflux:docs/architecture/adr/0008-human-approval-for-decisions.md",
+  "klarflux:docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md",
+  "klarflux#217",
+]
+state = "reviewed"
+question = "Muss bei Human in the Loop ein Mensch jedes Ergebnis prüfen?"
+recipe = 2
+reviewed = "2026-12-27"
+result = "rewritten"
+text = "4054eba5a09d"
+note = "Links the decision directly: the klarflux page shows the shadow mode, not the approval of rules."
 
 [glossary."kubernetes"]
 sources = [

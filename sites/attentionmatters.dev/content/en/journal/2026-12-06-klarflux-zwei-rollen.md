@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "ki", "skills", "claude", "bewerbung", "review"]
-sourceHash: "988a44c3b7d4947b"
+sourceHash: "1187729da96cc007"
 machineTranslated: true
 ---
 
@@ -26,4 +26,4 @@ I only see the drafts once both roles are finished, and then I read them careful
 
 Both roles are handled by the same model, so the review is only independent to the extent that the context is kept separate.
 
-**What I take from this:** A generator-critic pattern separates the context of creation and review, so the check reads without bias. A short briefing with a few key requirements gives both roles the same standard. The human remains the final check (Human in the Loop).
+**What I take from this:** A generator-critic pattern separates the context of creation and review, so the check reads without bias. A short briefing with a few key requirements gives both roles the same standard. The human remains the final check ({{< g "human-in-the-loop" >}}Human in the Loop{{< /g >}}).

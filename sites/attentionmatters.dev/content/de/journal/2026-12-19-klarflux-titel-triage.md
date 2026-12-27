@@ -29,4 +29,4 @@ Eine neue Kennzahl im Laufprotokoll zählt Stellen, die ohne Text bewertet wurde
 
 Oft fehlt klarflux der Text der Anzeige. Deshalb versucht es weiter, ihn zu finden, und erst wenn das gelingt, darf die KI urteilen.
 
-**Was ich daraus mitnehme:** Ein Verbot im Prompt ist eine Bitte, keine Garantie, besonders bei kleinen Modellen. Guardrails gehören in den Code, und wo die Informationen für ein Urteil fehlen, ist Human in the Loop mit gespeicherten Entscheidungen der bessere Weg, weil daraus mit der Zeit feste Regeln werden.
+**Was ich daraus mitnehme:** Ein Verbot im Prompt ist eine Bitte, keine Garantie, besonders bei kleinen Modellen. Guardrails gehören in den Code, und wo die Informationen für ein Urteil fehlen, ist {{< g "human-in-the-loop" >}}Human in the Loop{{< /g >}} mit gespeicherten Entscheidungen der bessere Weg, weil daraus mit der Zeit feste Regeln werden.

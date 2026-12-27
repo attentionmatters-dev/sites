@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "llm", "guardrails", "human-in-the-loop", "prompt", "triage"]
-sourceHash: "39840eea5a349137"
+sourceHash: "219bac0d6e04e3af"
 machineTranslated: true
 ---
 
@@ -31,4 +31,4 @@ A new metric in the run log counts roles that were assessed without text. Its ta
 
 Often klarflux cannot find the text of the advert. So it keeps trying to find it, and only when it succeeds is the AI allowed to make a judgement.
 
-**What I take from this:** A ban in the prompt is a request, not a guarantee, especially with small models. Guardrails belong in the code, and where the information for a judgement is missing, human in the loop with saved decisions is the better path, because over time this turns into fixed rules.
+**What I take from this:** A ban in the prompt is a request, not a guarantee, especially with small models. Guardrails belong in the code, and where the information for a judgement is missing, {{< g "human-in-the-loop" >}}human in the loop{{< /g >}} with saved decisions is the better path, because over time this turns into fixed rules.
