@@ -19,11 +19,7 @@
     "status": "up"
   },
   "klarflux": {
-    "days_to_application": 3,
     "last_run": "2026-12-27",
-    "precision_percent": 12,
-    "recall_estimated": true,
-    "recall_percent": null,
     "status": "up"
   },
   "updated": "2026-12-27",

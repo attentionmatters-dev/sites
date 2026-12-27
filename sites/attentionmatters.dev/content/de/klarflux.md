@@ -48,9 +48,10 @@ architecture:
     - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
     - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
 performance:
+  note: "Wie treffsicher klarflux auswählt, steht hier, sobald für einen abgeschlossenen Zeitraum genug geprüfte Urteile vorliegen."
   quality:
     - { label: "Nichts Passendes verloren", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Ziel: ≤ 1 von 20 Stellen fälschlich aussortiert" }
     - { label: "Täglicher Lauf", norm: "ISO/IEC 25010", text: "Ziel: jeder geplante Lauf erfolgreich" }
     - { label: "Kostendeckel", norm: "ISO/IEC 25010", text: "Ziel: ≤ 15 € KI-Kosten im Monat" }
-  source: "Benchmark: Precision und Recall aus dem Information Retrieval. Messung: meine Urteile zur Shortlist, wöchentliche Stichprobe der aussortierten Stellen, täglicher Export."
+  source: "Benchmark: Precision und Recall aus dem Information Retrieval. Der Status zeigt, ob der letzte Lauf beim Export höchstens 26 Stunden zurücklag."
 ---
