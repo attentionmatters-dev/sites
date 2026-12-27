@@ -65,8 +65,10 @@ jobs:
             exit 0
           fi
           branch="bot/outcome-$(date -u +%Y%m%d)"
-          git config user.name attentionmatters-dev
-          git config user.email 206081446+attentionmatters-dev@users.noreply.github.com
+          # The app is the author: with any other author, the squash merge adds a
+          # co-author trailer that the commit hygiene check rejects on main.
+          git config user.name "am-sites-bot[bot]"
+          git config user.email "374226127+am-sites-bot[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git add sites/attentionmatters.dev/data/outcome.json
           git commit -m "chore: update outcome figures"
