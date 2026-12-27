@@ -30,7 +30,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: attentionmatters-dev/quality-gate/commit-hygiene@5ec833bf21f9d2247b208facbe9f95e1418d8294 # v1.0.0
+      - uses: attentionmatters-dev/quality-gate/commit-hygiene@a04f423c3bfa19fd36ae6a354d2af0b62119176b # v1.0.1
 
   checks:
     name: Checks
@@ -40,7 +40,7 @@ jobs:
         with:
           fetch-depth: 0 # the coverage of changed lines compares with origin/main
           persist-credentials: false
-      - uses: attentionmatters-dev/quality-gate@5ec833bf21f9d2247b208facbe9f95e1418d8294 # v1.0.0
+      - uses: attentionmatters-dev/quality-gate@a04f423c3bfa19fd36ae6a354d2af0b62119176b # v1.0.1
       - name: Install pinned Hugo
         run: |
           tools/install_hugo.sh "$HOME/.local/bin"

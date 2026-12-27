@@ -22,7 +22,7 @@ The shared scripts have their reference implementation and tests in [fruehlux](h
 | Pull request template | `.github/pull_request_template.md` | halokline | adapted | Asks for a look at changed pages in light and dark mode and on a phone width. |
 | Pinned, checksum-verified check tools | `tools/install_hugo.sh`, `tools/tool-versions.env` | fruehlux | adapted | Hugo only. |
 | Dependency updates | `.github/dependabot.yml` | fruehlux | adapted | GitHub Actions, the Docker base images and the Python tools of the checks. |
-| Branch protection | `.github/rulesets/protect-main.json` | sites | same | Required checks *Checks*, *Commit hygiene* and *Secret scan*; CodeQL blocks new findings once the owner has added the rule in the settings. |
+| Branch protection | `.github/rulesets/protect-main.json` | sites | same | Required checks *Checks*, *Commit hygiene* and *Secret scan*; CodeQL blocks new findings through a ruleset of its own, *codeql-main*. |
 | Container image with smoke test | `Dockerfile`, `.github/workflows/image.yml` | DogBot, sites | adapted | Serves static pages with nginx. |
 | Workflow, Definition of Ready and Definition of Done | – | Klarflux | pending | No `CONTRIBUTING.md`; the rules are in `CLAUDE.md`. |
 | Quality goals, threat model | – | fruehlux | pending | Not written for this repository yet. |
