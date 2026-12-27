@@ -2,8 +2,10 @@ name: CI
 
 # Binding checks for every push and pull request. The job "Checks" runs the
 # same entry point as the local checks (tools/check.sh): Hugo build of every
-# site, site rules, Hugo pin and commit hygiene. Hugo is installed pinned and
-# checksum-verified (tools/install_hugo.sh). Secret scanning (gitleaks) runs
+# site, site rules, Hugo pin and the shared quality gate
+# (github.com/attentionmatters-dev/quality-gate), whose version is pinned here
+# and nowhere else. Hugo is installed pinned and checksum-verified
+# (tools/install_hugo.sh). Secret scanning (gitleaks) runs
 # here only. Third-party actions are pinned to commit SHAs with the
 # version as a comment; Dependabot keeps them current.
 
@@ -13,7 +15,8 @@ on:
     # ready_for_review: the English pages are checked once a draft is ready (ADR-0026).
     # labeled, unlabeled: owner-review holds a pull request, the owner's label
     # red-flag-ok releases it and red flag findings.
-    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+    # edited: the title is checked too.
+    types: [opened, synchronize, reopened, edited, ready_for_review, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -27,39 +30,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      # Older history carries attribution trailers and is left as it is; a
-      # push that opens a branch or force-pushes it checks its newest commit
-      # only, the pull request checks the full range.
-      - name: Determine commit range
-        id: range
-        env:
-          EVENT: ${{ github.event_name }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          PUSH_BEFORE: ${{ github.event.before }}
-          SHA: ${{ github.sha }}
-        run: |
-          if [ "$EVENT" = "pull_request" ]; then
-            echo "range=$PR_BASE..$PR_HEAD" >> "$GITHUB_OUTPUT"
-          elif [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ] \
-            || ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
-            # New branch, or a force push whose old head is gone: newest commit only.
-            echo "range=$SHA^!" >> "$GITHUB_OUTPUT"
-          else
-            echo "range=$PUSH_BEFORE..$SHA" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Check commits for attribution and personal e-mail addresses
-        env:
-          RANGE: ${{ steps.range.outputs.range }}
-        run: python3 tools/check_commit_hygiene.py "$RANGE"
-
-      - name: Check pull request title
-        if: github.event_name == 'pull_request'
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: python3 tools/check_pr_title.py
+      - uses: attentionmatters-dev/quality-gate/commit-hygiene@5ec833bf21f9d2247b208facbe9f95e1418d8294 # v1.0.0
 
   checks:
     name: Checks
@@ -67,7 +38,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # the coverage of changed lines compares with origin/main
           persist-credentials: false
+      - uses: attentionmatters-dev/quality-gate@5ec833bf21f9d2247b208facbe9f95e1418d8294 # v1.0.0
       - name: Install pinned Hugo
         run: |
           tools/install_hugo.sh "$HOME/.local/bin"

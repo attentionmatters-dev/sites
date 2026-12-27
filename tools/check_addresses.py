@@ -17,8 +17,8 @@ from __future__ import annotations
 import http.client
 import re
 import sys
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,7 +45,9 @@ def server(base: str, host: str) -> Fetch:
 
 
 def read_moved(text: str) -> list[tuple[str, str]]:
-    lines = [line.split() for line in text.splitlines() if line.strip() and not line.startswith("#")]
+    lines = [
+        line.split() for line in text.splitlines() if line.strip() and not line.startswith("#")
+    ]
     return [(old, new) for old, new in lines]
 
 
@@ -80,7 +82,9 @@ def check(fetch: Fetch, host: str, moved: list[tuple[str, str]], before: list[st
             if status != 404:
                 problems.append(f"removed address {old}: {status}, expected 404")
         elif (status, location) != (301, new):
-            problems.append(f"moved address {old}: {status} {location}, expected 301 {new}".replace("  ", " "))
+            problems.append(
+                f"moved address {old}: {status} {location}, expected 301 {new}".replace("  ", " ")
+            )
         elif (status := fetch(new)[0]) != 200:
             problems.append(f"moved address {old}: target {new} answers {status}")
     removed = {old for old, new in moved if new == "-"}
@@ -110,7 +114,10 @@ def main(argv: list[str]) -> int:
     moved = read_moved(MOVED.read_text("utf-8"))
     problems = check(server(base, host), host, moved, before)
     print("\n".join(problems), end="\n" if problems else "")
-    print(f"{host}: {len(moved)} moved and {len(before)} earlier addresses checked, {len(problems)} problems")
+    print(
+        f"{host}: {len(moved)} moved and {len(before)} earlier addresses checked, "
+        f"{len(problems)} problems"
+    )
     return 1 if problems else 0
 
 

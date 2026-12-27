@@ -70,7 +70,7 @@ jobs:
         run: |
           docker run -d --name sites --read-only --tmpfs /tmp:size=16m \
             --user 10101:10101 --memory 64m -p 8080:8080 sites:ci
-          for i in $(seq 1 20); do
+          for _ in $(seq 1 20); do
             if curl -fsS http://localhost:8080/healthz; then break; fi
             sleep 1
           done
@@ -111,7 +111,8 @@ jobs:
           done
           status=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: unknown.example' http://localhost:8080/)
           test "$status" = 404
-          curl -fsSIL -H "Host: $(basename "$(ls -d sites/*/ | head -1)")" http://localhost:8080/ \
+          folders=(sites/*/)
+          curl -fsSIL -H "Host: $(basename "${folders[0]}")" http://localhost:8080/ \
             | grep -i '^content-security-policy:'
           docker stats --no-stream --format 'Memory: {{.MemUsage}}' sites
           docker rm -f sites

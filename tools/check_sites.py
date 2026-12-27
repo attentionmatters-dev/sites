@@ -34,11 +34,14 @@ from __future__ import annotations
 import re
 import sys
 from html.parser import HTMLParser
+from itertools import pairwise
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-INVITED = re.compile(r"(de|en)/(journal/\d{4}-\d\d-\d\d-[^/]+|projekte|projects|fragen|questions)/index\.html")
+INVITED = re.compile(
+    r"(de|en)/(journal/\d{4}-\d\d-\d\d-[^/]+|projekte|projects|fragen|questions)/index\.html"
+)
 COUNTER = "/js/count.js"
 
 
@@ -171,7 +174,10 @@ def check_invitation(site: Path) -> list[str]:
         drafts = [ref for _, ref in collector.refs if ref.startswith("mailto:") and "?" in ref]
         expected = 1 if INVITED.fullmatch(rel) else 0
         if len(drafts) != expected:
-            problems.append(f"{site.name}/{rel}: {len(drafts)} invitations with a mail draft, expected {expected}")
+            problems.append(
+                f"{site.name}/{rel}: {len(drafts)} invitations with a mail draft, "
+                f"expected {expected}"
+            )
         for draft in drafts:
             query = urlsplit(draft).query
             fields = parse_qs(query)
@@ -196,11 +202,11 @@ def check_search(site: Path) -> list[str]:
     """Canonical, hreflang, sitemap and robots.txt must not contradict each other."""
     problems: list[str] = []
     pages: dict[str, Collector] = {}
-    for page in sorted(site.rglob("index.html")):
-        path = page.parent.relative_to(site).as_posix()
+    for file in sorted(site.rglob("index.html")):
+        path = file.parent.relative_to(site).as_posix()
         url = f"https://{site.name}/" + ("" if path == "." else f"{path}/")
         pages[url] = Collector()
-        pages[url].feed(page.read_text(encoding="utf-8"))
+        pages[url].feed(file.read_text(encoding="utf-8"))
     for url, page in pages.items():
         if page.canonical != url:
             problems.append(f"{url}: canonical is {page.canonical or 'missing'}")
@@ -209,20 +215,24 @@ def check_search(site: Path) -> list[str]:
             problems.append(f"{url}: hreflang does not name the page itself")
         fallback = page.alternates.get("x-default")
         if len(versions) > 1 and fallback != versions.get("en"):
-            problems.append(f"{url}: x-default is {fallback or 'missing'}, expected the English page")
+            problems.append(
+                f"{url}: x-default is {fallback or 'missing'}, expected the English page"
+            )
         for lang, href in versions.items():
             if href not in pages or url not in pages[href].alternates.values():
                 problems.append(f"{url}: hreflang {lang} is not returned by {href}")
     listed = sitemap_urls(site)
     indexable = {url for url, page in pages.items() if not page.noindex}
     problems += [f"{url}: missing in the sitemap" for url in sorted(indexable - listed)]
-    problems += [f"{url}: in the sitemap, but noindex or not built" for url in sorted(listed - indexable)]
+    problems += [
+        f"{url}: in the sitemap, but noindex or not built" for url in sorted(listed - indexable)
+    ]
     robots = site / "robots.txt"
     lines = robots.read_text(encoding="utf-8").splitlines() if robots.is_file() else []
     if f"Sitemap: https://{site.name}/sitemap.xml" not in lines:
         problems.append(f"{site.name}/robots.txt: does not name the sitemap")
     rules = [line.strip().lower() for line in lines if line.strip() and not line.startswith("#")]
-    if any(pair == ("user-agent: *", "disallow: /") for pair in zip(rules, rules[1:])):
+    if any(pair == ("user-agent: *", "disallow: /") for pair in pairwise(rules)):
         problems.append(f"{site.name}/robots.txt: shuts out all search engines")
     return problems
 
@@ -260,7 +270,9 @@ def main() -> int:
         if not re.search(rf"^\s*{re.escape(domain)}\s+{re.escape(domain)};", nginx, re.MULTILINE):
             problems.append(f"{domain}: missing in deploy/nginx.conf")
         # A site with languages has its home pages under /<lang>/ (ADR-0026).
-        if not any((out / domain).glob("index.html")) and not any((out / domain).glob("*/index.html")):
+        if not any((out / domain).glob("index.html")) and not any(
+            (out / domain).glob("*/index.html")
+        ):
             problems.append(f"{domain}: not built")
             continue
         for check in (check_site, check_search, check_search_texts, check_invitation):

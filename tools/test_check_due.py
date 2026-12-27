@@ -1,8 +1,11 @@
 import sys
 import tempfile
 import unittest
+import urllib.error
 from datetime import datetime, timedelta, timezone
+from email.message import Message
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -18,7 +21,9 @@ class DueTest(unittest.TestCase):
             for name, front in files.items():
                 path = Path(folder) / "example.org/content/de" / name
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(f"---\ntitle: x\n{front}\n---\n\npublishDate: 2020-01-01\n", "utf-8")
+                path.write_text(
+                    f"---\ntitle: x\n{front}\n---\n\npublishDate: 2020-01-01\n", "utf-8"
+                )
             return [address for address, _ in check_due.due(Path(folder), NOW)]
 
     def test_only_posts_whose_date_has_passed(self) -> None:
@@ -51,6 +56,20 @@ class CheckTest(unittest.TestCase):
             missing, _, broken = self.run_check(code, 19)
             self.assertFalse(missing)
             self.assertEqual(len(broken), 1)
+
+
+class StatusTest(unittest.TestCase):
+    def status(self, answer: object) -> int:
+        with mock.patch("check_due.urllib.request.urlopen", side_effect=[answer]):
+            return check_due.status("https://example.org/")
+
+    def test_answer_error_and_silence(self) -> None:
+        response = mock.MagicMock()
+        response.__enter__.return_value.status = 200
+        self.assertEqual(self.status(response), 200)
+        gone = urllib.error.HTTPError("https://example.org/", 404, "", Message(), None)
+        self.assertEqual(self.status(gone), 404)
+        self.assertEqual(self.status(TimeoutError()), 0)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,15 @@
 import tempfile
+import tomllib
 import unittest
+from collections.abc import Mapping
 from pathlib import Path
 
-from check_editorial import INVENTORY, check, check_text, fingerprint, tomllib
+from check_editorial import INVENTORY, check, check_text, fingerprint
 
-POST = '---\ntitle: "T"\ndescription: "D"\ndate: 2026-12-01\nprojects: ["WuffChat"]\n---\n\nEin Text.\n'
+POST = (
+    '---\ntitle: "T"\ndescription: "D"\ndate: 2026-12-01\nprojects: ["WuffChat"]\n---\n'
+    "\nEin Text.\n"
+)
 OPEN = {"date": "2026-12-01", "projects": ["WuffChat"], "sources": ["dogbot#1"], "state": "open"}
 DONE = OPEN | {
     "state": "reviewed",
@@ -16,8 +21,8 @@ DONE = OPEN | {
 }
 
 
-def errors(entry: dict, text: str = POST) -> str:
-    return "\n".join(check_text("x", "journal", entry, text))
+def errors(entry: Mapping[str, object], text: str = POST) -> str:
+    return "\n".join(check_text("x", "journal", dict(entry), text))
 
 
 class CheckTextTest(unittest.TestCase):
@@ -31,11 +36,19 @@ class CheckTextTest(unittest.TestCase):
         scheduled = POST.replace("projects:", "publishDate: 2026-12-24\nprojects:")
         self.assertIn("publishDate differs", errors(OPEN, scheduled))
         self.assertIn("projects differ", errors(OPEN | {"projects": ["klarflux"]}))
-        self.assertIn("slug would change", errors(OPEN, POST.replace("title:", 'slug: "neu"\ntitle:')))
+        self.assertIn(
+            "slug would change", errors(OPEN, POST.replace("title:", 'slug: "neu"\ntitle:'))
+        )
 
     def test_only_public_repositories(self) -> None:
         self.assertEqual(errors(OPEN | {"sources": ["fruehlux:docs/quality.md"]}), "")
-        for bad in ("Attention-Matters#79", "https://example.org", "dogbot#0", "dogbot", "sites:../x"):
+        for bad in (
+            "Attention-Matters#79",
+            "https://example.org",
+            "dogbot#0",
+            "dogbot",
+            "sites:../x",
+        ):
             self.assertIn("not in a public repository", errors(OPEN | {"sources": [bad]}), bad)
 
     def test_a_text_starts_from_an_engineering_project(self) -> None:
@@ -50,7 +63,9 @@ class CheckTextTest(unittest.TestCase):
 
     def test_only_a_blocked_text_may_lack_a_source(self) -> None:
         self.assertIn("no source", errors(OPEN | {"sources": []}))
-        self.assertEqual(errors(OPEN | {"sources": [], "state": "blocked", "note": "none found"}), "")
+        self.assertEqual(
+            errors(OPEN | {"sources": [], "state": "blocked", "note": "none found"}), ""
+        )
 
     def test_word_limit_counts_the_body_only(self) -> None:
         self.assertEqual(errors(OPEN, POST.replace("Ein Text.", "Wort " * 500)), "")
@@ -71,9 +86,9 @@ class CheckTextTest(unittest.TestCase):
 
 
 class RecipeTwoTest(unittest.TestCase):
-    TEXT = POST.replace('description: "D"', f'description: "{"d" * 80}"\nseoTitle: "Suche"').replace(
-        "Ein Text.", "Ein [Beleg](https://github.com/attentionmatters-dev/dogbot/pull/1)."
-    )
+    TEXT = POST.replace(
+        'description: "D"', f'description: "{"d" * 80}"\nseoTitle: "Suche"'
+    ).replace("Ein Text.", "Ein [Beleg](https://github.com/attentionmatters-dev/dogbot/pull/1).")
 
     def found(self, text: str, kind: str = "journal", **more: str) -> str:
         entry = DONE | {"recipe": 2, "text": fingerprint(text)} | more
@@ -89,12 +104,19 @@ class RecipeTwoTest(unittest.TestCase):
         self.assertIn("seoTitle has 0", self.found(self.TEXT.replace('seoTitle: "Suche"\n', "")))
         self.assertIn("seoTitle has 61", self.found(self.TEXT.replace("Suche", "s" * 61)))
         self.assertIn("description has 1 ", self.found(self.TEXT.replace("d" * 80, "D")))
-        self.assertIn("no link to public evidence", self.found(self.TEXT.replace("attentionmatters-dev", "other")))
-        plain = self.TEXT.replace("[Beleg](https://github.com/attentionmatters-dev/dogbot/pull/1)", "Beleg")
+        self.assertIn(
+            "no link to public evidence",
+            self.found(self.TEXT.replace("attentionmatters-dev", "other")),
+        )
+        plain = self.TEXT.replace(
+            "[Beleg](https://github.com/attentionmatters-dev/dogbot/pull/1)", "Beleg"
+        )
         self.assertIn("no link that leads on", self.found(plain, "glossary"))
 
     def test_this_repository_is_no_public_evidence_for_a_post(self) -> None:
-        self.assertIn("no link to public evidence", self.found(self.TEXT.replace("dogbot", "sites")))
+        self.assertIn(
+            "no link to public evidence", self.found(self.TEXT.replace("dogbot", "sites"))
+        )
 
     def test_glossary_leads_to_the_passage_of_an_application(self) -> None:
         link = "https://github.com/attentionmatters-dev/dogbot/pull/1"

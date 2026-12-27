@@ -1,4 +1,6 @@
-"""Export the public outcome figures from Prometheus to the site's data (ADR-0034 in attentionmatters-dev/fruehlux).
+"""Export the public outcome figures from Prometheus to the site's data.
+
+ADR-0034 in attentionmatters-dev/fruehlux.
 
 Reads an allowlist of series from Prometheus on the owner's NAS, reached over
 Tailscale (``PROMETHEUS_URL``), and writes
@@ -23,6 +25,7 @@ import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 OUTPUT = Path("sites/attentionmatters.dev/data/outcome.json")
 LEVELS = {4: "elite", 3: "high", 2: "medium", 1: "low"}
@@ -32,7 +35,10 @@ WUFFCHAT_APP = "https://app.wuffchat.de/healthz"
 QUERIES: dict[str, tuple[str, str | None]] = {
     "availability_30d": ('avg_over_time(probe_success{job="blackbox-https"}[30d])', "instance"),
     "up_now": ('probe_success{job="blackbox-https"}', "instance"),
-    "availability_since": ('min_over_time(timestamp(probe_success{job="blackbox-https"})[30d:1h])', "instance"),
+    "availability_since": (
+        'min_over_time(timestamp(probe_success{job="blackbox-https"})[30d:1h])',
+        "instance",
+    ),
     "lead_time_last_seconds": ('outcome_fruehlux_lead_time_last_seconds{app="all"}', None),
     "lead_time_avg30d_seconds": ('outcome_fruehlux_lead_time_avg30d_seconds{app="all"}', None),
     "deployments_30d": ('outcome_fruehlux_deployments_30d{app="all"}', None),
@@ -53,24 +59,25 @@ QUERIES: dict[str, tuple[str, str | None]] = {
 RUN_FRESH_HOURS = 26
 
 
-def query(base: str, promql: str) -> list[dict]:
+def query(base: str, promql: str) -> list[dict[str, Any]]:
     url = f"{base.rstrip('/')}/api/v1/query?{urllib.parse.urlencode({'query': promql})}"
     with urllib.request.urlopen(url, timeout=30) as response:
         body = json.load(response)
     if body.get("status") != "success":
         raise RuntimeError(f"query failed: {promql}")
-    return body["data"]["result"]
+    result: list[dict[str, Any]] = body["data"]["result"]
+    return result
 
 
-def single(result: list[dict]) -> float | None:
+def single(result: list[dict[str, Any]]) -> float | None:
     return float(result[0]["value"][1]) if result else None
 
 
-def by_label(result: list[dict], label: str) -> dict[str, float]:
+def by_label(result: list[dict[str, Any]], label: str) -> dict[str, float]:
     return {r["metric"].get(label, ""): float(r["value"][1]) for r in result}
 
 
-def build(results: dict[str, list[dict]], now: datetime) -> dict:
+def build(results: dict[str, list[dict[str, Any]]], now: datetime) -> dict[str, Any]:
     """Shape the raw query results into the published figures."""
     availability = by_label(results["availability_30d"], "instance")
     since = by_label(results["availability_since"], "instance")
@@ -95,7 +102,7 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
         "klarflux": {
             "status": _fresh(single(results["run_timestamp"]), now),
             "last_run": _date(single(results["run_timestamp"])),
-            # Whole numbers only: decimals would let readers infer how many postings are behind them.
+            # Whole numbers only: decimals would show how many postings are behind them.
             "days_to_application": _whole(single(results["days_to_application"])),
             "precision_percent": _whole(_percent(single(results["precision_ratio"]))),
             "recall_percent": _whole(_percent(single(results["recall_ratio"]))),
@@ -104,9 +111,15 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
         "fruehlux": {
             "status": _status(list(up.values())),
             "availability_30d_percent": {
-                "overall": round(100 * sum(availability.values()) / len(availability), 2) if availability else None,
-                "sites": {site: round(100 * value, 2) for site, value in sorted(availability.items())},
-                "measured_since": datetime.fromtimestamp(first, UTC).strftime("%Y-%m-%d") if first else None,
+                "overall": round(100 * sum(availability.values()) / len(availability), 2)
+                if availability
+                else None,
+                "sites": {
+                    site: round(100 * value, 2) for site, value in sorted(availability.items())
+                },
+                "measured_since": datetime.fromtimestamp(first, UTC).strftime("%Y-%m-%d")
+                if first
+                else None,
             },
             "lead_time": {
                 "last_minutes": _minutes(single(results["lead_time_last_seconds"])),
@@ -120,14 +133,14 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
 
 
 def _status(values: list[float]) -> str | None:
-    """"up" if every probe succeeds at export time, "down" if one fails, None without data."""
+    """ "up" if every probe succeeds at export time, "down" if one fails, None without data."""
     if not values:
         return None
     return "up" if all(v == 1 for v in values) else "down"
 
 
 def _fresh(timestamp: float | None, now: datetime) -> str | None:
-    """"up" if the last run is at most ``RUN_FRESH_HOURS`` old, "down" otherwise, None without data."""
+    """ "up" if the last run is recent (``RUN_FRESH_HOURS``), else "down"; None without data."""
     if timestamp is None:
         return None
     return "up" if now.timestamp() - timestamp <= RUN_FRESH_HOURS * 3600 else "down"
