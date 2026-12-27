@@ -4,9 +4,9 @@ name: Translate
 # Runs when a pull request is ready (not a draft) and on later pushes to it:
 # tools/translate.py translates German pages whose English page is missing or
 # outdated and this job commits the result to the pull request branch. The
-# push uses SITES_PUSH_TOKEN (fine-grained token, contents: write on this
-# repository only), because a push with the workflow's own token would not
-# start the checks again. Pull requests from forks get no secrets and are
+# push uses a token of this repository's own GitHub App, issued per run with
+# contents: write only (ADR-0006 in attentionmatters-dev/Attention-Matters),
+# because a push with the workflow's own token would not start the checks again. Pull requests from forks get no secrets and are
 # skipped. Logs list file names only, never page text. Deviation from the
 # baseline "checkouts do not persist credentials" (factory.md in fruehlux):
 # this checkout keeps the token, because the job pushes.
@@ -29,10 +29,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Create bot token
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.ref }}
-          token: ${{ secrets.SITES_PUSH_TOKEN }}
+          token: ${{ steps.app.outputs.token }}
 
       - name: Translate missing and outdated English pages
         env:

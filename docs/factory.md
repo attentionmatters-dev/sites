@@ -13,7 +13,7 @@ The scripts have their reference implementation and tests in [fruehlux](https://
 | Hard rules and working agreement | `CLAUDE.md` | fruehlux | adapted | Rules on page texts, journal posts and the design system are specific to the website. |
 | No tool attribution, commit identity | `CLAUDE.md`, `.claude/settings.json` | Klarflux via fruehlux | same | – |
 | Public write guard (no open weaknesses in public places) | `CLAUDE.md` (hard rule 6), `SECURITY.md`, `tools/public_write_guard.py`, `.claude/settings.json` (hook) | fruehlux | same | – |
-| Commit hygiene check | `tools/check_commit_hygiene.py` | fruehlux | same | – |
+| Commit hygiene check | `tools/check_commit_hygiene.py` | fruehlux | adapted | Accepts `am-sites-bot` as co-author, because GitHub adds the trailer when it squash-merges the pull requests of that app |
 | Pull request title check | `tools/check_pr_title.py` | fruehlux | same | – |
 | Removal of tool attribution | `tools/strip_attribution.py`, `.github/workflows/strip-attribution.yml` | fruehlux | same | – |
 | Actions pinned to commit SHAs, minimal workflow permissions | `.github/workflows/*.yml`, `tools/check_action_pins.py` | fruehlux | same | Replaces an own version since 2026-12-25. |
