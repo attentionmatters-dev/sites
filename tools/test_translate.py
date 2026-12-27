@@ -9,33 +9,41 @@ import translate
 
 
 class KeepSlug(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.dir = tempfile.TemporaryDirectory()
         self.target = Path(self.dir.name) / "fragen.md"
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         self.dir.cleanup()
 
-    def test_existing_english_slug_wins(self):
+    def test_existing_english_slug_wins(self) -> None:
         self.target.write_text('---\ntitle: "Old"\nslug: "questions"\n---\nOld\n', "utf-8")
-        result = translate.keep_own('---\ntitle: "New"\nslug: "fragen"\n---\nslug: x\n', self.target)
+        result = translate.keep_own(
+            '---\ntitle: "New"\nslug: "fragen"\n---\nslug: x\n', self.target
+        )
         self.assertEqual(result, '---\ntitle: "New"\nslug: "questions"\n---\nslug: x\n')
 
-    def test_existing_english_search_texts_win(self):
-        self.target.write_text('---\ntitle: "Old"\nseoTitle: "Own"\nseoDescription: "Mine"\n---\n', "utf-8")
-        result = translate.keep_own('---\ntitle: "New"\nseoTitle: "Translated"\nseoDescription: "Other"\n---\n', self.target)
+    def test_existing_english_search_texts_win(self) -> None:
+        self.target.write_text(
+            '---\ntitle: "Old"\nseoTitle: "Own"\nseoDescription: "Mine"\n---\n', "utf-8"
+        )
+        result = translate.keep_own(
+            '---\ntitle: "New"\nseoTitle: "Translated"\nseoDescription: "Other"\n---\n', self.target
+        )
         self.assertIn('title: "New"\nseoTitle: "Own"\nseoDescription: "Mine"', result)
 
-    def test_glossary_keys(self):
-        self.assertEqual(translate.glossary_keys('{{< g "b" >}}x{{< /g >}} {{< g "a" >}}y{{< /g >}}'), ["a", "b"])
+    def test_glossary_keys(self) -> None:
+        self.assertEqual(
+            translate.glossary_keys('{{< g "b" >}}x{{< /g >}} {{< g "a" >}}y{{< /g >}}'), ["a", "b"]
+        )
 
-    def test_new_page_stays_as_translated(self):
+    def test_new_page_stays_as_translated(self) -> None:
         text = '---\ntitle: "New"\nslug: "fragen"\n---\n'
         self.assertEqual(translate.keep_own(text, self.target), text)
 
 
 class Pending(unittest.TestCase):
-    def test_pages_maintained_by_hand_are_skipped_in_either_language(self):
+    def test_pages_maintained_by_hand_are_skipped_in_either_language(self) -> None:
         plain, fixed = "---\ntitle: T\n---\nx\n", "---\ntitle: T\ntranslate: false\n---\nx\n"
         with tempfile.TemporaryDirectory() as tmp:
             for name, text in (("de/a", plain), ("de/b", fixed), ("de/c", plain), ("en/c", fixed)):

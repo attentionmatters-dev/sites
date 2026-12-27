@@ -41,8 +41,8 @@ The input is a Markdown file with YAML front matter. Return the complete file
 and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
   Translate only the values of these keys: title, seoTitle, seoDescription, description, question,
-  lead, lab, why, storyLabel, story, about, experienceLabel, experience, outcome, label, text, summary, alt, note, source,
-  and under architecture.facts: type, runtime, tech, model, gdpr, cost.
+  lead, lab, why, storyLabel, story, about, experienceLabel, experience, outcome, label, text,
+  summary, alt, note, source, and under architecture.facts: type, runtime, tech, model, gdpr, cost.
   Keep every other value as it is (dates, projects, tags, layout, mark,
   project, url, name, icon, favicon, repo, stack, cta url, adr, norm).
 - Keep Markdown structure, links and their targets, image paths, code blocks,
@@ -74,7 +74,9 @@ def recorded(target: Path) -> str | None:
 
 
 def by_hand(page: Path) -> bool:
-    return page.exists() and bool(re.search(r"^translate: false$", front(page.read_text("utf-8")), re.M))
+    return page.exists() and bool(
+        re.search(r"^translate: false$", front(page.read_text("utf-8")), re.M)
+    )
 
 
 def pending() -> list[tuple[Path, Path]]:
@@ -114,7 +116,9 @@ def keep_own(text: str, target: Path) -> str:
     for key in ("slug", "seoTitle", "seoDescription"):
         own = re.search(rf"^{key}: .*$", old, re.M)
         if own:
-            head = re.sub(rf"^{key}: .*$", lambda _: own.group(0), head, flags=re.M)
+            # Escaped, because the replacement of re.sub gives backslashes a meaning.
+            line = own.group(0).replace("\\", r"\\")
+            head = re.sub(rf"^{key}: .*$", line, head, flags=re.M)
     return f"---\n{head}\n---\n" + text[match.end() :]
 
 
@@ -160,7 +164,7 @@ def main() -> int:
     if not key:
         print("OPENAI_API_KEY is not set.", file=sys.stderr)
         return 1
-    for (source, target), name in zip(todo, names):
+    for (source, target), name in zip(todo, names, strict=True):
         text = source.read_text("utf-8")
         result = translate(text, key)
         if keys(result) != keys(text):

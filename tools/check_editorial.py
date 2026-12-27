@@ -37,6 +37,7 @@ import re
 import sys
 import tomllib
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 INVENTORY = ROOT / "editorial" / "inventory.toml"
@@ -80,7 +81,11 @@ def words(text: str) -> int:
 def fingerprint(text: str) -> str:
     """Hash of titles, description and body; glossary links do not count."""
     front, body = split(text)
-    parts = [value(front, "title") or "", value(front, "description") or "", SHORTCODE.sub("", body)]
+    parts = [
+        value(front, "title") or "",
+        value(front, "description") or "",
+        SHORTCODE.sub("", body),
+    ]
     if search := value(front, "seoTitle"):
         parts.append(search)
     return hashlib.sha256("\n".join(parts).strip().encode()).hexdigest()[:12]
@@ -94,7 +99,9 @@ def check_search(kind: str, text: str, note: str | None = None) -> list[str]:
     if not 0 < len(title) <= MAX_TITLE:
         errors.append(f"seoTitle has {len(title)} characters, needs 1 to {MAX_TITLE}")
     if (length := len(value(front, "description") or "")) not in DESCRIPTION:
-        errors.append(f"description has {length} characters, needs {DESCRIPTION[0]} to {DESCRIPTION[-1]}")
+        errors.append(
+            f"description has {length} characters, needs {DESCRIPTION[0]} to {DESCRIPTION[-1]}"
+        )
     if kind == "journal" and not EVIDENCE.search(body):
         errors.append("no link to public evidence")
     if kind == "glossary" and not LINK.search(body):
@@ -104,7 +111,7 @@ def check_search(kind: str, text: str, note: str | None = None) -> list[str]:
     return errors
 
 
-def check_text(name: str, kind: str, entry: dict, text: str) -> list[str]:
+def check_text(name: str, kind: str, entry: dict[str, Any], text: str) -> list[str]:
     front, _ = split(text)
     errors = []
     for key in ("url", "slug"):
@@ -146,13 +153,15 @@ def check_text(name: str, kind: str, entry: dict, text: str) -> list[str]:
         if entry.get("result") not in (None, "rewritten", "kept"):
             errors.append('result must be "rewritten" or "kept"')
         if entry.get("text") and entry["text"] != fingerprint(text):
-            errors.append("changed after the review: check the text again, then record its fingerprint")
+            errors.append(
+                "changed after the review: check the text again, then record its fingerprint"
+            )
         if (entry.get("recipe") or 0) >= 2:
             errors += check_search(kind, text, entry.get("note"))
     return [f"{name}: {error}" for error in errors]
 
 
-def check(inventory: dict, content: Path) -> list[str]:
+def check(inventory: dict[str, Any], content: Path) -> list[str]:
     errors = []
     titles: dict[str, str] = {}
     for kind, folder in FOLDERS.items():
@@ -160,13 +169,17 @@ def check(inventory: dict, content: Path) -> list[str]:
         files = {p.stem: p for p in (content / folder).glob("*.md") if p.name != "_index.md"}
         manual = {key for key, path in files.items() if by_hand(path.read_text("utf-8"))}
         for key in sorted(manual & entries.keys()):
-            errors.append(f"{folder}/{key}: maintained by hand (translate: false), remove its entry")
+            errors.append(
+                f"{folder}/{key}: maintained by hand (translate: false), remove its entry"
+            )
         files = {key: path for key, path in files.items() if key not in manual}
         entries = {key: entry for key, entry in entries.items() if key not in manual}
         for key in sorted(files.keys() - entries.keys()):
             errors.append(f"{folder}/{key}: no entry in editorial/inventory.toml")
         for key in sorted(entries.keys() - files.keys()):
-            errors.append(f"{folder}/{key}: in the inventory, but the file is gone (address changed?)")
+            errors.append(
+                f"{folder}/{key}: in the inventory, but the file is gone (address changed?)"
+            )
         for key in sorted(entries.keys() & files.keys()):
             text = files[key].read_text("utf-8")
             errors += check_text(f"{folder}/{key}", kind, entries[key], text)
@@ -195,7 +208,10 @@ def main(argv: list[str]) -> int:
     if argv == ["--open"]:
         for name, entry in entries:
             if entry.get("state") != "reviewed":
-                print(f"{entry.get('state')}  {name}" + ("" if entry.get("sources") else "  (no source yet)"))
+                print(
+                    f"{entry.get('state')}  {name}"
+                    + ("" if entry.get("sources") else "  (no source yet)")
+                )
         return 0
 
     errors = check(inventory, CONTENT)
@@ -203,7 +219,10 @@ def main(argv: list[str]) -> int:
     done = sum(entry.get("state") == "reviewed" for _, entry in entries)
     blocked = sum(entry.get("state") == "blocked" for _, entry in entries)
     bare = sum(not entry.get("sources") for _, entry in entries)
-    print(f"Editorial inventory: {done} of {len(entries)} reviewed, {blocked} blocked, {bare} without a source.")
+    print(
+        f"Editorial inventory: {done} of {len(entries)} reviewed, {blocked} blocked, "
+        f"{bare} without a source."
+    )
     return 1 if errors else 0
 
 

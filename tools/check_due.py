@@ -19,9 +19,9 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Callable
 
 SITES = Path(__file__).resolve().parent.parent / "sites"
 OVERDUE = timedelta(hours=18)
@@ -41,7 +41,7 @@ def due(sites: Path, now: datetime) -> list[tuple[str, datetime]]:
             continue
         date = datetime.fromisoformat(match[1])
         if date.tzinfo is None:
-            date = date.replace(tzinfo=timezone.utc)
+            date = date.replace(tzinfo=UTC)
         if date <= now:
             host, _, language, folder, _ = path.relative_to(sites).parts
             found.append((f"https://{host}/{language}/{folder}/{path.stem.lower()}/", date))
@@ -49,17 +49,21 @@ def due(sites: Path, now: datetime) -> list[tuple[str, datetime]]:
 
 
 def status(address: str) -> int:
-    request = urllib.request.Request(address, method="HEAD", headers={"User-Agent": "publish-due-check"})
+    request = urllib.request.Request(
+        address, method="HEAD", headers={"User-Agent": "publish-due-check"}
+    )
     try:
         with urllib.request.urlopen(request, timeout=20) as answer:
-            return answer.status
+            return int(answer.status)
     except urllib.error.HTTPError as error:
         return error.code
     except OSError:
         return 0
 
 
-def check(posts: list[tuple[str, datetime]], now: datetime, fetch: Status = status) -> tuple[bool, bool, list[str]]:
+def check(
+    posts: list[tuple[str, datetime]], now: datetime, fetch: Status = status
+) -> tuple[bool, bool, list[str]]:
     """(missing, overdue, addresses with another problem)"""
     missing = overdue = False
     broken = []
@@ -75,7 +79,7 @@ def check(posts: list[tuple[str, datetime]], now: datetime, fetch: Status = stat
 
 
 def main() -> int:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     posts = due(SITES, now)
     missing, overdue, broken = check(posts, now)
     print(f"{len(posts)} due post(s) checked, missing: {missing}, overdue: {overdue}")

@@ -88,23 +88,35 @@ def _first(body: str, key: str, regex: re.Pattern[str]) -> str:
             if any(a <= m.start() < b for a, b in spans):
                 continue
             lines[i] = (
-                line[: m.start()] + f'{{{{< g "{key}" >}}}}{m.group(1)}{{{{< /g >}}}}' + line[m.end() :]
+                line[: m.start()]
+                + f'{{{{< g "{key}" >}}}}{m.group(1)}{{{{< /g >}}}}'
+                + line[m.end() :]
             )
             return "\n".join(lines)
     return body
 
 
-def follow(source: Path, target: Path, new: str, terms: dict[str, list[str]], own: str | None) -> None:
+def follow(
+    source: Path, target: Path, new: str, terms: dict[str, list[str]], own: str | None
+) -> None:
     """Write the linked German text and keep a current English page current."""
-    current = not translate.by_hand(target) and translate.recorded(target) == translate.fingerprint(source)
+    current = not translate.by_hand(target) and translate.recorded(target) == translate.fingerprint(
+        source
+    )
     old = source.read_text("utf-8")
     source.write_text(new, "utf-8")
     if not current:
         return
-    added = {k: v for k, v in terms.items() if f'{{{{< g "{k}" >}}}}' in new and f'{{{{< g "{k}" >}}}}' not in old}
+    added = {
+        k: v
+        for k, v in terms.items()
+        if f'{{{{< g "{k}" >}}}}' in new and f'{{{{< g "{k}" >}}}}' not in old
+    }
     text = link(target.read_text("utf-8"), added, own)
     value = translate.fingerprint(source)
-    target.write_text(re.sub(r'^sourceHash: .*$', f'sourceHash: "{value}"', text, count=1, flags=re.M), "utf-8")
+    target.write_text(
+        re.sub(r"^sourceHash: .*$", f'sourceHash: "{value}"', text, count=1, flags=re.M), "utf-8"
+    )
 
 
 def targets(site: Path) -> list[tuple[Path, str | None]]:

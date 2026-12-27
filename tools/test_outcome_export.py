@@ -1,17 +1,19 @@
 import unittest
 from datetime import UTC, datetime
+from typing import Any
+from unittest import mock
 
-from outcome_export import QUERIES, build
+from outcome_export import QUERIES, build, query
 
 NOW = datetime(2026, 12, 21, 5, 0, tzinfo=UTC)
 
 
-def vector(value, **labels):
+def vector(value: float, **labels: str) -> dict[str, Any]:
     return {"metric": labels, "value": [0, str(value)]}
 
 
 class BuildTest(unittest.TestCase):
-    def test_figures_from_results(self):
+    def test_figures_from_results(self) -> None:
         results = {
             "availability_30d": [
                 vector(1, instance="https://attentionmatters.dev/"),
@@ -50,7 +52,10 @@ class BuildTest(unittest.TestCase):
         self.assertEqual((lead["last_minutes"], lead["average_30d_minutes"]), (107, 79))
         self.assertEqual((lead["deployments_30d"], lead["dora_level"]), (27, "elite"))
         wuffchat = figures["wuffchat"]
-        self.assertEqual(wuffchat["quality"], {"percent": 92.1, "target_percent": 85.0, "evaluated": "2026-12-21"})
+        self.assertEqual(
+            wuffchat["quality"],
+            {"percent": 92.1, "target_percent": 85.0, "evaluated": "2026-12-21"},
+        )
         self.assertEqual(
             wuffchat["checks"], {"stays_in_role": True, "no_risky_advice": False, "ai_notice": True}
         )
@@ -66,12 +71,12 @@ class BuildTest(unittest.TestCase):
             },
         )
 
-    def test_klarflux_is_down_after_a_missed_run(self):
-        results = {name: [] for name in QUERIES}
+    def test_klarflux_is_down_after_a_missed_run(self) -> None:
+        results: dict[str, list[dict[str, Any]]] = {name: [] for name in QUERIES}
         results["run_timestamp"] = [vector(NOW.timestamp() - 27 * 3600)]
         self.assertEqual(build(results, NOW)["klarflux"]["status"], "down")
 
-    def test_missing_series_give_none(self):
+    def test_missing_series_give_none(self) -> None:
         figures = build({name: [] for name in QUERIES}, NOW)
         self.assertIsNone(figures["fruehlux"]["availability_30d_percent"]["overall"])
         self.assertIsNone(figures["fruehlux"]["lead_time"]["dora_level"])
@@ -81,6 +86,19 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(figures["wuffchat"]["checks"]["ai_notice"])
         self.assertIsNone(figures["klarflux"]["status"])
         self.assertIsNone(figures["klarflux"]["recall_percent"])
+
+
+class QueryTest(unittest.TestCase):
+    def query(self, body: str) -> list[dict[str, Any]]:
+        with mock.patch(
+            "outcome_export.urllib.request.urlopen", mock.mock_open(read_data=body.encode())
+        ):
+            return query("http://localhost", "up")
+
+    def test_a_failed_query_is_an_error(self) -> None:
+        self.assertEqual(self.query('{"status": "success", "data": {"result": []}}'), [])
+        with self.assertRaises(RuntimeError):
+            self.query('{"status": "error"}')
 
 
 if __name__ == "__main__":
