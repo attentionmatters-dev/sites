@@ -320,7 +320,7 @@ details.more p { margin: 0 0 var(--space-6); line-height: 1.65; }
 /* Footer */
 footer { margin-top: var(--space-16); padding: var(--space-8) 0 calc(var(--space-8) + var(--tab-h)); font-size: var(--text-sm); color: var(--mu); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); border-top: 1px solid var(--line); }
 footer a { color: var(--tx2); }
-.stance { color: var(--tx); font-weight: 600; }
+.stance { color: var(--tx); font-weight: 600; } .pulls { margin-left: auto; font-family: var(--font-code); }
 
 /* Tab bar: phones only */
 .tabbar { display: none; }

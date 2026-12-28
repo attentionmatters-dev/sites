@@ -9,7 +9,9 @@ name: Outcome figures
 # no Tailscale secret is stored. Branch, pull request and auto-merge use
 # a token of this repository's own GitHub App, issued per run (ADR-0006 in
 # attentionmatters-dev/Attention-Matters), because the workflow's own token
-# would not start the checks. Deviation from the baseline "checkouts do not persist credentials"
+# would not start the checks. The same pull request carries the number of merged
+# pull requests for the footer (tools/count_pulls.py), read from public
+# repositories with the workflow's own token. Deviation from the baseline "checkouts do not persist credentials"
 # (factory.md in fruehlux): this checkout keeps the token, because the job pushes.
 
 on:
@@ -56,6 +58,11 @@ jobs:
           PROMETHEUS_URL: http://${{ vars.NAS_TAILNET_ADDRESS }}:9090
         run: python3 tools/outcome_export.py
 
+      - name: Count the merged pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/count_pulls.py
+
       - name: Open the pull request
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
@@ -70,7 +77,7 @@ jobs:
           git config user.name "am-sites-bot[bot]"
           git config user.email "374226127+am-sites-bot[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add sites/attentionmatters.dev/data/outcome.json
+          git add sites/attentionmatters.dev/data/outcome.json sites/attentionmatters.dev/data/pulls.json
           git commit -m "chore: update outcome figures"
           git push --force origin "$branch"
           # Only an open pull request counts; a merged one of an earlier run that day
