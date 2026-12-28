@@ -366,9 +366,9 @@ sources = [
 state = "reviewed"
 question = "Welche Belege entscheiden, ob eine Option passt?"
 recipe = 2
-reviewed = "2026-12-27"
+reviewed = "2026-12-28"
 result = "rewritten"
-text = "7e56e6d5048c"
+text = "8e108b176d67"
 
 [journal."2026-12-10-oeffentliche-tuer"]
 date = "2026-12-10"
@@ -560,9 +560,9 @@ sources = ["klarflux#299", "klarflux#309", "klarflux#314"]
 state = "reviewed"
 question = "Wie bemerkt man, dass ein fehlerfreier Lauf nichts geliefert hat?"
 recipe = 2
-reviewed = "2026-12-27"
+reviewed = "2026-12-28"
 result = "rewritten"
-text = "49778dcd8b93"
+text = "d00608a5310c"
 
 [journal."2026-12-18-neuaufbau-ohne-handarbeit"]
 date = "2026-12-18"

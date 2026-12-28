@@ -27,6 +27,6 @@ Ein Titel allein reicht nie für „passt“. Weil das eine feste Regel ist und 
 
 Die Passungsprüfung beantwortet jetzt zwei Fragen statt einer. Ob sie dabei zu streng wird, haben wir mit einem Testsatz aus erfundenen Anzeigen geprüft, den wir um Fälle mit fehlender Pflichtanforderung und mit nur wünschenswerten Anforderungen erweitert haben. Wir haben die 19 Testfälle zehnmal durchlaufen lassen, und in keinem Lauf hat sie eine passende Anzeige als unpassend eingestuft. Ein bis zwei passende galten je Lauf allerdings als „unsicher“, und ein Testsatz zeigt nur, was in ihm vorkommt.
 
-Das {{< g "quality-gate" >}}Quality Gate{{< /g >}} misst künftige Änderungen jetzt an diesem neuen Stand.
+Für das {{< g "quality-gate" >}}Quality Gate{{< /g >}} diente dieses Ergebnis damals als Vergleichswert für die nächste Änderung.
 
 **Was ich daraus mitnehme:** Interesse und Fähigkeit sind zwei Fragen und brauchen eigene Belege. Ein kurzes, geprüftes Kompetenzprofil im Prompt ist gutes Context Engineering, weil es nur enthält, was für die Frage zählt. Was eine feste Regel ist, gehört als Guardrail in den Code und nicht nur in den Prompt.
