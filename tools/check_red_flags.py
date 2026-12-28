@@ -112,7 +112,10 @@ def text_before(base: str, name: str) -> str:
             ["git", "merge-base", base, "HEAD"], check=True, capture_output=True, text=True
         ).stdout.strip()
     listed = subprocess.run(
-        ["git", "ls-tree", "--name-only", base, "--", name], check=True, capture_output=True, text=True
+        ["git", "ls-tree", "--name-only", base, "--", name],
+        check=True,
+        capture_output=True,
+        text=True,
     ).stdout
     if not listed.strip():
         return ""

@@ -60,14 +60,18 @@ class FollowTest(unittest.TestCase):
         self.new = link(HEAD + "Im Schattenmodus.\n", {"shadow-mode": ["Schattenmodus"]})
 
     def write_english(self, value: str) -> None:
-        self.en.write_text(f'---\ntitle: "T"\nsourceHash: "{value}"\n---\nIn shadow mode, by hand.\n', "utf-8")
+        self.en.write_text(
+            f'---\ntitle: "T"\nsourceHash: "{value}"\n---\nIn shadow mode, by hand.\n', "utf-8"
+        )
 
     def test_current_english_page_keeps_its_text_and_gets_the_link(self) -> None:
         self.write_english(translate.fingerprint(self.de))
         follow(self.de, self.en, self.new, {"shadow-mode": ["shadow mode"]}, None)
         self.assertEqual(self.de.read_text("utf-8"), self.new)
         self.assertEqual(translate.recorded(self.en), translate.fingerprint(self.de))
-        self.assertIn('In {{< g "shadow-mode" >}}shadow mode{{< /g >}}, by hand.', self.en.read_text("utf-8"))
+        self.assertIn(
+            'In {{< g "shadow-mode" >}}shadow mode{{< /g >}}, by hand.', self.en.read_text("utf-8")
+        )
 
     def test_outdated_english_page_stays_outdated(self) -> None:
         self.write_english("0123456789abcdef")
@@ -78,14 +82,18 @@ class FollowTest(unittest.TestCase):
     def test_english_page_maintained_by_hand_stays_byte_identical(self) -> None:
         # Even with a matching fingerprint and unusual line ends, nothing is written.
         value = translate.fingerprint(self.de)
-        before = f'---\ntranslate: false\nsourceHash: "{value}"\n---\nIn shadow mode.  \r\n'.encode()
+        before = (
+            f'---\ntranslate: false\nsourceHash: "{value}"\n---\nIn shadow mode.  \r\n'.encode()
+        )
         self.en.write_bytes(before)
         follow(self.de, self.en, self.new, {"shadow-mode": ["shadow mode"]}, None)
         self.assertEqual(self.en.read_bytes(), before)
         self.assertEqual(self.de.read_text("utf-8"), self.new)
 
     def test_english_spellings(self) -> None:
-        self.de.write_text('---\nmatch: ["Schattenmodus"]\nmatchEn: ["shadow mode"]\n---\n', "utf-8")
+        self.de.write_text(
+            '---\nmatch: ["Schattenmodus"]\nmatchEn: ["shadow mode"]\n---\n', "utf-8"
+        )
         self.assertEqual(english(self.de), ["shadow mode"])
 
 

@@ -19,3 +19,14 @@ updates:
       interval: weekly
     commit-message:
       prefix: build
+
+  # Tools for the checks only; the pages use no Python packages.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    groups:
+      python:
+        patterns: ["*"]
