@@ -150,15 +150,15 @@ text = "5a700892fbfa"
 date = "2026-12-06"
 projects = ["klarflux"]
 sources = [
-  "klarflux#209",
-  "klarflux:docs/architecture/adr/0031-writer-agent-and-recruiter-review.md",
+  "klarflux:.claude/skills/draft-application/writer.md",
+  "klarflux:.claude/skills/draft-application/recruiter.md",
 ]
 state = "reviewed"
-question = "Wie prüft eine KI einen Text, den sie selbst geschrieben hat?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "262534e8d749"
+question = "Kann dasselbe Sprachmodell seinen eigenen Text prüfen?"
+recipe = 2
+reviewed = "2026-12-27"
+result = "rewritten"
+text = "606030663358"
 
 [journal."2026-12-07-klarflux-post-mortem"]
 date = "2026-12-07"
@@ -279,15 +279,15 @@ date = "2026-12-09"
 projects = ["klarflux"]
 sources = [
   "klarflux#217",
-  "klarflux#258",
-  "klarflux:docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md",
+  "klarflux:docs/product/glossary.md",
+  "klarflux:docs/architecture/sheet-contract.md",
 ]
 state = "reviewed"
-question = "Wann darf eine KI selbst aussortieren?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "de171ab1fdb3"
+question = "Wann darf ein Filter vom Mitlaufen zum Aussortieren wechseln?"
+recipe = 2
+reviewed = "2026-12-27"
+result = "rewritten"
+text = "b2248b1e3844"
 
 [journal."2026-12-09-klarflux-quality-gate"]
 date = "2026-12-09"
@@ -359,15 +359,16 @@ text = "501c512d4cf2"
 date = "2026-12-10"
 projects = ["klarflux"]
 sources = [
-  "klarflux#268",
-  "klarflux:docs/architecture/adr/0033-role-fit-judges-ability.md",
+  "klarflux:src/klarflux/role_fit.py",
+  "klarflux:docs/product/glossary.md",
+  "klarflux:tests/fixtures/synthetic/eval_baseline.json",
 ]
 state = "reviewed"
-question = "Wie viel Kontext braucht ein Sprachmodell für eine gute Einschätzung?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "50f65cd939b9"
+question = "Welche Belege entscheiden, ob eine Option passt?"
+recipe = 2
+reviewed = "2026-12-28"
+result = "rewritten"
+text = "8e108b176d67"
 
 [journal."2026-12-10-oeffentliche-tuer"]
 date = "2026-12-10"
@@ -557,11 +558,11 @@ publish_date = "2026-12-28T00:00:00+01:00"
 projects = ["klarflux"]
 sources = ["klarflux#299", "klarflux#309", "klarflux#314"]
 state = "reviewed"
-question = "Wie merke ich, dass ein automatischer Ablauf still nichts mehr liefert?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "6245ac16439e"
+question = "Wie bemerkt man, dass ein fehlerfreier Lauf nichts geliefert hat?"
+recipe = 2
+reviewed = "2026-12-28"
+result = "rewritten"
+text = "d00608a5310c"
 
 [journal."2026-12-18-neuaufbau-ohne-handarbeit"]
 date = "2026-12-18"

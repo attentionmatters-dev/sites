@@ -1,27 +1,34 @@
 ---
 title: "Not just wanting, but being able"
-description: "How klarflux now also checks skills when matching a role, using a short competence profile in the prompt and a rule in the code."
+seoTitle: "AI matching: check interest and ability separately"
+description: "Matching should ask not only what someone wants, but also what they can do. Why a short profile is enough for that and a title is not sufficient evidence."
 date: 2026-12-10
 draft: false
 textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "llm", "prompt", "evaluation", "jobsuche"]
-sourceHash: "8818a6e0adcc8902"
+tags: ["klarflux", "llm", "prompt", "evaluation", "matching"]
+sourceHash: "dfe9c4aae06bf7a8"
 machineTranslated: true
 ---
 
 ## Context
 
-A role that sounds good is not yet a role I can fill. A good mountain guide therefore does not only ask which tour someone wants to do, but also about fitness and equipment. Up to 10 December, the matching check in klarflux mainly asked whether I wanted a role. So when reviewing the shortlist, I looked at why I rejected jobs that had been marked as a fit. Most often it came down to experience and skills the check had not asked about at all, and the jobs I kept least often were those that had been marked as a fit purely on the basis of their title. So the check was too generous in two places.
+An option that sounds good is not yet one that fits. A good mountain guide therefore asks not only which tour someone wants to do, but also about their fitness and equipment.
+
+klarflux is software that compares job ads with a user's profile. Its fit check, a small language model, had so far mainly asked whether someone wants a role. Whether they can also fill it was not considered. There was a second gap too: some ads are only available with a title, and even those could count as a fit although nothing was known about the requirements.
 
 ## Approach
 
-The obvious step would have been to give the model my complete inventory of experience. But that amounts to around 70,000 characters per call, full of details that do not matter for this question. Instead, we created a short summary in my profile, just as a mountain guide would ask for before the tour, in three groups: what I can do, what I am currently building, and what I am missing. I checked and approved it myself, and it lives only in the profile, not in the repository.
+The obvious step would have been to give the model everything that is stored about the user's experience. But that is a lot of text with many details that do not matter for this question. Instead, we added a short section on abilities to the profile, with three groups: what someone can do, what they are currently building up and what is missing. It is short enough for the user to check and approve in full.
 
-If a job ad requires something that is essential and central, and I am missing it, the role does not fit. Desirable or learnable things, on the other hand, never rule it out, and the model draws no conclusions from words like “Senior” or “Lead” alone. That a title alone is never enough for “fit” is a rule, not an assessment, so the code enforces it as well: if “fit” comes back without ad text, the code turns it into “uncertain”. The decision is set out in ADR-0033, because it replaces the previous, deliberately generous line.
+If an ad strictly requires something that is missing and that is central to the role, it does not fit. What is only desirable or can be learned, on the other hand, never rules an ad out.
+
+A title alone is never enough for "fits". Because this is a fixed rule and not an assessment, [the code enforces it as well](https://github.com/attentionmatters-dev/klarflux/blob/main/src/klarflux/role_fit.py): if the model still answers "fits" without the text of the ad, the code turns this into "uncertain".
 
 ## Result
 
-The test set was deliberately expanded to include roles with missing mandatory requirements and roles with only desirable requirements. In ten runs, the new prompt did not lose a single matching role, and the {{< g "quality-gate" >}}Quality Gate{{< /g >}} now measures against this new baseline. klarflux will reassess open roles in the next runs. The matching check now answers two questions instead of one: whether I want a role, and whether I can fill it.
+The fit check now answers two questions instead of one. To see whether this makes it too strict, we used a test set of invented ads, which we extended with cases where a mandatory requirement is missing and cases with merely desirable requirements. We ran the 19 test cases ten times, and in no run did it classify a suitable ad as unsuitable. However, one or two suitable ads per run were rated "uncertain", and a test set only shows what it contains.
 
-**What I take away from this:** A short, curated competence profile in the prompt is good context engineering: it contains only what matters for the question and can be checked completely. Anything that is a fixed rule belongs as a guardrail in the code, not just in the prompt, and every prompt change needs extended test cases and a new baseline.
+For the {{< g "quality-gate" >}}quality gate{{< /g >}}, this result served at the time as the baseline for the next change.
+
+**What I take from this:** Interest and ability are two questions, and each needs its own evidence. A short, checked competence profile in the prompt is good context engineering because it contains only what matters for the question. A fixed rule belongs in the code as a guardrail and not just in the prompt.
