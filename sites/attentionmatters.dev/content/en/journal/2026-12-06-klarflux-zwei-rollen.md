@@ -13,7 +13,7 @@ machineTranslated: true
 
 ## Context
 
-More rules do not make a text better if the same pair of eyes writes and checks it. klarflux is software that, among other things, drafts documents to match a job ad. This is done by a Claude skill, a set of instructions that the AI follows step by step. Until now, a single session gathered everything, wrote the text and checked it at the end itself.
+More rules do not make a text better if the same pair of eyes writes and checks it. klarflux is software that, among other things, drafts documents to match a job ad. This is done by a Claude skill, a set of instructions that the AI follows step by step. Until now, a single session gathered everything, wrote the text and, at the end, checked its own work.
 
 This showed two weaknesses. The texts liked to tell a nice story instead of starting with the task in question. And whether they matched the ad was only checked at the very end, when the drafts were already finished.
 
@@ -29,6 +29,6 @@ Whatever can be improved with the existing facts goes back to the writing role a
 
 The user now sees a draft only once it has been reviewed. Whether this means less rework is a hypothesis and has not been measured yet.
 
-One limit remains: both roles are taken by the same model. Only the context is separate, and what the model fundamentally misjudges it can miss both when writing and when reviewing. The final check and the decision whether a text goes out therefore stay with a human ({{< g "human-in-the-loop" >}}Human in the Loop{{< /g >}}). Strictly speaking, that makes three pairs of eyes.
+One limit remains: both roles are taken by the same model. Only the context is separate, and if the model fundamentally misjudges something, it can miss it both when writing and when reviewing. The final check and the decision whether a text goes out therefore stay with a human ({{< g "human-in-the-loop" >}}human in the loop{{< /g >}}). Strictly speaking, that makes three pairs of eyes.
 
 **What I take from this:** A generator-critic pattern separates the context of writing and review, so that the review reads without bias. A short briefing gives both roles the same standard, and evidence for every claim makes the review traceable.

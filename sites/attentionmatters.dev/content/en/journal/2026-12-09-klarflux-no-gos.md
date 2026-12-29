@@ -1,7 +1,7 @@
 ---
-title: "First with the driving instructor, then on my own"
+title: "First with the driving instructor, then alone"
 seoTitle: "Shadow mode: when may an AI filter start excluding?"
-description: "An AI filter first runs in shadow mode. How a comparison with retained examples shows whether it may exclude items, and what stays checkable afterwards."
+description: "An AI filter first runs in shadow mode. How a comparison with examples that were kept shows whether it may exclude items, and what stays checkable afterwards."
 date: 2026-12-09
 draft: false
 textLang: "de"

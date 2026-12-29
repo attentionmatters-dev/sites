@@ -15,7 +15,7 @@ machineTranslated: true
 
 An option that sounds good is not yet one that fits. A good mountain guide therefore asks not only which tour someone wants to do, but also about their fitness and equipment.
 
-klarflux is software that compares job ads with a user's profile. Its fit check, a small language model, has so far mainly asked whether someone wants a role. Whether they can also fill it was not considered. There was a second gap too: some ads are only available with a title, and even those could count as a fit although nothing was known about the requirements.
+klarflux is software that compares job ads with a user's profile. Its fit check, a small language model, had so far mainly asked whether someone wants a role. Whether they can also fill it was not considered. There was a second gap too: some ads are only available with a title, and even those could count as a fit although nothing was known about the requirements.
 
 ## Approach
 
@@ -27,7 +27,7 @@ A title alone is never enough for "fits". Because this is a fixed rule and not a
 
 ## Result
 
-The fit check now answers two questions instead of one. To see whether this makes it too strict, we used a test set of invented ads, which we extended with cases where a mandatory requirement is missing and cases with merely desirable requirements. We ran the 19 test cases ten times, and in no run did it classify a fitting ad as unfitting. However, one or two fitting ads per run were rated "uncertain", and a test set only shows what it contains.
+The fit check now answers two questions instead of one. To see whether this makes it too strict, we used a test set of invented ads, which we extended with cases where a mandatory requirement is missing and cases with merely desirable requirements. We ran the 19 test cases ten times, and in no run did it classify a suitable ad as unsuitable. However, one or two suitable ads per run were rated "uncertain", and a test set only shows what it contains.
 
 For the {{< g "quality-gate" >}}quality gate{{< /g >}}, this result served at the time as the baseline for the next change.
 
