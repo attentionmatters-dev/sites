@@ -24,5 +24,8 @@ USER root
 RUN apk upgrade --no-cache
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /out /usr/share/nginx/sites
+# The commit this image is built from, answered at /version (fruehlux ADR-0025).
+ARG APP_COMMIT=unknown
+RUN echo "$APP_COMMIT" > /usr/share/nginx/version
 USER 101:101
 EXPOSE 8080

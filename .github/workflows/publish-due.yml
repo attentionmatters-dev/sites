@@ -47,6 +47,8 @@ jobs:
       contents: read
       packages: write
     uses: ./.github/workflows/image.yml
+    # Lets the called workflow read the key of its environment "deploy".
+    secrets: inherit
 
   overdue:
     name: Report an overdue post
