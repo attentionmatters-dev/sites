@@ -48,11 +48,12 @@ architecture:
     - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
     - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
 performance:
+  note: "How accurately klarflux selects will be shown here once there are enough reviewed judgements for a completed period."
   quality:
     - { label: "Nothing suitable lost", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Goal: ≤ 1 in 20 roles wrongly filtered out" }
     - { label: "Daily run", norm: "ISO/IEC 25010", text: "Goal: every scheduled run succeeds" }
     - { label: "Cost cap", norm: "ISO/IEC 25010", text: "Goal: ≤ 15 € AI costs per month" }
-  source: "Benchmark: precision and recall from information retrieval. Measurement: my judgements on the shortlist, weekly sample of filtered-out roles, daily export."
-sourceHash: "12033d6ea8aae829"
+  source: "Benchmark: precision and recall from information retrieval. The status shows whether the last run was at most 26 hours old at the time of the export."
+sourceHash: "27d5b366d0721bdb"
 machineTranslated: true
 ---

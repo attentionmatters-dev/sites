@@ -35,9 +35,6 @@ class BuildTest(unittest.TestCase):
             "stays_in_role": [vector(1)],
             "no_risky_advice": [vector(0)],
             "ai_notice": [vector(1, instance="https://app.wuffchat.de/")],
-            "days_to_application": [vector(4.25)],
-            "precision_ratio": [vector(0.7531)],
-            "recall_ratio": [vector(0.375)],
             "run_timestamp": [vector(NOW.timestamp() - 3600)],
         }
         figures = build(results, NOW)
@@ -64,10 +61,6 @@ class BuildTest(unittest.TestCase):
             {
                 "status": "up",
                 "last_run": "2026-12-21",
-                "days_to_application": 4,
-                "precision_percent": 75,
-                "recall_percent": 38,
-                "recall_estimated": True,
             },
         )
 
@@ -75,6 +68,12 @@ class BuildTest(unittest.TestCase):
         results: dict[str, list[dict[str, Any]]] = {name: [] for name in QUERIES}
         results["run_timestamp"] = [vector(NOW.timestamp() - 27 * 3600)]
         self.assertEqual(build(results, NOW)["klarflux"]["status"], "down")
+
+    def test_klarflux_exports_only_status_and_last_run(self) -> None:
+        klarflux = [promql for promql, _ in QUERIES.values() if "klarflux" in promql]
+        self.assertFalse([promql for promql in klarflux if "run_timestamp" not in promql])
+        figures = build({name: [] for name in QUERIES}, NOW)
+        self.assertEqual(set(figures["klarflux"]), {"status", "last_run"})
 
     def test_missing_series_give_none(self) -> None:
         figures = build({name: [] for name in QUERIES}, NOW)
@@ -85,7 +84,6 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(figures["wuffchat"]["quality"]["percent"])
         self.assertIsNone(figures["wuffchat"]["checks"]["ai_notice"])
         self.assertIsNone(figures["klarflux"]["status"])
-        self.assertIsNone(figures["klarflux"]["recall_percent"])
 
 
 class QueryTest(unittest.TestCase):

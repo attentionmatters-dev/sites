@@ -11,7 +11,8 @@ later how to show the figures. ``status`` is the state at export time
 quality and checks come from its weekly evaluation; ``ai_notice`` is the probe of
 the chat page. Klarflux's figures come from its daily run (klarflux
 docs/product/outcome-kpis.md); its status is "up" while the last run is at most
-26 hours old.
+26 hours old. Its quality figures are left out until klarflux publishes them per
+completed period with a minimum sample.
 
 Usage: ``PROMETHEUS_URL=http://<host>:9090 python3 tools/outcome_export.py``
 """
@@ -51,9 +52,6 @@ QUERIES: dict[str, tuple[str, str | None]] = {
     "no_risky_advice": ("outcome_dogbot_no_risky_advice", None),
     "ai_notice": ('probe_success{job="blackbox-ai-notice"}', None),
     # Klarflux: daily run (klarflux docs/product/outcome-kpis.md).
-    "days_to_application": ("outcome_klarflux_days_to_application", None),
-    "precision_ratio": ("outcome_klarflux_precision_ratio", None),
-    "recall_ratio": ("outcome_klarflux_recall_ratio", None),
     "run_timestamp": ("outcome_klarflux_run_timestamp_seconds", None),
 }
 RUN_FRESH_HOURS = 26
@@ -102,11 +100,6 @@ def build(results: dict[str, list[dict[str, Any]]], now: datetime) -> dict[str, 
         "klarflux": {
             "status": _fresh(single(results["run_timestamp"]), now),
             "last_run": _date(single(results["run_timestamp"])),
-            # Whole numbers only: decimals would show how many postings are behind them.
-            "days_to_application": _whole(single(results["days_to_application"])),
-            "precision_percent": _whole(_percent(single(results["precision_ratio"]))),
-            "recall_percent": _whole(_percent(single(results["recall_ratio"]))),
-            "recall_estimated": True,
         },
         "fruehlux": {
             "status": _status(list(up.values())),
@@ -165,10 +158,6 @@ def _check(value: float | None) -> bool | None:
 
 def _minutes(seconds: float | None) -> int | None:
     return round(seconds / 60) if seconds is not None else None
-
-
-def _whole(value: float | None) -> int | None:
-    return round(value) if value is not None else None
 
 
 def _int(value: float | None) -> int | None:
