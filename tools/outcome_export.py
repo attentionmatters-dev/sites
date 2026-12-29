@@ -46,8 +46,8 @@ QUERIES: dict[str, tuple[str, str | None]] = {
         None,
     ),
     "deployment_since": ("outcome_fruehlux_deployment_since_timestamp_seconds", None),
-    "critical_findings": ("outcome_fruehlux_critical_findings", None),
-    "scan_timestamp": ("outcome_fruehlux_scan_timestamp_seconds", None),
+    "critical_findings": ("sum(outcome_fruehlux_critical_findings)", None),
+    "scan_timestamp": ("min(outcome_fruehlux_scan_timestamp_seconds)", None),
     # WuffChat: weekly evaluation (dogbot docs/outcome-kpis.md).
     "quality_ratio": ("outcome_dogbot_quality_ratio", None),
     "quality_target_ratio": ("outcome_dogbot_quality_target_ratio", None),
