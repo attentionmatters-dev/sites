@@ -1,5 +1,5 @@
 {{- /* Tab "Leistung": status and figures from data/outcome.json (daily export, see README) and
-       hypotheses with their state (confirmed, on_track, refuted) as a dot; its meaning is read out by screen readers only. Figures of a project come from partials/figures/<mark>.html. */ -}}
+       hypotheses with their state (confirmed, on_track, refuted) as a signal; its meaning is read out by screen readers only. Figures of a project come from partials/figures/<mark>.html. */ -}}
 {{- $out := site.Data.outcome -}}
 {{- $d := index ($out | default dict) .Params.mark -}}
 {{- $p := .Params.performance | default dict -}}
@@ -19,7 +19,7 @@
   <h3>{{ T "hypotheses" }}</h3>
   {{- with $p.hypotheses }}
   <ul class="hypos">{{ range . }}
-    <li><i class="dot {{ .state }}" role="img" aria-label="{{ T (printf "hypothesis_%s" .state) }}"></i><span>{{ .text }}{{ with .note }}<small>{{ . }}</small>{{ end }}</span></li>{{ end }}
+    <li><b class="signal {{ .state }}" role="img" aria-label="{{ T (printf "hypothesis_%s" .state) }}"><i></i><i></i><i></i></b><span>{{ .text }}{{ with .note }}<small>{{ . }}</small>{{ end }}</span></li>{{ end }}
   </ul>
   {{- else }}
   <p class="soon">{{ T "hypothesesSoon" }}</p>

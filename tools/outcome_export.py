@@ -45,7 +45,6 @@ QUERIES: dict[str, tuple[str, str | None]] = {
         'outcome_fruehlux_deployment_avg30d_seconds{app="all"}',
         None,
     ),
-    "deployment_since": ("outcome_fruehlux_deployment_since_timestamp_seconds", None),
     "critical_findings": ("sum(outcome_fruehlux_critical_findings)", None),
     "scan_timestamp": ("min(outcome_fruehlux_scan_timestamp_seconds)", None),
     # WuffChat: weekly evaluation (dogbot docs/outcome-kpis.md).
@@ -117,7 +116,6 @@ def build(results: dict[str, list[dict[str, Any]]], now: datetime) -> dict[str, 
             },
             "deployment": {
                 "average_30d_minutes": _minutes(single(results["deployment_avg30d_seconds"])),
-                "measured_since": _date(single(results["deployment_since"])),
             },
             "critical_findings": _int(single(results["critical_findings"]))
             if _fresh(single(results["scan_timestamp"]), now, SCAN_FRESH_HOURS) == "up"

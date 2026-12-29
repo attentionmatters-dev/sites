@@ -65,10 +65,12 @@ a.chip:hover { background: var(--seg); }
 .diagram .dg-inv { fill: #FFFFFF; }
 .diagram .dg-inv2 { fill: var(--am-grey); font-size: 11px; }
 
-/* Hypotheses: the same colours, muted towards the grey of the page */
-.dot.confirmed { background: color-mix(in srgb, #1E9E5A 80%, var(--mu)); }
-.dot.on_track { background: color-mix(in srgb, var(--am-yellow) 80%, var(--mu)); }
-.dot.refuted { background: color-mix(in srgb, #D64545 80%, var(--mu)); }
+/* Hypotheses: a traffic light with three lights, one of them lit */
+.signal { display: inline-flex; gap: 3px; padding: 3px 4px; border-radius: 999px; background: #2B2F36; box-shadow: 0 0 0 1px var(--line); align-self: start; margin-top: 3px; }
+.signal i { width: 9px; height: 9px; border-radius: 50%; background: #565C66; }
+.signal.refuted i:nth-child(1) { background: #E5574F; }
+.signal.on_track i:nth-child(2) { background: var(--am-yellow); }
+.signal.confirmed i:nth-child(3) { background: #2FB36C; }
 
 @media (max-width: 40rem) {
   .ptabs { margin-bottom: var(--space-4); }

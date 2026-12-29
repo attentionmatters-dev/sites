@@ -29,7 +29,6 @@ class BuildTest(unittest.TestCase):
             "rebuild_count": [vector(1)],
             "rebuild_last": [vector(1796987520)],
             "deployment_avg30d_seconds": [vector(290)],
-            "deployment_since": [vector(1797782400)],
             "critical_findings": [vector(0)],
             "scan_timestamp": [vector(NOW.timestamp() - 3600)],
             "quality_ratio": [vector(0.9206)],
@@ -51,7 +50,7 @@ class BuildTest(unittest.TestCase):
         )
         self.assertEqual(
             figures["fruehlux"]["deployment"],
-            {"average_30d_minutes": 5, "measured_since": "2026-12-20"},
+            {"average_30d_minutes": 5},
         )
         self.assertEqual(figures["fruehlux"]["critical_findings"], 0)
         self.assertEqual(

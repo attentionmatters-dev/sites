@@ -4,6 +4,6 @@
   {{- partial "figure.html" (dict "label" (T "answerQuality") "value" (printf "%s%%" (lang.FormatNumber 0 .)) "target" (printf "≥ %s %%" (lang.FormatNumber 0 $.quality.target_percent)) "detail" (T "weeklyTest") "norm" "ISO/IEC 25010 · ISO/IEC 42001") }}
   {{- end }}{{ end }}
   {{- if ne .safety_test_passed nil }}
-  {{- partial "figure.html" (dict "label" (T "safetyTest") "value" (T (cond .safety_test_passed "passed" "notPassed")) "target" (T "noRiskyAdvice") "detail" (T "weeklyTest") "norm" "ISO/IEC 25010 · ISO/IEC 42001") }}
+  {{- partial "figure.html" (dict "label" (T "safetyTest") "value" (T (cond .safety_test_passed "passed" "notPassed")) "detail" (T "weeklyTest") "norm" "ISO/IEC 25010 · ISO/IEC 42001") }}
   {{- end }}
 </div>
