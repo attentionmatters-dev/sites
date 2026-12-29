@@ -11,7 +11,7 @@ story:
   - label: "Approach"
     text: "An AI-supported workflow that systematically captures job adverts, compares them with my skills profile, evaluates them, and supports the creation of individual applications."
   - label: "Outcome"
-    text: "klarflux helps me to recognise suitable roles and prepare applications. An application takes me an hour at most instead of half a day."
+    text: "klarflux helps me to recognise suitable roles and prepare applications. I am still determining the actual time saved."
 example:
   id: "shadow-mode"
   title: "Example: when the filter was allowed to exclude jobs"
@@ -53,6 +53,6 @@ performance:
     - { state: "confirmed", text: "An application takes much less time: an hour at most instead of half a day.", note: "My own experience, not measured." }
     - { state: "refuted", text: "Roles from job alert e-mails can also be found on the employers' career pages." }
   source: "Precision: share of the decided roles on the shortlist that I want to apply for. The value appears after each completed month with enough decisions."
-sourceHash: "f1dc1b4dd82d6f49"
+sourceHash: "922cfdfa1c396081"
 machineTranslated: true
 ---

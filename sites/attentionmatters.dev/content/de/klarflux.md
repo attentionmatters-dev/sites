@@ -11,7 +11,7 @@ story:
   - label: "Lösungsansatz"
     text: "Ein KI-gestützter Workflow, der Stellenangebote systematisch erfasst, mit meinem Kompetenzprofil abgleicht, bewertet und die Erstellung individueller Bewerbungen unterstützt."
   - label: "Outcome"
-    text: "klarflux unterstützt mich dabei, passende Stellen zu erkennen und Bewerbungen vorzubereiten. Für eine Bewerbung brauche ich höchstens eine Stunde statt eines halben Tages."
+    text: "klarflux unterstützt mich dabei, passende Stellen zu erkennen und Bewerbungen vorzubereiten. Den tatsächlichen Zeitgewinn ermittle ich noch."
 example:
   id: "shadow-mode"
   title: "Beispiel: Ab wann der Filter aussortieren durfte"
