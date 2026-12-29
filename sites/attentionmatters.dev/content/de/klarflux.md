@@ -11,7 +11,7 @@ story:
   - label: "Lösungsansatz"
     text: "Ein KI-gestützter Workflow, der Stellenangebote systematisch erfasst, mit meinem Kompetenzprofil abgleicht, bewertet und die Erstellung individueller Bewerbungen unterstützt."
   - label: "Outcome"
-    text: "klarflux unterstützt mich dabei, passende Stellen zu erkennen und Bewerbungen vorzubereiten. Den tatsächlichen Zeitgewinn ermittle ich noch."
+    text: "klarflux unterstützt mich dabei, passende Stellen zu erkennen und Bewerbungen vorzubereiten. Für eine Bewerbung brauche ich höchstens eine Stunde statt eines halben Tages."
 example:
   id: "shadow-mode"
   title: "Beispiel: Ab wann der Filter aussortieren durfte"
@@ -48,10 +48,9 @@ architecture:
     - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
     - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
 performance:
-  note: "Wie treffsicher klarflux auswählt, steht hier, sobald für einen abgeschlossenen Zeitraum genug geprüfte Urteile vorliegen."
-  quality:
-    - { label: "Nichts Passendes verloren", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Ziel: ≤ 1 von 20 Stellen fälschlich aussortiert" }
-    - { label: "Täglicher Lauf", norm: "ISO/IEC 25010", text: "Ziel: jeder geplante Lauf erfolgreich" }
-    - { label: "Kostendeckel", norm: "ISO/IEC 25010", text: "Ziel: ≤ 15 € KI-Kosten im Monat" }
-  source: "Benchmark: Precision und Recall aus dem Information Retrieval. Der Status zeigt, ob der letzte Lauf beim Export höchstens 26 Stunden zurücklag."
+  hypotheses:
+    - { state: "confirmed", text: "Wer seine Antriebe kennt, entdeckt passende Rollen, die er nicht gesucht hätte." }
+    - { state: "confirmed", text: "Eine Bewerbung kostet deutlich weniger Zeit: höchstens eine Stunde statt eines halben Tages.", note: "Eigene Erfahrung, nicht gemessen." }
+    - { state: "refuted", text: "Stellen aus Job-Mails finden sich auch auf den Karriereseiten der Arbeitgeber." }
+  source: "Precision: Anteil der entschiedenen Stellen auf der Shortlist, auf die ich mich bewerben will. Der Wert erscheint nach jedem abgeschlossenen Monat mit genug Entscheidungen."
 ---

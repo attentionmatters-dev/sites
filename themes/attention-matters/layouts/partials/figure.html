@@ -1,0 +1,12 @@
+{{- /* One figure of the tab "Leistung": label, value, target (optional), what was measured, norm behind the target. */ -}}
+<div>
+  <small>{{ .label }}</small>
+  <p class="v">{{ .value }}</p>
+  {{- with .target }}
+  <p class="s">{{ T "target" }} {{ . }}</p>
+  {{- end }}
+  {{- with .detail }}
+  <p class="s">{{ . }}</p>
+  {{- end }}
+  <p class="n">{{ .norm }}</p>
+</div>

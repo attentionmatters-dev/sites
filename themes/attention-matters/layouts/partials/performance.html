@@ -1,5 +1,5 @@
-{{- /* Tab "Leistung": status and figures from data/outcome.json (daily export, see README), hypotheses,
-       quality goals with their standard. Figures of a project come from partials/figures/<mark>.html. */ -}}
+{{- /* Tab "Leistung": status and figures from data/outcome.json (daily export, see README) and
+       hypotheses with their state (confirmed, on_track, refuted). Figures of a project come from partials/figures/<mark>.html. */ -}}
 {{- $out := site.Data.outcome -}}
 {{- $d := index ($out | default dict) .Params.mark -}}
 {{- $p := .Params.performance | default dict -}}
@@ -18,13 +18,11 @@
   {{- end }}
   <h3>{{ T "hypotheses" }}</h3>
   {{- with $p.hypotheses }}
-  <ul class="rows">{{ range . }}<li><b>{{ .label }}</b><span>{{ .text }}</span></li>{{ end }}</ul>
+  <ul class="hypos">{{ range . }}
+    <li><b><i class="dot {{ .state }}" aria-hidden="true"></i>{{ T (printf "hypothesis_%s" .state) }}</b><span>{{ .text }}{{ with .note }}<small>{{ . }}</small>{{ end }}</span></li>{{ end }}
+  </ul>
   {{- else }}
   <p class="soon">{{ T "hypothesesSoon" }}</p>
-  {{- end }}
-  {{- with $p.quality }}
-  <h3>{{ T "qualityGoals" }}</h3>
-  <ul class="rows">{{ range . }}<li><b>{{ .label }}{{ with .norm }}<small>{{ . }}</small>{{ end }}</b><span>{{ .text }}</span></li>{{ end }}</ul>
   {{- end }}
 </div>
 {{- with $p.source }}<p class="source">{{ . }}</p>{{ end }}

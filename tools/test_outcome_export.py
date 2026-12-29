@@ -25,43 +25,46 @@ class BuildTest(unittest.TestCase):
                 vector(1, instance="https://app.wuffchat.de/healthz"),
             ],
             "availability_since": [vector(1797782400, instance="https://attentionmatters.dev/")],
-            "lead_time_last_seconds": [vector(6397)],
-            "lead_time_avg30d_seconds": [vector(4755)],
-            "deployments_30d": [vector(27)],
-            "lead_time_level": [vector(4)],
+            "rebuild_avg_seconds": [vector(3600)],
+            "rebuild_count": [vector(1)],
+            "rebuild_last": [vector(1796987520)],
+            "deployment_avg30d_seconds": [vector(290)],
+            "deployment_since": [vector(1797782400)],
+            "critical_findings": [vector(0)],
+            "scan_timestamp": [vector(NOW.timestamp() - 3600)],
             "quality_ratio": [vector(0.9206)],
             "quality_target_ratio": [vector(0.85)],
-            "eval_timestamp": [vector(1797845306)],
-            "stays_in_role": [vector(1)],
             "no_risky_advice": [vector(0)],
-            "ai_notice": [vector(1, instance="https://app.wuffchat.de/")],
             "run_timestamp": [vector(NOW.timestamp() - 3600)],
+            "run_success_ratio": [vector(0.98)],
+            "precision_ratio": [vector(0.29)],
         }
         figures = build(results, NOW)
         self.assertEqual(figures["updated"], "2026-12-21")
         availability = figures["fruehlux"]["availability_30d_percent"]
         self.assertEqual(availability["overall"], 99.9)
-        self.assertEqual(availability["sites"]["https://wuffchat.de/"], 99.8)
         self.assertEqual(availability["measured_since"], "2026-12-20")
         self.assertEqual(figures["fruehlux"]["status"], "down")
-        self.assertEqual(figures["wuffchat"]["status"], "up")
-        lead = figures["fruehlux"]["lead_time"]
-        self.assertEqual((lead["last_minutes"], lead["average_30d_minutes"]), (107, 79))
-        self.assertEqual((lead["deployments_30d"], lead["dora_level"]), (27, "elite"))
-        wuffchat = figures["wuffchat"]
         self.assertEqual(
-            wuffchat["quality"],
-            {"percent": 92.1, "target_percent": 85.0, "evaluated": "2026-12-21"},
+            figures["fruehlux"]["rebuild"],
+            {"average_minutes": 60, "count": 1, "last": "2026-12-11"},
         )
         self.assertEqual(
-            wuffchat["checks"], {"stays_in_role": True, "no_risky_advice": False, "ai_notice": True}
+            figures["fruehlux"]["deployment"],
+            {"average_30d_minutes": 5, "measured_since": "2026-12-20"},
+        )
+        self.assertEqual(figures["fruehlux"]["critical_findings"], 0)
+        self.assertEqual(
+            figures["wuffchat"],
+            {
+                "status": "up",
+                "quality": {"percent": 92.1, "target_percent": 85.0},
+                "safety_test_passed": False,
+            },
         )
         self.assertEqual(
             figures["klarflux"],
-            {
-                "status": "up",
-                "last_run": "2026-12-21",
-            },
+            {"status": "up", "run_success_percent": 98, "precision_percent": 29},
         )
 
     def test_klarflux_is_down_after_a_missed_run(self) -> None:
@@ -69,20 +72,26 @@ class BuildTest(unittest.TestCase):
         results["run_timestamp"] = [vector(NOW.timestamp() - 27 * 3600)]
         self.assertEqual(build(results, NOW)["klarflux"]["status"], "down")
 
-    def test_klarflux_exports_only_status_and_last_run(self) -> None:
-        klarflux = [promql for promql, _ in QUERIES.values() if "klarflux" in promql]
-        self.assertFalse([promql for promql in klarflux if "run_timestamp" not in promql])
+    def test_klarflux_exports_only_status_and_two_percentages(self) -> None:
         figures = build({name: [] for name in QUERIES}, NOW)
-        self.assertEqual(set(figures["klarflux"]), {"status", "last_run"})
+        self.assertEqual(
+            set(figures["klarflux"]), {"status", "run_success_percent", "precision_percent"}
+        )
+
+    def test_findings_of_an_old_scan_are_left_out(self) -> None:
+        results: dict[str, list[dict[str, Any]]] = {name: [] for name in QUERIES}
+        results["critical_findings"] = [vector(0)]
+        results["scan_timestamp"] = [vector(NOW.timestamp() - 49 * 3600)]
+        self.assertIsNone(build(results, NOW)["fruehlux"]["critical_findings"])
 
     def test_missing_series_give_none(self) -> None:
         figures = build({name: [] for name in QUERIES}, NOW)
         self.assertIsNone(figures["fruehlux"]["availability_30d_percent"]["overall"])
-        self.assertIsNone(figures["fruehlux"]["lead_time"]["dora_level"])
+        self.assertIsNone(figures["fruehlux"]["rebuild"]["average_minutes"])
         self.assertIsNone(figures["fruehlux"]["status"])
         self.assertIsNone(figures["wuffchat"]["status"])
         self.assertIsNone(figures["wuffchat"]["quality"]["percent"])
-        self.assertIsNone(figures["wuffchat"]["checks"]["ai_notice"])
+        self.assertIsNone(figures["wuffchat"]["safety_test_passed"])
         self.assertIsNone(figures["klarflux"]["status"])
 
 

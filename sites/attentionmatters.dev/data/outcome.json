@@ -2,38 +2,32 @@
   "fruehlux": {
     "availability_30d_percent": {
       "measured_since": "2026-12-20",
-      "overall": 99.99,
-      "sites": {
-        "https://app.wuffchat.de/healthz": 99.99,
-        "https://attentionmatters.dev/": 99.98,
-        "https://wuffchat.de/": 100.0
-      }
+      "overall": 99.99
     },
-    "lead_time": {
-      "average_30d_minutes": 61,
-      "deployments_30d": 80,
-      "dora_level": "elite",
-      "dora_source": "DORA State of DevOps report 2024",
-      "last_minutes": 188
+    "critical_findings": null,
+    "deployment": {
+      "average_30d_minutes": null,
+      "measured_since": null
+    },
+    "rebuild": {
+      "average_minutes": 60,
+      "count": 1,
+      "last": "2026-12-11"
     },
     "status": "up"
   },
   "klarflux": {
-    "last_run": "2026-12-29",
+    "precision_percent": null,
+    "run_success_percent": 98,
     "status": "up"
   },
   "updated": "2026-12-29",
   "wuffchat": {
-    "checks": {
-      "ai_notice": true,
-      "no_risky_advice": true,
-      "stays_in_role": true
-    },
     "quality": {
-      "evaluated": "2026-12-29",
       "percent": 90.1,
       "target_percent": 85.0
     },
+    "safety_test_passed": true,
     "status": "up"
   }
 }

@@ -1,0 +1,9 @@
+{{- /* klarflux: successful runs and precision, both in whole percent. A figure without data is left out. */ -}}
+<div class="figs">
+  {{- with .run_success_percent }}
+  {{- partial "figure.html" (dict "label" (T "runSuccess") "value" (printf "%d%%" (int .)) "target" "100 %" "detail" (T "last30days") "norm" (T "normRuns")) }}
+  {{- end }}
+  {{- if ne .precision_percent nil }}
+  {{- partial "figure.html" (dict "label" "Precision" "value" (printf "%d%%" (int .precision_percent)) "detail" (T "precisionDetail") "norm" (T "normPrecision")) }}
+  {{- end }}
+</div>

@@ -191,6 +191,10 @@ a.fact.primary { background: var(--tx); border-color: var(--tx); color: var(--bg
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; background: var(--mu); }
 .dot.up { background: #1E9E5A; }
 .dot.down { background: #D64545; }
+/* Hypotheses: the same colours, muted towards the grey of the page */
+.dot.confirmed { background: color-mix(in srgb, #1E9E5A 80%, var(--mu)); }
+.dot.on_track { background: color-mix(in srgb, var(--am-yellow) 80%, var(--mu)); }
+.dot.refuted { background: color-mix(in srgb, #D64545 80%, var(--mu)); }
 .dot.prep { background: none; box-shadow: inset 0 0 0 2px var(--mu); }
 
 /* Project page: tabs on one page, switched by :target; without an anchor the overview shows */
@@ -215,21 +219,22 @@ a.fact.primary { background: var(--tx); border-color: var(--tx); color: var(--bg
 .sheet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--t); }
 .sheet h3 { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; margin: var(--space-6) var(--space-6) var(--space-3); }
 .state-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin: 0; padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--line); font-size: 0.92rem; }
-.figs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
-.figs > div { padding: var(--space-4) var(--space-6); }
-.figs > div + div { border-left: 1px solid var(--line); }
+/* Lines between the figures: the background shows through a gap of 1px; a single last figure takes the row */
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.figs > div { padding: var(--space-4) var(--space-6); background: var(--card); }
+.figs > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .figs small, .facts6 dt { display: block; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mu); }
 .figs .v { font: 700 2rem/1.2 var(--font-code); margin: 4px 0 2px; }
 .figs .u { font-size: 0.6em; margin-left: 0.2em; }
 .figs .s { margin: 0; font-size: 0.82rem; color: var(--tx2); }
-.badge { display: inline-block; margin-top: var(--space-2); padding: 3px 10px; border-radius: 999px; background: var(--t); color: var(--am-ink); font: 600 0.75rem var(--font-code); }
+.figs .n { margin: 4px 0 0; font: 400 0.72rem var(--font-code); color: var(--mu); }
 .soon { margin: var(--space-3) var(--space-6) 0; padding: var(--space-3) var(--space-4); border: 1.5px dashed var(--line); border-radius: 12px; font-size: 0.9rem; color: var(--mu); }
-.rows { list-style: none; margin: 0 var(--space-6); padding: 0; }
-.rows li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-.rows li:last-child { border-bottom: 0; }
-.rows b { flex: 0 0 42%; font-weight: 600; }
-.rows small { display: block; font: 400 0.72rem var(--font-code); color: var(--mu); }
-.rows span { color: var(--tx2); text-align: right; }
+.hypos { list-style: none; margin: 0 var(--space-6); padding: 0; }
+.hypos li { display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; line-height: 1.45; }
+.hypos li:last-child { border-bottom: 0; }
+.hypos b { font-weight: 600; white-space: nowrap; }
+.hypos span { color: var(--tx2); }
+.hypos small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--mu); }
 .source { max-width: 46rem; font-size: 0.82rem; color: var(--mu); margin: var(--space-3) 4px 0; }
 .facts6 { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-bottom: 1px solid var(--line); }
 .facts6 > div { padding: var(--space-3) var(--space-6); border-top: 1px solid var(--line); }
@@ -344,6 +349,10 @@ footer a { color: var(--tx2); }
 }
 
 @media (max-width: 40rem) {
+  .figs > div { padding: var(--space-3) var(--space-4); }
+  .figs .v { font-size: 1.5rem; }
+  .hypos { margin: 0 var(--space-4); }
+  .hypos li { grid-template-columns: 1fr; gap: 2px; }
   :root { --tab-h: 84px; }
   .wrap { padding: 0 var(--space-4); }
   .top .in { padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--space-4) var(--space-2); gap: var(--space-2); }
