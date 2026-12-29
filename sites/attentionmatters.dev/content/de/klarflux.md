@@ -52,5 +52,5 @@ performance:
     - { state: "confirmed", text: "Wer seine Antriebe kennt, entdeckt passende Rollen, die er nicht gesucht hätte." }
     - { state: "confirmed", text: "Eine Bewerbung kostet deutlich weniger Zeit: höchstens eine Stunde statt eines halben Tages.", note: "Eigene Erfahrung, nicht gemessen." }
     - { state: "refuted", text: "Stellen aus Job-Mails finden sich auch auf den Karriereseiten der Arbeitgeber." }
-  source: "Precision: Anteil der entschiedenen Stellen auf der Shortlist, auf die ich mich bewerben will. Der Wert erscheint nach jedem abgeschlossenen Monat mit genug Entscheidungen."
+  source: "Precision: Anteil der entschiedenen Stellen aus den letzten 20 Shortlists, die ich zur Bewerbung ausgewählt habe."
 ---

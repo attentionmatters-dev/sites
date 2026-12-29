@@ -31,9 +31,8 @@
 .figs .n { margin: 4px 0 0; font: 400 0.72rem var(--font-code); color: var(--mu); }
 .soon { margin: var(--space-3) var(--space-6) 0; padding: var(--space-3) var(--space-4); border: 1.5px dashed var(--line); border-radius: 12px; font-size: 0.9rem; color: var(--mu); }
 .hypos { list-style: none; margin: 0 var(--space-6); padding: 0; }
-.hypos li { display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; line-height: 1.45; }
+.hypos li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; line-height: 1.45; }
 .hypos li:last-child { border-bottom: 0; }
-.hypos b { font-weight: 600; white-space: nowrap; }
 .hypos span { color: var(--tx2); }
 .hypos small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--mu); }
 .source { max-width: 46rem; font-size: 0.82rem; color: var(--mu); margin: var(--space-3) 4px 0; }
@@ -72,7 +71,6 @@ a.chip:hover { background: var(--seg); }
 .dot.refuted { background: color-mix(in srgb, #D64545 80%, var(--mu)); }
 
 @media (max-width: 40rem) {
-  .hypos li { grid-template-columns: 1fr; gap: 2px; }
   .ptabs { margin-bottom: var(--space-4); }
   .ptabs a { padding: 8px 6px; font-size: 0.85rem; }
   .sheet h3, .hypos, .chips { margin-left: var(--space-4); margin-right: var(--space-4); }

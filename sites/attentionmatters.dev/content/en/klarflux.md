@@ -52,7 +52,7 @@ performance:
     - { state: "confirmed", text: "If you know what drives you, you discover fitting roles you would not have looked for." }
     - { state: "confirmed", text: "An application takes much less time: an hour at most instead of half a day.", note: "My own experience, not measured." }
     - { state: "refuted", text: "Roles from job alert e-mails can also be found on the employers' career pages." }
-  source: "Precision: share of the decided roles on the shortlist that I want to apply for. The value appears after each completed month with enough decisions."
-sourceHash: "922cfdfa1c396081"
+  source: "Precision: share of the decided roles from the last 20 shortlists that I selected for an application."
+sourceHash: "6029a09ed6b67672"
 machineTranslated: true
 ---
