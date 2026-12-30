@@ -6,7 +6,7 @@
     },
     "critical_findings": 0,
     "deployment": {
-      "average_30d_minutes": null
+      "average_30d_minutes": 4
     },
     "rebuild": {
       "average_minutes": 60,
