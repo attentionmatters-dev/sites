@@ -2,16 +2,16 @@
   "fruehlux": {
     "availability_30d_percent": {
       "measured_since": "2026-12-20",
-      "overall": 99.99
+      "overall": 99.97
     },
     "critical_findings": 0,
     "deployment": {
       "average_30d_minutes": 4
     },
     "rebuild": {
-      "average_minutes": 60,
-      "count": 1,
-      "last": "2026-12-11"
+      "average_minutes": 32,
+      "count": 2,
+      "last": "2026-12-30"
     },
     "status": "up"
   },
