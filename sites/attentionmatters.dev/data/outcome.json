@@ -4,7 +4,7 @@
       "measured_since": "2026-12-20",
       "overall": 99.99
     },
-    "critical_findings": null,
+    "critical_findings": 0,
     "deployment": {
       "average_30d_minutes": null
     },
@@ -16,11 +16,11 @@
     "status": "up"
   },
   "klarflux": {
-    "precision_percent": null,
-    "run_success_percent": 98,
+    "precision_percent": 13,
+    "run_success_percent": null,
     "status": "up"
   },
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "wuffchat": {
     "quality": {
       "percent": 90.1,
