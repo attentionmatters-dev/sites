@@ -98,7 +98,7 @@ tools/install_hugo.sh ~/.local/bin   # pinned, checksum-verified Hugo
 tools/check.sh                       # build, site rules, Hugo pin, tests, quality gate (needs uv)
 ```
 
-CI runs the same checks, a secret scan (gitleaks) and builds the image. It smoke-tests the image as fruehlux runs it (non-root, read-only) and, on `main`, publishes it to `ghcr.io/attentionmatters-dev/sites` with the tags `sha-<commit>` and `main-<YYYYMMDDHHMMSS>-<short sha>`.
+CI runs the same checks, a secret scan (gitleaks) and builds the image. It smoke-tests the image as fruehlux runs it (non-root, read-only) and, on `main`, publishes it to `ghcr.io/attentionmatters-dev/sites` with the tags `sha-<commit>` and `main-<YYYYMMDDHHMMSS>-<short sha>`. It then starts the delivery in fruehlux (ADR-0025 there); `/version` answers with the commit that is live.
 
 **Scheduled posts.** Hugo leaves a post out until its `publishDate`, so it appears only with an image built after that moment. The workflow *Publish due posts* runs several times a day, compares the posts that are due with the live website (`tools/check_due.py`) and builds the image again when one is missing, without a new commit. The date sets the day, not the hour: GitHub may start scheduled runs late, and the new image still has to be deployed by fruehlux. A post missing for more than 18 hours fails the run.
 
