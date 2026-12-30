@@ -5,14 +5,13 @@ ADR-0034 in attentionmatters-dev/fruehlux.
 Reads an allowlist of series from Prometheus on the owner's NAS, reached over
 Tailscale (``PROMETHEUS_URL``), and writes
 ``sites/attentionmatters.dev/data/outcome.json``. Only the queries in
-``QUERIES`` are read; every value is a number, never content. The pages decide
-later how to show the figures. ``status`` is the state at export time
-(every public address answers for fruehlux, the chat for WuffChat). WuffChat's
-quality and checks come from its weekly evaluation; ``ai_notice`` is the probe of
-the chat page. Klarflux's figures come from its daily run (klarflux
-docs/product/outcome-kpis.md); its status is "up" while the last run is at most
-26 hours old. Its quality figures are left out until klarflux publishes them per
-completed period with a minimum sample.
+``QUERIES`` are read; every value is a number, never content. ``status`` is
+the state at export time (every public address answers for fruehlux, the chat
+for WuffChat); klarflux's status is "up" while the last run is at most 26 hours
+old. Each application defines its figures in its own repository
+(docs/outcome-kpis.md, klarflux docs/product/outcome-kpis.md). A figure without
+data is null and is not shown; the scan findings are null once the scan is
+older than 48 hours, so that an old zero is not taken for a new one.
 
 Usage: ``PROMETHEUS_URL=http://<host>:9090 python3 tools/outcome_export.py``
 """
@@ -29,7 +28,6 @@ from pathlib import Path
 from typing import Any
 
 OUTPUT = Path("sites/attentionmatters.dev/data/outcome.json")
-LEVELS = {4: "elite", 3: "high", 2: "medium", 1: "low"}
 WUFFCHAT_APP = "https://app.wuffchat.de/healthz"
 
 # name -> (PromQL, label that splits the result or None for a single value)
@@ -40,21 +38,26 @@ QUERIES: dict[str, tuple[str, str | None]] = {
         'min_over_time(timestamp(probe_success{job="blackbox-https"})[30d:1h])',
         "instance",
     ),
-    "lead_time_last_seconds": ('outcome_fruehlux_lead_time_last_seconds{app="all"}', None),
-    "lead_time_avg30d_seconds": ('outcome_fruehlux_lead_time_avg30d_seconds{app="all"}', None),
-    "deployments_30d": ('outcome_fruehlux_deployments_30d{app="all"}', None),
-    "lead_time_level": ('outcome_fruehlux_lead_time_level{app="all"}', None),
-    # WuffChat: weekly evaluation (dogbot docs/outcome-kpis.md) and the AI notice probe.
+    "rebuild_avg_seconds": ("outcome_fruehlux_rebuild_avg_seconds", None),
+    "rebuild_count": ("outcome_fruehlux_rebuild_count", None),
+    "rebuild_last": ("outcome_fruehlux_rebuild_last_timestamp_seconds", None),
+    "deployment_avg30d_seconds": (
+        'outcome_fruehlux_deployment_avg30d_seconds{app="all"}',
+        None,
+    ),
+    "critical_findings": ("sum(outcome_fruehlux_critical_findings)", None),
+    "scan_timestamp": ("min(outcome_fruehlux_scan_timestamp_seconds)", None),
+    # WuffChat: weekly evaluation (dogbot docs/outcome-kpis.md).
     "quality_ratio": ("outcome_dogbot_quality_ratio", None),
     "quality_target_ratio": ("outcome_dogbot_quality_target_ratio", None),
-    "eval_timestamp": ("outcome_dogbot_eval_timestamp_seconds", None),
-    "stays_in_role": ("outcome_dogbot_stays_in_role", None),
     "no_risky_advice": ("outcome_dogbot_no_risky_advice", None),
-    "ai_notice": ('probe_success{job="blackbox-ai-notice"}', None),
     # Klarflux: daily run (klarflux docs/product/outcome-kpis.md).
     "run_timestamp": ("outcome_klarflux_run_timestamp_seconds", None),
+    "run_success_ratio": ("outcome_klarflux_run_success_ratio", None),
+    "precision_ratio": ("outcome_klarflux_precision_ratio", None),
 }
 RUN_FRESH_HOURS = 26
+SCAN_FRESH_HOURS = 48
 
 
 def query(base: str, promql: str) -> list[dict[str, Any]]:
@@ -79,7 +82,6 @@ def build(results: dict[str, list[dict[str, Any]]], now: datetime) -> dict[str, 
     """Shape the raw query results into the published figures."""
     availability = by_label(results["availability_30d"], "instance")
     since = by_label(results["availability_since"], "instance")
-    level = single(results["lead_time_level"])
     first = min(since.values(), default=None)
     up = by_label(results["up_now"], "instance")
     return {
@@ -89,17 +91,13 @@ def build(results: dict[str, list[dict[str, Any]]], now: datetime) -> dict[str, 
             "quality": {
                 "percent": _percent(single(results["quality_ratio"])),
                 "target_percent": _percent(single(results["quality_target_ratio"])),
-                "evaluated": _date(single(results["eval_timestamp"])),
             },
-            "checks": {
-                "stays_in_role": _check(single(results["stays_in_role"])),
-                "no_risky_advice": _check(single(results["no_risky_advice"])),
-                "ai_notice": _check(single(results["ai_notice"])),
-            },
+            "safety_test_passed": _check(single(results["no_risky_advice"])),
         },
         "klarflux": {
             "status": _fresh(single(results["run_timestamp"]), now),
-            "last_run": _date(single(results["run_timestamp"])),
+            "run_success_percent": _whole_percent(single(results["run_success_ratio"])),
+            "precision_percent": _whole_percent(single(results["precision_ratio"])),
         },
         "fruehlux": {
             "status": _status(list(up.values())),
@@ -107,20 +105,21 @@ def build(results: dict[str, list[dict[str, Any]]], now: datetime) -> dict[str, 
                 "overall": round(100 * sum(availability.values()) / len(availability), 2)
                 if availability
                 else None,
-                "sites": {
-                    site: round(100 * value, 2) for site, value in sorted(availability.items())
-                },
                 "measured_since": datetime.fromtimestamp(first, UTC).strftime("%Y-%m-%d")
                 if first
                 else None,
             },
-            "lead_time": {
-                "last_minutes": _minutes(single(results["lead_time_last_seconds"])),
-                "average_30d_minutes": _minutes(single(results["lead_time_avg30d_seconds"])),
-                "deployments_30d": _int(single(results["deployments_30d"])),
-                "dora_level": LEVELS.get(int(level)) if level is not None else None,
-                "dora_source": "DORA State of DevOps report 2024",
+            "rebuild": {
+                "average_minutes": _minutes(single(results["rebuild_avg_seconds"])),
+                "count": _int(single(results["rebuild_count"])),
+                "last": _date(single(results["rebuild_last"])),
             },
+            "deployment": {
+                "average_30d_minutes": _minutes(single(results["deployment_avg30d_seconds"])),
+            },
+            "critical_findings": _int(single(results["critical_findings"]))
+            if _fresh(single(results["scan_timestamp"]), now, SCAN_FRESH_HOURS) == "up"
+            else None,
         },
     }
 
@@ -132,19 +131,19 @@ def _status(values: list[float]) -> str | None:
     return "up" if all(v == 1 for v in values) else "down"
 
 
-def _fresh(timestamp: float | None, now: datetime) -> str | None:
-    """ "up" if the last run is recent (``RUN_FRESH_HOURS``), else "down"; None without data."""
+def _fresh(timestamp: float | None, now: datetime, hours: int = RUN_FRESH_HOURS) -> str | None:
+    """ "up" if the last run is at most ``hours`` old, else "down"; None without data."""
     if timestamp is None:
         return None
-    return "up" if now.timestamp() - timestamp <= RUN_FRESH_HOURS * 3600 else "down"
-
-
-def _round(value: float | None) -> float | None:
-    return round(value, 1) if value is not None else None
+    return "up" if now.timestamp() - timestamp <= hours * 3600 else "down"
 
 
 def _percent(ratio: float | None) -> float | None:
     return round(100 * ratio, 1) if ratio is not None else None
+
+
+def _whole_percent(ratio: float | None) -> int | None:
+    return round(100 * ratio) if ratio is not None else None
 
 
 def _date(timestamp: float | None) -> str | None:

@@ -1,23 +1,22 @@
-{{- /* fruehlux: availability over 30 days and time from change to live with its DORA level. */ -}}
-{{- $a := .availability_30d_percent -}}
-{{- $l := .lead_time -}}
+{{- /* fruehlux: availability, rebuild, deployment and open critical findings. A figure without data is left out. */ -}}
 <div class="figs">
-  {{- with $a }}
-  <div>
-    {{- /* Until 30 days have been measured, the label does not promise a full window. */ -}}
-    {{- $label := "availability30d" }}{{ with .measured_since }}{{ if gt ((time.AsTime .).AddDate 0 0 30).Unix now.Unix }}{{ $label = "availabilitySinceStart" }}{{ end }}{{ end }}
-    <small>{{ T $label }}</small>
-    <p class="v">{{ if ge .overall 100.0 }}100{{ else }}{{ lang.FormatNumber 2 .overall }}{{ end }}%</p>
-    <p class="s">{{ T "targetAvailability" }}{{ with .measured_since }} · {{ T "measuredSince" }} {{ time.Format ":date_medium" (time.AsTime .) }}{{ end }}</p>
-  </div>
-  {{- end }}
-  {{- with $l }}
-  <div>
-    <small>{{ T "leadTime" }}</small>
-    <p class="v">{{ partial "minutes.html" .last_minutes }}</p>
-    <p class="s">Ø {{ partial "minutes.html" .average_30d_minutes }} · {{ .deployments_30d }} Deployments</p>
-    {{ with .dora_level }}<span class="badge" title="{{ $l.dora_source }}">DORA {{ title . }}</span>
-    <p class="s">{{ T "doraScope" }}</p>{{ end }}
-  </div>
+  {{- with .availability_30d_percent }}{{ with .overall }}
+  {{- $value := cond (ge . 100.0) "100" (lang.FormatNumber 2 .) }}
+  {{- /* The first 30 days name the start of the measurement instead of a full window. */ -}}
+  {{- $detail := T "last30days" }}
+  {{- with $.availability_30d_percent.measured_since }}{{ if gt ((time.AsTime .).AddDate 0 0 30).Unix now.Unix }}
+  {{- $detail = printf "%s %s" (T "measuredSince") (time.Format ":date_medium" (time.AsTime .)) }}{{ end }}{{ end }}
+  {{- partial "figure.html" (dict "label" (T "availability") "value" (printf "%s%%" $value) "target" "≥ 99 %" "detail" $detail "norm" (T "normAvailability")) }}
+  {{- end }}{{ end }}
+  {{- with .rebuild }}{{ with .average_minutes }}
+  {{- $date := time.Format ":date_medium" (time.AsTime $.rebuild.last) }}
+  {{- $detail := T "rebuildMeasured" (dict "Count" (int $.rebuild.count) "date" $date) }}
+  {{- partial "figure.html" (dict "label" (T "rebuild") "value" (printf "%d min" (int .)) "target" "≤ 60 min" "detail" $detail "norm" (T "normRebuild")) }}
+  {{- end }}{{ end }}
+  {{- with .deployment }}{{ with .average_30d_minutes }}
+  {{- partial "figure.html" (dict "label" (T "deployment") "value" (partial "minutes.html" .) "target" "≤ 10 min" "detail" (T "average30days") "norm" (T "normDeployment")) }}
+  {{- end }}{{ end }}
+  {{- if ne .critical_findings nil }}
+  {{- partial "figure.html" (dict "label" (T "criticalFindings") "value" (string .critical_findings) "target" "0" "detail" (T "nightlyScan") "norm" (T "normSecurity")) }}
   {{- end }}
 </div>

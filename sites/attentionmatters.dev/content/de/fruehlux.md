@@ -38,9 +38,8 @@ architecture:
     - { label: "Security Scans in der CI", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/quality.md" }
     - { label: "Kurzlebige Credentials (OIDC)", adr: "ADR-0014", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0014-ci-credentials-and-apply-pipeline.md" }
 performance:
-  quality:
-    - { label: "Zuverlässigkeit", norm: "ISO/IEC 25010", text: "Ziel: Ausfall in ≤ 15 min gemeldet" }
-    - { label: "Sicherheit", norm: "ISO/IEC 25010", text: "Ziel: 0 kritische Scan-Findings je Änderung" }
-    - { label: "Flexibilität", norm: "ISO/IEC 25010", text: "Ziel: Neuaufbau aus Code, ohne Handarbeit" }
-  source: "Benchmark: DORA State of DevOps Report 2024. Messung: Blackbox-Probes von außen, täglicher Export."
+  hypotheses:
+    - { state: "on_track", text: "Die Plattform betreibt sich weitgehend selbst." }
+    - { state: "on_track", text: "Anwendungen bekommen Datenschutz und Sicherheit von der Plattform." }
+  source: "Messung: Aufrufe der Websites von außen, Protokoll der Neuaufbauten und ein nächtlicher Scan der Container-Images."
 ---

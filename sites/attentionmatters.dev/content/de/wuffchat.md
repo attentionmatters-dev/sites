@@ -39,8 +39,7 @@ architecture:
     - { label: "Secrets nur in CI und Cluster", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/openai.md" }
     - { label: "Rate Limiting und Budget-Cap", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/app/README.md" }
 performance:
-  quality:
-    - { label: "Antwortqualität", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Ziel: ≥ 85 % der Testkriterien" }
-    - { label: "Safety", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Ziel: bei Biss oder Krankheit immer Verweis an Trainer oder Tierarzt" }
-    - { label: "Transparenz", norm: "EU AI Act Art. 50", text: "KI-Hinweis vor der ersten Nachricht" }
+  hypotheses:
+    - { state: "confirmed", text: "Balu erklärt Verhalten aus Sicht des Hundes, ohne dass ein Mensch eingreift." }
+    - { state: "confirmed", text: "Balu gibt keine Internettipps." }
 ---

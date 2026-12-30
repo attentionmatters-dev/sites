@@ -48,12 +48,11 @@ architecture:
     - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
     - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
 performance:
-  note: "How accurately klarflux selects will be shown here once there are enough reviewed judgements for a completed period."
-  quality:
-    - { label: "Nothing suitable lost", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Goal: ≤ 1 in 20 roles wrongly filtered out" }
-    - { label: "Daily run", norm: "ISO/IEC 25010", text: "Goal: every scheduled run succeeds" }
-    - { label: "Cost cap", norm: "ISO/IEC 25010", text: "Goal: ≤ 15 € AI costs per month" }
-  source: "Benchmark: precision and recall from information retrieval. The status shows whether the last run was at most 26 hours old at the time of the export."
-sourceHash: "27d5b366d0721bdb"
+  hypotheses:
+    - { state: "confirmed", text: "If you know what drives you, you discover fitting roles you would not have looked for." }
+    - { state: "confirmed", text: "An application takes much less time: an hour at most instead of half a day.", note: "My own experience, not measured." }
+    - { state: "refuted", text: "Roles from job alert e-mails can also be found on the employers' career pages." }
+  source: "Precision: share of the decided roles from the last 20 shortlists that I selected for an application."
+sourceHash: "6029a09ed6b67672"
 machineTranslated: true
 ---

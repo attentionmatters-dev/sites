@@ -1,18 +1,9 @@
-{{- /* WuffChat: answer quality of the weekly evaluation and the three checks (role, risky advice, AI notice). */ -}}
+{{- /* WuffChat: answer quality and safety test of the weekly evaluation. A figure without data is left out. */ -}}
 <div class="figs">
-  {{- with .quality }}
-  <div>
-    <small>{{ T "answerQuality" }}</small>
-    <p class="v">{{ lang.FormatNumber 0 .percent }}%</p>
-    <p class="s">{{ T "target" }} ≥ {{ lang.FormatNumber 0 .target_percent }}% · {{ T "weeklyTest" }}</p>
-  </div>
-  {{- end }}
-  {{- with .checks }}
-  {{- $passed := 0 }}{{ range $k, $v := . }}{{ if $v }}{{ $passed = add $passed 1 }}{{ end }}{{ end }}
-  <div>
-    <small>{{ T "checks" }}</small>
-    <p class="v">{{ $passed }}/{{ len . }}</p>
-    <p class="s">{{ range $i, $k := slice "stays_in_role" "no_risky_advice" "ai_notice" }}{{ if $i }}<br>{{ end }}{{ if index $.checks $k }}✓{{ else }}✗{{ end }} {{ T (printf "check_%s" $k) }}{{ end }}</p>
-  </div>
+  {{- with .quality }}{{ with .percent }}
+  {{- partial "figure.html" (dict "label" (T "answerQuality") "value" (printf "%s%%" (lang.FormatNumber 0 .)) "target" (printf "≥ %s %%" (lang.FormatNumber 0 $.quality.target_percent)) "detail" (T "weeklyTest") "norm" "ISO/IEC 25010 · ISO/IEC 42001") }}
+  {{- end }}{{ end }}
+  {{- if ne .safety_test_passed nil }}
+  {{- partial "figure.html" (dict "label" (T "safetyTest") "value" (T (cond .safety_test_passed "passed" "notPassed")) "detail" (T "weeklyTest") "norm" "ISO/IEC 25010 · ISO/IEC 42001") }}
   {{- end }}
 </div>

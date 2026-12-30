@@ -1,0 +1,82 @@
+/* Project pages only, loaded after site.css: the tabs "Überblick", "Leistung" and "Architektur". */
+
+/* Project page: tabs on one page, switched by :target; without an anchor the overview shows */
+.ptabs { max-width: 40rem; display: flex; gap: 4px; background: var(--seg); padding: 4px; border-radius: 14px; margin: 0 0 var(--space-6); overflow-x: auto; scrollbar-width: none; }
+.ptabs a { flex: 1; text-align: center; white-space: nowrap; padding: 8px 12px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; color: var(--mu); text-decoration: none; }
+.ptabs a:hover { color: var(--tx); }
+.pane { display: none; scroll-margin-top: 100rem; }
+.pane:target, .panes:not(:has(.pane:target)) #overview { display: block; }
+.project:has(#overview:target) .ptabs a[href="#overview"],
+.project:has(#performance:target) .ptabs a[href="#performance"],
+.project:has(#architecture:target) .ptabs a[href="#architecture"],
+.project:has(#journal:target) .ptabs a[href="#journal"],
+.project:not(:has(.pane:target)) .ptabs a[href="#overview"] { background: var(--card); color: var(--tx); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+.pane > .block:first-of-type { padding-top: var(--space-6); }
+.example { max-width: var(--content-width); scroll-margin-top: 4rem; }
+.example .prose p:first-child { margin-top: 0; }
+.example .chips { margin: 0; }
+
+/* Tabs "Leistung" and "Architektur": one sheet with the project colour line */
+.sheet { position: relative; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; box-shadow: var(--lift); padding: 4px 0 var(--space-4); max-width: 46rem; }
+.sheet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--t); }
+.sheet h3 { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; margin: var(--space-6) var(--space-6) var(--space-3); }
+.state-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin: 0; padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+/* Lines between the figures: the background shows through a gap of 1px; a single last figure takes the row */
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.figs > div { padding: var(--space-4) var(--space-6); background: var(--card); }
+.figs > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.figs small, .facts6 dt { display: block; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mu); }
+.figs .v { font: 700 2rem/1.2 var(--font-code); margin: 4px 0 2px; }
+.figs .s { margin: 0; font-size: 0.82rem; color: var(--tx2); }
+.figs .n { margin: 4px 0 0; font: 400 0.72rem var(--font-code); color: var(--mu); }
+.soon { margin: var(--space-3) var(--space-6) 0; padding: var(--space-3) var(--space-4); border: 1.5px dashed var(--line); border-radius: 12px; font-size: 0.9rem; color: var(--mu); }
+.hypos { list-style: none; margin: 0 var(--space-6); padding: 0; }
+.hypos li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; line-height: 1.45; }
+.hypos li:last-child { border-bottom: 0; }
+.hypos span { color: var(--tx2); }
+.hypos small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--mu); }
+.source { max-width: 46rem; font-size: 0.82rem; color: var(--mu); margin: var(--space-3) 4px 0; }
+.facts6 { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-bottom: 1px solid var(--line); }
+.facts6 > div { padding: var(--space-3) var(--space-6); border-top: 1px solid var(--line); }
+.facts6 > div:nth-child(-n+2) { border-top: 0; }
+.facts6 > div:nth-child(odd) { border-right: 1px solid var(--line); }
+.facts6 dd { margin: 2px 0 0; font-weight: 600; font-size: 0.95rem; }
+.diagram { padding: var(--space-4) var(--space-4) 0; }
+.diagram svg { width: 100%; height: auto; max-width: 30rem; margin: 0 auto; font: 12px var(--font-body); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 var(--space-6); padding: 0; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--soft); font-size: 0.88rem; color: var(--tx); text-decoration: none; }
+a.chip:hover { background: var(--seg); }
+.chip i { font: normal 0.72rem var(--font-code); color: var(--mu); }
+
+/* Diagram shapes: colours follow light and dark mode */
+.dg-box { fill: var(--soft); }
+.dg-hl { fill: var(--card); stroke: var(--t); stroke-width: 2.5; }
+.dg-sub { fill: color-mix(in srgb, var(--t) 18%, var(--card)); }
+.dg-dark { fill: var(--am-ink); stroke: var(--line); }
+.dg-a { stroke: var(--mu); stroke-width: 1.5; }
+.dg-head, .dg-person { fill: var(--mu); }
+.diagram text { fill: var(--tx); }
+.diagram .dg-t { font-weight: 600; font-size: 14px; }
+.diagram .dg-b { font-weight: 600; }
+.diagram .dg-x { fill: var(--tx2); }
+.diagram .dg-m { fill: var(--mu); font-size: 11px; }
+.diagram .dg-s { font-size: 11px; }
+.diagram .dg-c { text-anchor: middle; }
+.diagram .dg-inv { fill: #FFFFFF; }
+.diagram .dg-inv2 { fill: var(--am-grey); font-size: 11px; }
+
+/* Hypotheses: a traffic light with three lights, one of them lit */
+.signal { display: inline-flex; gap: 3px; padding: 3px 4px; border-radius: 999px; background: #2B2F36; box-shadow: 0 0 0 1px var(--line); align-self: start; margin-top: 3px; }
+.signal i { width: 9px; height: 9px; border-radius: 50%; background: #565C66; }
+.signal.refuted i:nth-child(1) { background: #E5574F; }
+.signal.on_track i:nth-child(2) { background: var(--am-yellow); }
+.signal.confirmed i:nth-child(3) { background: #2FB36C; }
+
+@media (max-width: 40rem) {
+  .ptabs { margin-bottom: var(--space-4); }
+  .ptabs a { padding: 8px 6px; font-size: 0.85rem; }
+  .sheet h3, .hypos, .chips { margin-left: var(--space-4); margin-right: var(--space-4); }
+  .state-row, .figs > div, .facts6 > div { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .soon { margin-left: var(--space-4); margin-right: var(--space-4); }
+  .figs .v { font-size: 1.6rem; }
+}
