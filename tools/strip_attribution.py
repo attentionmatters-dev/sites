@@ -90,11 +90,17 @@ def paginate(url: str) -> Iterator[dict[str, Any]]:
 
 
 def clean(url: str, body: str | None) -> bool:
-    """Update the item at ``url`` if its body has a footer; return whether it changed."""
-    if not body:
+    """Update the item at ``url`` if its body has a footer; return whether it changed.
+
+    ``body`` is the text when the event was sent. It only tells whether there is
+    something to do; what is shortened is the current text, so that an edit made
+    in the meantime stays.
+    """
+    if not body or strip(body) == body:
         return False
-    cleaned = strip(body)
-    if cleaned == body:
+    current = request("GET", url).get("body") or ""
+    cleaned = strip(current)
+    if cleaned == current:
         return False
     request("PATCH", url, {"body": cleaned})
     return True

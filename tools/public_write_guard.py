@@ -35,7 +35,9 @@ UNREADABLE = "a file that cannot be checked"
 PROGRAM = re.compile(r"(?<![\w.-])(?:gh|git)(?=\s)")
 HEREDOC = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*\n)(.*?)(^\s*\3\s*$)", re.DOTALL | re.MULTILINE)
 CHANGE_DIR = re.compile(r"(?:^|[\s;&|(])cd\s+(\"[^\"]*\"|'[^']*'|[^\s;&|)]+)")
-PRINTED_FILE = re.compile(r"(?:\bcat\s+|(?<!<)<\s*)([^\s<>;&|()\"']+)")
+CAT = re.compile(r"\bcat(?=\s)")
+INPUT_FILE = re.compile(r"(?<!<)<\s*(?:\"([^\"\n]+)\"|'([^'\n]+)'|([^\s<>;&|()\"']+))")
+REDIRECTION = re.compile(r"\d*[<>]")
 REPO_IN_PATH = re.compile(
     r"(?:https://api\.github\.com)?/?repos/([\w.-]+/[\w.-]+)(?!.*\.\.)", re.IGNORECASE
 )
@@ -177,6 +179,33 @@ def _sent_files(words: list[str]) -> list[str]:
     return [p for p in paths if p and p != "-"]
 
 
+def _printed_files(commands: str) -> list[tuple[str, int, int]]:
+    """Return the files a command prints with `cat` or reads with `<`: path, start, end."""
+    found = []
+    for match in CAT.finditer(commands):
+        words, end = _invocation(commands, match.start())
+        for word in words[1:]:
+            if REDIRECTION.match(word):
+                break
+            if not word.startswith("-"):
+                found.append((word.strip("'\""), match.start(), end))
+    for match in INPUT_FILE.finditer(commands):
+        found.append((match.group(1) or match.group(2) or match.group(3), *match.span()))
+    return found
+
+
+def _is_sent(commands: str, start: int, end: int, write: tuple[list[str], int]) -> bool:
+    """Tell whether a printed file surely is text of the write: `$(cat f)`, `cat f |`, `< f`."""
+    words, begin = write
+    if end <= begin:
+        return bool(re.fullmatch(r"\s*\|[^;&\n]*", commands[end:begin]))
+    if not begin < start < _invocation(commands, begin)[1]:
+        return False
+    if re.search(r"\$\(\s*$", commands[:start]):
+        return True
+    return commands[start] == "<" and any(re.search(r"(?:^|=@?)-$", word) for word in words)
+
+
 def _read(path: str, command: str, before: str, cwd: str) -> str:
     """Read a file as the shell would find it after the `cd` commands before it."""
     folder = Path(cwd)
@@ -204,9 +233,11 @@ def _bash_texts(command: str, cwd: str) -> list[str] | None:
     for words, start in writes:
         paths = _sent_files(words)
         texts += [_read(p, command, commands[:start], cwd) for p in paths]
-    for match in PRINTED_FILE.finditer(commands):
-        text = _read(match.group(1), command, commands[: match.start()], cwd)
-        texts.append("" if text == UNREADABLE else text)
+    for path, start, end in _printed_files(commands):
+        text = _read(path, command, commands[:start], cwd)
+        # Words of a text can look like a file; only one that is sent has to be readable.
+        if text != UNREADABLE or any(_is_sent(commands, start, end, w) for w in writes):
+            texts.append(text)
     return texts
 
 
