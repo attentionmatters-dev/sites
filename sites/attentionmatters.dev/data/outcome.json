@@ -16,8 +16,8 @@
     "status": "up"
   },
   "klarflux": {
-    "precision_percent": 13,
-    "run_success_percent": null,
+    "precision_percent": 3,
+    "run_success_percent": 98,
     "status": "up"
   },
   "updated": "2026-12-30",
