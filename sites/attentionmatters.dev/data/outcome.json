@@ -9,9 +9,8 @@
       "average_30d_minutes": 4
     },
     "rebuild": {
-      "average_minutes": 32,
-      "count": 2,
-      "last": "2026-12-30"
+      "date": "2026-12-30",
+      "minutes": 4
     },
     "status": "up"
   },
