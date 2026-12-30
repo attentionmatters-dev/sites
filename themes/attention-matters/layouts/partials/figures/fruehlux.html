@@ -8,9 +8,9 @@
   {{- $detail = printf "%s %s" (T "measuredSince") (time.Format ":date_medium" (time.AsTime .)) }}{{ end }}{{ end }}
   {{- partial "figure.html" (dict "label" (T "availability") "value" (printf "%s%%" $value) "target" "≥ 99 %" "detail" $detail "norm" (T "normAvailability")) }}
   {{- end }}{{ end }}
-  {{- with .rebuild }}{{ with .average_minutes }}
-  {{- $date := time.Format ":date_medium" (time.AsTime $.rebuild.last) }}
-  {{- $detail := T "rebuildMeasured" (dict "Count" (int $.rebuild.count) "date" $date) }}
+  {{- with .rebuild }}{{ with .minutes }}
+  {{- $date := time.Format ":date_medium" (time.AsTime $.rebuild.date) }}
+  {{- $detail := T "rebuildMeasured" (dict "date" $date) }}
   {{- partial "figure.html" (dict "label" (T "rebuild") "value" (printf "%d min" (int .)) "target" "≤ 60 min" "detail" $detail "norm" (T "normRebuild")) }}
   {{- end }}{{ end }}
   {{- with .deployment }}{{ with .average_30d_minutes }}

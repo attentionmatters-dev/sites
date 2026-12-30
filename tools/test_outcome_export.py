@@ -25,8 +25,7 @@ class BuildTest(unittest.TestCase):
                 vector(1, instance="https://app.wuffchat.de/healthz"),
             ],
             "availability_since": [vector(1797782400, instance="https://attentionmatters.dev/")],
-            "rebuild_avg_seconds": [vector(3600)],
-            "rebuild_count": [vector(1)],
+            "rebuild_seconds": [vector(256)],
             "rebuild_last": [vector(1796987520)],
             "deployment_avg30d_seconds": [vector(290)],
             "critical_findings": [vector(0)],
@@ -46,7 +45,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(figures["fruehlux"]["status"], "down")
         self.assertEqual(
             figures["fruehlux"]["rebuild"],
-            {"average_minutes": 60, "count": 1, "last": "2026-12-11"},
+            {"minutes": 4, "date": "2026-12-11"},
         )
         self.assertEqual(
             figures["fruehlux"]["deployment"],
@@ -86,7 +85,7 @@ class BuildTest(unittest.TestCase):
     def test_missing_series_give_none(self) -> None:
         figures = build({name: [] for name in QUERIES}, NOW)
         self.assertIsNone(figures["fruehlux"]["availability_30d_percent"]["overall"])
-        self.assertIsNone(figures["fruehlux"]["rebuild"]["average_minutes"])
+        self.assertIsNone(figures["fruehlux"]["rebuild"]["minutes"])
         self.assertIsNone(figures["fruehlux"]["status"])
         self.assertIsNone(figures["wuffchat"]["status"])
         self.assertIsNone(figures["wuffchat"]["quality"]["percent"])

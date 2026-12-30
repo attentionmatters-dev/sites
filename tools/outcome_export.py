@@ -38,8 +38,7 @@ QUERIES: dict[str, tuple[str, str | None]] = {
         'min_over_time(timestamp(probe_success{job="blackbox-https"})[30d:1h])',
         "instance",
     ),
-    "rebuild_avg_seconds": ("outcome_fruehlux_rebuild_avg_seconds", None),
-    "rebuild_count": ("outcome_fruehlux_rebuild_count", None),
+    "rebuild_seconds": ("outcome_fruehlux_rebuild_last_seconds", None),
     "rebuild_last": ("outcome_fruehlux_rebuild_last_timestamp_seconds", None),
     "deployment_avg30d_seconds": (
         'outcome_fruehlux_deployment_avg30d_seconds{app="all"}',
@@ -110,9 +109,8 @@ def build(results: dict[str, list[dict[str, Any]]], now: datetime) -> dict[str, 
                 else None,
             },
             "rebuild": {
-                "average_minutes": _minutes(single(results["rebuild_avg_seconds"])),
-                "count": _int(single(results["rebuild_count"])),
-                "last": _date(single(results["rebuild_last"])),
+                "minutes": _minutes(single(results["rebuild_seconds"])),
+                "date": _date(single(results["rebuild_last"])),
             },
             "deployment": {
                 "average_30d_minutes": _minutes(single(results["deployment_avg30d_seconds"])),
