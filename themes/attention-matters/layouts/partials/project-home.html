@@ -23,7 +23,7 @@
   <div class="cols">
     <div>
       {{ with .Params.story }}
-      <h2>{{ T "ideaBehind" (dict "title" $.Title) }}</h2>
+      <h2>{{ T "story" }}</h2>
       <ol class="steps">
         {{ range $i, $s := . }}<li><span class="n" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
       </ol>
@@ -42,16 +42,15 @@
       </div>
       {{ end }}
     </div>
-    <aside class="card">
-      <h2 class="accent">{{ T "underTheHood" }}</h2>
+    <aside class="card" aria-label="{{ T "repository" }}">
       {{- with .Params.repo }}
       {{ with .stack }}<ul class="pills">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
       {{ with .chat }}<p><a class="cta" href="{{ . }}">{{ T "chatWithMe" }}</a></p>{{ end }}
       {{- end }}
       {{- with .Params.cta }}<p><a class="cta" href="{{ .url }}">{{ .label }}</a>{{ with .note }} <small>{{ . }}</small>{{ end }}</p>{{ end }}
       <ul class="group">
-        {{- with .Params.repo }}<li><a class="row" href="{{ .url }}" title="{{ .name }}"><span class="tt">{{ T "onGithub" (dict "title" $.Title) }} {{ partial "out.html" . }}</span></a></li>{{ end }}
-        {{- with .Params.example }}{{ with site.GetPage (printf "/glossar/%s" .id) }}<li><a class="row" href="{{ .RelPermalink }}"><span class="tt">{{ T "inGlossary" (dict "title" .Title) }} <span aria-hidden="true">›</span></span></a></li>{{ end }}{{ end }}
+        {{- with .Params.repo }}<li><a class="row" href="{{ .url }}">{{ partial "icon.html" "github" }}<span class="tt">{{ .name }} {{ partial "out.html" . }}</span></a></li>{{ end }}
+        {{- with .Params.example }}{{ with site.GetPage (printf "/glossar/%s" .id) }}<li><a class="row" href="{{ .RelPermalink }}"><span class="tx"><span class="tt">{{ .Title }}</span><span class="mt">{{ T "glossary" }}</span></span><span class="chev" aria-hidden="true">›</span></a></li>{{ end }}{{ end }}
       </ul>
     </aside>
   </div>

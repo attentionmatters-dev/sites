@@ -117,7 +117,7 @@ small { font-size: 0.875rem; }
 .questions [open] > summary .chev { transform: rotate(90deg); }
 .questions [open] > summary .tt { font-weight: 800; }
 .questions .teaser { max-width: 45rem; padding: 0 0 var(--space-3); }
-.questions .teaser a { display: flex; align-items: center; min-height: 44px; font-weight: 800; }
+.questions .teaser a { display: flex; gap: 0.3em; align-items: center; min-height: 44px; font-weight: 800; }
 .questions-page .prose h2 { margin-top: var(--space-12); }
 
 /* Application cards: colour edge, mark, text, status */
@@ -179,7 +179,6 @@ code { font-family: var(--font-code); background: var(--color-code-bg); color: v
 .invite { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-4) 1.25rem; margin: var(--space-12) 0 0; padding: 1.5rem; background: var(--card); border-radius: var(--r); font-size: 1.0625rem; }
 .invite h2 { margin: 0 0 2px; font-size: 1.4375rem; letter-spacing: 0; }
 .invite p { margin: 0; }
-.invite .address { margin-top: var(--space-2); font: 400 0.9375rem var(--font-code); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 
 /* Footer */
 footer { margin-top: 3rem; padding: 1.1rem 0 calc(1.6rem + var(--tab-h)); font-size: 0.9375rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 1.3rem; border-top: 1px solid var(--line); }

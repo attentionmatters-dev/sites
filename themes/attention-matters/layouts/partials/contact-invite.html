@@ -19,7 +19,6 @@
   <div>
     <h2 id="{{ $id }}">{{ T "inviteTitle" }}</h2>
     <p>{{ T "inviteText" }}</p>
-    <p class="address">{{ $mail.label }}</p>
   </div>
   <a class="cta" href="{{ printf "%s?subject=%s&body=%s" $mail.url $subject $body | safeURL }}">{{ partial "icon.html" "mail" }}{{ T "action_mail" }}</a>
 </aside>

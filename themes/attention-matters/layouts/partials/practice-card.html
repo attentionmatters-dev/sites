@@ -1,13 +1,13 @@
-{{- /* Side card "in practice": from a term or a post to the applications. Takes apps, a list of dicts with
+{{- /* Side card "applications": from a term or a post to the applications. Takes apps, a list of dicts with
        page and example (true: link to the worked example, else to the page). */ -}}
 {{- with .apps }}
 <aside class="card" data-mark="{{ (index . 0).page.Params.mark }}">
-  <h2 class="accent">{{ T "inPractice" }}</h2>
+  <h2 class="accent">{{ T "projects" }}</h2>
   <ul class="group">
     {{- range . }}{{ $app := .page }}
     <li><a class="row" href="{{ $app.RelPermalink }}{{ if .example }}#{{ $app.Params.example.id }}{{ end }}" data-mark="{{ $app.Params.mark }}">
       <span class="ico">{{ partial "mark.html" $app.Params.mark }}</span>
-      <span class="tx"><span class="tt">{{ if .example }}{{ $app.Params.example.title }}{{ else }}{{ $app.Params.outcome }}{{ end }}</span><span class="mt">{{ T "application" }} {{ $app.Title }}</span></span>
+      <span class="tx"><span class="tt">{{ if .example }}{{ $app.Params.example.title }}{{ else }}{{ $app.Params.outcome }}{{ end }}</span><span class="mt">{{ $app.Title }}</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </a></li>
     {{- end }}

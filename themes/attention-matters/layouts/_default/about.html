@@ -21,7 +21,7 @@
   </div>
   <aside class="card" id="contact">
     <h2 class="accent">{{ T "contact" }}</h2>
-    <ul class="group">{{ range $home.Params.contact }}<li><a class="row" href="{{ .url | safeURL }}">{{ partial "icon.html" .icon }}<span class="tx"><span class="tt">{{ .label }}</span></span></a></li>{{ end }}</ul>
+    <ul class="group">{{ range $home.Params.contact }}<li><a class="row" href="{{ .url | safeURL }}" title="{{ .label }}">{{ partial "icon.html" .icon }}<span class="tx"><span class="tt">{{ T (printf "action_%s" .icon) }}</span></span></a></li>{{ end }}</ul>
   </aside>
 </div>
 {{ end }}
