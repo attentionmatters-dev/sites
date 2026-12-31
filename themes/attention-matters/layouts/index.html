@@ -1,21 +1,19 @@
 {{ define "main" }}
-<div class="home">
-<div class="hero-grid">
-  <div class="hero">
-    {{- /* The last word of the claim carries the bridge gradient. */}}
-    {{- $words := split .Title " " }}{{ $n := len $words }}
-    <h1{{ with .Params.titleLang }} lang="{{ . }}"{{ end }}>{{ delimit (first (sub $n 1) $words) " " }} <span class="g">{{ index $words (sub $n 1) }}</span></h1>
-    {{ with .Params.question }}<h2 class="ask">{{ . }}</h2>{{ end }}
-    {{ range .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+<header class="field home-head">
+  <div>
+    <h1 class="ptitle claim"{{ with .Params.titleLang }} lang="{{ . }}"{{ end }}>{{ partial "accent.html" (dict "text" .Title "accent" .Params.titleAccent) }}</h1>
+    {{ with .Params.question }}<h2 class="ask"><mark>{{ . }}</mark></h2>{{ end }}
+    {{ range .Params.lead }}<p>{{ . }}</p>{{ end }}
   </div>
   {{ with .Params.card }}
-  <aside class="profile" id="about">
+  <aside class="card profile" id="about">
     <div class="profile-head">{{ partial "avatar.html" . }}<h2>{{ site.Params.author }}</h2></div>
-    <div class="profile-text">{{ range . }}<p>{{ . }}</p>{{ end }}{{ with site.GetPage "/ueber-mich" }}<p><a class="more-link" href="{{ .RelPermalink }}">{{ T "moreAbout" }} ›</a></p>{{ end }}</div>
+    {{ range . }}<p>{{ . }}</p>{{ end }}
+    {{ with site.GetPage "/ueber-mich" }}<p><a class="more-link" href="{{ .RelPermalink }}">{{ T "moreAbout" }} <span aria-hidden="true">›</span></a></p>{{ end }}
     {{ partial "actions.html" . }}
   </aside>
   {{ end }}
-</div>
+</header>
+{{ partial "wave.html" . }}
 {{ .Content }}
-</div>
 {{ end }}

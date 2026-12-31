@@ -1,6 +1,6 @@
-{{- /* Contact actions: icon buttons with a short label (mail, LinkedIn, GitHub, phone). */ -}}
+{{- /* Contact actions of the profile card: short text links (mail, phone, GitHub, LinkedIn). */ -}}
 <ul class="acts">
   {{- range site.Home.Params.contact }}
-  <li><a href="{{ .url | safeURL }}" title="{{ .label }}">{{ partial "icon.html" .icon }}<span>{{ T (printf "action_%s" .icon) }}</span></a></li>
+  <li><a href="{{ .url | safeURL }}" title="{{ .label }}">{{ T (printf "action_%s" .icon) }}</a></li>
   {{- end }}
 </ul>

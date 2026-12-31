@@ -1,12 +1,17 @@
 {{- /* A project page under its own path (ADR-0024 in attentionmatters-dev/fruehlux): title, then four tabs on one page
        (overview, performance, architecture, journal). The tabs are anchors switched by CSS :target; without
        an anchor the overview shows. */ -}}
+{{- $posts := where (where site.RegularPages "Section" "journal") "Params.projects" "intersect" (slice .Params.project) -}}
 <div class="project" data-mark="{{ .Params.mark }}">
-<div class="page-head">
-  <p class="crumb"><a href="{{ (site.GetPage "/projekte").RelPermalink }}">{{ T "projects" }}</a> / {{ .Title }}</p>
-  <h1 class="ptitle">{{ .Title }}</h1>
-  {{ with .Params.outcome }}<p class="psub">{{ . }}</p>{{ end }}
-</div>
+<header class="field app-head">
+  <div>
+    <p class="crumb"><a href="{{ (site.GetPage "/projekte").RelPermalink }}"><span aria-hidden="true">‹ </span>{{ T "projects" }}</a></p>
+    <h1 class="ptitle big">{{ .Title }}</h1>
+    {{ with .Params.outcome }}<p class="psub">{{ partial "accent.html" (dict "text" . "accent" $.Params.outcomeAccent) }}</p>{{ end }}
+  </div>
+  <span class="bm" aria-hidden="true">{{ partial "mark.html" .Params.mark }}</span>
+</header>
+{{ partial "wave.html" . }}
 <nav class="ptabs" aria-label="{{ T "projectTabs" }}">
   <a href="#overview">{{ T "tabOverview" }}</a>
   <a href="#performance">{{ T "tabPerformance" }}</a>
@@ -15,44 +20,53 @@
 </nav>
 <div class="panes">
 <section class="pane" id="overview">
-<div class="banner" data-mark="{{ .Params.mark }}">
-  <span class="bm">{{ partial "mark.html" .Params.mark }}</span>
-  <div class="facts">
-    {{- with .Params.repo }}
-    {{ with .chat }}<a class="fact primary" href="{{ . }}">{{ T "chatWithMe" }}</a>{{ end }}
-    <a class="fact{{ if not .chat }} primary{{ end }}" href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a>
-    {{ range .stack }}<span class="fact">{{ . }}</span>{{ end }}
-    {{- end }}
-    {{- with .Params.cta }}<a class="fact primary" href="{{ .url }}">{{ .label }}</a>{{ with .note }}<span class="fact-note">{{ . }}</span>{{ end }}{{ end }}
+  <div class="cols">
+    <div>
+      {{ with .Params.story }}
+      <h2>{{ T "ideaBehind" (dict "title" $.Title) }}</h2>
+      <ol class="steps">
+        {{ range $i, $s := . }}<li><span class="n" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
+      </ol>
+      {{ end }}
+      {{- /* One concept in use, linked from its glossary entry. It has to stay in this first tab: a link to a
+             passage in another tab would open a page that does not show it (tools/check_sites.py). */ -}}
+      {{ with .Params.example }}{{ $link := printf "{{< g \"%s\" >}}" .id }}
+      <div class="example" id="{{ .id }}">
+        <h2>{{ .title }}</h2>
+        <div class="prose">{{ range .text }}<p>{{ . }}</p>{{ end }}</div>
+        <ul class="group">
+          {{- range .links }}<li><a class="row" href="{{ .url }}"><span class="tx"><span class="tt">{{ .label }} {{ partial "out.html" . }}</span>{{ with .adr }}<span class="mt">{{ . }}</span>{{ end }}</span></a></li>{{ end }}
+          {{- /* The posts of this application that use the term */}}
+          {{- range $posts.ByDate.Reverse }}{{ if in .RawContent $link }}{{ partial "post-row.html" . }}{{ end }}{{ end }}
+        </ul>
+      </div>
+      {{ end }}
+    </div>
+    <aside class="card">
+      <h2 class="accent">{{ T "underTheHood" }}</h2>
+      {{- with .Params.repo }}
+      {{ with .stack }}<ul class="pills">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      {{ with .chat }}<p><a class="cta" href="{{ . }}">{{ T "chatWithMe" }}</a></p>{{ end }}
+      {{- end }}
+      {{- with .Params.cta }}<p><a class="cta" href="{{ .url }}">{{ .label }}</a>{{ with .note }} <small>{{ . }}</small>{{ end }}</p>{{ end }}
+      <ul class="group">
+        {{- with .Params.repo }}<li><a class="row" href="{{ .url }}" title="{{ .name }}"><span class="tt">{{ T "onGithub" (dict "title" $.Title) }} {{ partial "out.html" . }}</span></a></li>{{ end }}
+        {{- with .Params.example }}{{ with site.GetPage (printf "/glossar/%s" .id) }}<li><a class="row" href="{{ .RelPermalink }}"><span class="tt">{{ T "inGlossary" (dict "title" .Title) }} <span aria-hidden="true">›</span></span></a></li>{{ end }}{{ end }}
+      </ul>
+    </aside>
   </div>
-</div>
-{{ with .Params.story }}
-<div class="block">
-  <h2>{{ T "story" }}</h2>
-  <ol class="steps">
-    {{ range $i, $s := . }}<li><span class="n" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
-  </ol>
-</div>
-{{ end }}
-{{- /* One concept in use, linked from its glossary entry. It has to stay in this first tab: a link to a passage
-       in another tab would open a page that does not show it (tools/check_sites.py). */ -}}
-{{ with .Params.example }}
-<div class="block example" id="{{ .id }}">
-  <h2>{{ .title }}</h2>
-  <div class="prose">{{ range .text }}<p>{{ . }}</p>{{ end }}</div>
-  {{ with .links }}<ul class="chips">{{ range . }}<li>{{ partial "chip.html" . }}</li>{{ end }}</ul>{{ end }}
-</div>
-{{ end }}
+  {{ partial "contact-invite.html" (dict "page" $ "id" "overview" "section" (.Params.example | default dict).title) }}
 </section>
 <section class="pane" id="performance">
   <h2 class="vh">{{ T "tabPerformance" }}</h2>
   {{ partial "performance.html" . }}
+  {{ partial "contact-invite.html" (dict "page" $ "id" "performance" "section" (T "tabPerformance")) }}
 </section>
 <section class="pane" id="architecture">
   <h2 class="vh">{{ T "tabArchitecture" }}</h2>
   {{ partial "architecture.html" . }}
+  {{ partial "contact-invite.html" (dict "page" $ "id" "architecture" "section" (T "tabArchitecture")) }}
 </section>
-{{ $posts := where (where site.RegularPages "Section" "journal") "Params.projects" "intersect" (slice .Params.project) }}
 <section class="pane" id="journal">
   <h2 class="vh">{{ T "journal" }}</h2>
   {{ with $posts }}
@@ -60,6 +74,7 @@
   {{ else }}
   <p class="muted">{{ T "noPosts" }}</p>
   {{ end }}
+  {{ partial "contact-invite.html" (dict "page" $ "id" "journal" "section" (T "journal")) }}
 </section>
 </div>
 </div>

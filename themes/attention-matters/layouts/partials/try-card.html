@@ -1,0 +1,7 @@
+{{- /* Side card "try it": steps (text) and sentences to say to the assistant (say), from front matter try. */ -}}
+<aside class="card">
+  <h2 class="accent">{{ T "tryIt" }}</h2>
+  {{- range . }}
+  {{ with .text }}<p>{{ . }}</p>{{ end }}{{ with .say }}<blockquote>{{ . }}</blockquote>{{ end }}
+  {{- end }}
+</aside>

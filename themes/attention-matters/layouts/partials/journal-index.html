@@ -1,9 +1,6 @@
 {{- /* Journal: filter by project (one page per project, no script), posts by month. */ -}}
 {{- $page := .page -}}
-<div class="page-head">
-  <h1 class="ptitle">{{ T "journal" }}</h1>
-  {{ with (site.GetPage "/journal").Description }}<p class="psub">{{ . }}</p>{{ end }}
-</div>
+{{ partial "head.html" (dict "back" site.Home "title" (T "journal") "lead" (site.GetPage "/journal").Description) }}
 <nav class="filters" aria-label="{{ T "filter" }}">
   <a href="{{ (site.GetPage "/journal").RelPermalink }}"{{ if not .active }} aria-current="page"{{ end }}>{{ T "all" }}</a>
   {{- range site.Taxonomies.projects.ByCount }}

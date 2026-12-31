@@ -1,0 +1,8 @@
+{{- /* Head of a page: warm field with the way back, title and lead, closed by the wave.
+       Takes back (page, optional), title, lead and props (schema.org names for the glossary). */ -}}
+<header class="field">
+  {{ with .back }}<p class="crumb"><a href="{{ .RelPermalink }}"><span aria-hidden="true">‹ </span>{{ if .IsHome }}{{ T "home" }}{{ else }}{{ .Title }}{{ end }}</a></p>{{ end }}
+  <h1 class="ptitle"{{ if .props }} itemprop="name"{{ end }}>{{ .title }}</h1>
+  {{ with .lead }}<p class="psub"{{ if $.props }} itemprop="description"{{ end }}>{{ . }}</p>{{ end }}
+</header>
+{{ partial "wave.html" . }}

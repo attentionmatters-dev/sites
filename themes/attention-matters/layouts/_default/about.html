@@ -1,25 +1,27 @@
 {{ define "main" }}
 {{- /* About me: the texts live on the home page (front matter about). */ -}}
 {{ $home := site.Home }}
-<div class="me-head">{{ partial "avatar.html" . }}<div><h1>{{ site.Params.author }}</h1></div></div>
+<header class="field me-head">
+  <div>
+    <p class="crumb"><a href="{{ $home.RelPermalink }}"><span aria-hidden="true">‹ </span>{{ T "home" }}</a></p>
+    <h1 class="ptitle">{{ site.Params.author }}</h1>
+  </div>
+  {{ partial "avatar.html" . }}
+</header>
+{{ partial "wave.html" . }}
 <div class="cols">
-  <div class="prose card">{{ range $home.Params.about }}<p>{{ . }}</p>{{ end }}{{ with $home.Params.seeking }}<p>{{ . }}</p>{{ end }}</div>
-  <aside class="side">
-    <div class="box"><h2>{{ T "contact" }}</h2>{{ partial "actions.html" . }}</div>
-  </aside>
-</div>
-<div class="pair">
+  <div class="prose">
+    {{ range $home.Params.about }}<p>{{ . }}</p>{{ end }}{{ with $home.Params.seeking }}<p>{{ . }}</p>{{ end }}
     {{- with $home.Params.experience }}
-    <section class="block" id="erfahrung">
-      <h2>{{ $home.Params.experienceLabel }}</h2>
-      <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
-    </section>
+    <section id="erfahrung"><h2>{{ $home.Params.experienceLabel }}</h2>{{ range . }}<p>{{ . }}</p>{{ end }}</section>
     {{- end }}
     {{- with $home.Params.story }}
-    <section class="block" id="labor">
-      <h2>{{ $home.Params.storyLabel }}</h2>
-      <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
-    </section>
+    <section id="labor"><h2>{{ $home.Params.storyLabel }}</h2>{{ range . }}<p>{{ . }}</p>{{ end }}</section>
     {{- end }}
+  </div>
+  <aside class="card" id="contact">
+    <h2 class="accent">{{ T "contact" }}</h2>
+    <ul class="group">{{ range $home.Params.contact }}<li><a class="row" href="{{ .url | safeURL }}">{{ partial "icon.html" .icon }}<span class="tx"><span class="tt">{{ .label }}</span></span></a></li>{{ end }}</ul>
+  </aside>
 </div>
 {{ end }}

@@ -1,5 +1,6 @@
 {{- /* Questions (h2) of a page as rows that open a teaser and a link to the full answer. The teaser is the start
-       of the answer itself: whole sentences of its first paragraph, up to $max characters (two lines on wide screens). */ -}}
+       of the answer itself: whole sentences of its first paragraph, up to $max characters (two lines on wide screens).
+       The example is the first link in the evidence list of the answer that stays on this site. */ -}}
 {{- $page := . -}}
 {{- $max := 190 -}}
 {{- $sections := after 1 (split $page.Content "<h2 ") -}}
@@ -13,9 +14,13 @@
   {{- range findRE `[^.!?]+[.!?]+(?:\s+|$)` $first }}
     {{- if and $open (or (eq $teaser "") (le (strings.RuneCount (print $teaser (strings.TrimSpace .))) $max)) }}{{ $teaser = print $teaser (strings.TrimSpace .) " " }}{{ else }}{{ $open = false }}{{ end }}
   {{- end }}
+  {{- $example := "" }}
+  {{- with findRESubmatch `<li><a href="?(/[^">]+)"?>(.*?)</a>` (index $sections $i) 1 }}{{ $example = dict "url" (index . 0 1) "title" (index . 0 2 | plainify | htmlUnescape) }}{{ end }}
   <li><details>
     <summary class="row"><span class="tx"><span class="tt">{{ $q.Title }}</span></span><span class="chev" aria-hidden="true">›</span></summary>
-    <p class="teaser">{{ strings.TrimSpace $teaser }} <a href="{{ $page.RelPermalink }}#{{ $q.ID }}" aria-label="{{ T "more" }}: {{ $q.Title }}">{{ T "more" }} <span aria-hidden="true">›</span></a></p>
+    <div class="teaser">{{ strings.TrimSpace $teaser }}
+      {{ with $example }}<a href="{{ .url }}">{{ T "example" }}: {{ .title }}</a>{{ end }}
+      <a href="{{ $page.RelPermalink }}#{{ $q.ID }}" aria-label="{{ T "fullAnswer" }}: {{ $q.Title }}">{{ T "fullAnswer" }}</a></div>
   </details></li>
   {{- end }}
 </ul>

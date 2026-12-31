@@ -1,20 +1,38 @@
 {{ define "main" }}
-{{- /* One glossary term (schema.org DefinedTerm as microdata) and the posts that link to it. */ -}}
+{{- /* One glossary term (schema.org DefinedTerm as microdata). Optional front matter from the editorial
+       process: question with questionAccent, short (definition, then not repeated in the text), figure
+       (assets/indi/<figure>.webp) and try. Without them the term is the heading and the text stays whole. */ -}}
 {{- $glossary := site.GetPage "/glossar" -}}
-{{- $link := printf "{{< g \"%s\" >}}" .File.ContentBaseName -}}
-<article class="post-single" itemscope itemtype="https://schema.org/DefinedTerm">
+{{- $key := .File.ContentBaseName -}}
+{{- $link := printf "{{< g \"%s\" >}}" $key -}}
+{{- $p := .Params -}}
+<article itemscope itemtype="https://schema.org/DefinedTerm">
   <link itemprop="inDefinedTermSet" href="{{ $glossary.RelPermalink }}">
-  <p class="crumb"><a href="{{ $glossary.RelPermalink }}">{{ $glossary.Title }}</a></p>
-  <h1 class="ptitle" itemprop="name">{{ .Title }}</h1>
-  <meta itemprop="description" content="{{ .Description }}">
-  <div class="prose">{{ .Content }}</div>
+  <header class="field term-head{{ with $p.figure }} with-figure{{ end }}">
+    <p class="crumb"><a href="{{ $glossary.RelPermalink }}"><span aria-hidden="true">‹ </span>{{ $glossary.Title }}</a>{{ with $p.question }}<span aria-hidden="true">/</span><span itemprop="name">{{ $.Title }}</span>{{ end }}</p>
+    {{ with $p.question }}<h1 class="ptitle big">{{ partial "accent.html" (dict "text" . "accent" $p.questionAccent) }}</h1>
+    {{- else }}<h1 class="ptitle big" itemprop="name">{{ .Title }}</h1>{{ end }}
+    {{ with $p.short }}<p class="psub short" itemprop="description">{{ replace (htmlEscape .) (htmlEscape $.Title) (printf "<mark>%s</mark>" (htmlEscape $.Title)) 1 | safeHTML }}</p>{{ end }}
+    {{ with $p.figure }}{{ with resources.Get (printf "indi/%s.webp" .) }}<img class="indi" src="{{ .RelPermalink }}" width="270" height="270" alt="">{{ else }}{{ errorf "figure %q not found" . }}{{ end }}{{ end }}
+  </header>
+  {{ partial "wave.html" . }}
+  {{ if not $p.short }}<meta itemprop="description" content="{{ .Description }}">{{ end }}
+  {{- $apps := slice }}
+  {{- range site.Params.projects }}{{ with site.GetPage .page }}{{ if eq (.Params.example | default dict).id $key }}{{ $apps = $apps | append (dict "page" . "example" true) }}{{ end }}{{ end }}{{ end }}
   {{- $posts := slice }}
-  {{- range where site.RegularPages "Section" "in" (slice "journal" "glossar") }}
-    {{- if in .RawContent $link }}{{ $posts = $posts | append . }}{{ end }}
-  {{- end }}
-  {{- with $posts }}
-  <h2 class="month">{{ T "glossaryUsedIn" }}</h2>
-  <ul class="group">{{ range sort . "Date" "desc" }}{{ if eq .Section "journal" }}{{ partial "post-row.html" . }}{{ else }}<li><a class="row" href="{{ .RelPermalink }}"><span class="tx"><span class="tt">{{ .Title }}</span><span class="mt">{{ $glossary.Title }}</span></span><span class="chev" aria-hidden="true">›</span></a></li>{{ end }}{{ end }}</ul>
-  {{- end }}
+  {{- range where site.RegularPages "Section" "in" (slice "journal" "glossar") }}{{ if in .RawContent $link }}{{ $posts = $posts | append . }}{{ end }}{{ end }}
+  <div class="cols">
+    <div class="prose">{{ .Content }}</div>
+    {{ with $p.try }}{{ partial "try-card.html" . }}{{ else }}{{ partial "practice-card.html" (dict "apps" $apps) }}{{ end }}
+    {{- if or $posts (and $p.try $apps) }}
+    <section class="related">
+      {{ if $p.try }}{{ partial "practice-card.html" (dict "apps" $apps) }}{{ end }}
+      {{ with $posts }}
+      <h2>{{ T "glossaryUsedIn" }}</h2>
+      <ul class="group">{{ range sort . "Date" "desc" }}{{ if eq .Section "journal" }}{{ partial "post-row.html" . }}{{ else }}<li><a class="row" href="{{ .RelPermalink }}"><span class="ico">{{ partial "icon.html" "glossary" }}</span><span class="tx"><span class="tt">{{ .Title }}</span><span class="mt">{{ $glossary.Title }}</span></span><span class="chev" aria-hidden="true">›</span></a></li>{{ end }}{{ end }}</ul>
+      {{ end }}
+    </section>
+    {{- end }}
+  </div>
 </article>
 {{ end }}

@@ -3,6 +3,7 @@ title: "klarflux"
 seoTitle: "klarflux: Jobsuche mit KI"
 seoDescription: "klarflux findet unter sehr vielen Stellenanzeigen die wenigen, die passen. Die KI gleicht sie mit meinem Kompetenzprofil ab, die Entscheidung treffe ich."
 outcome: "Findet unter sehr vielen Stellenanzeigen die wenigen, die passen."
+outcomeAccent: "die wenigen, die passen."
 story:
   - label: "Ausgangslage"
     text: "Ich will zur richtigen Zeit mit den richtigen Leuten am richtigen Ort sein."

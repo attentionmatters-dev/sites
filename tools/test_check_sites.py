@@ -187,7 +187,17 @@ class CheckInvitationTests(unittest.TestCase):
         )
 
     def test_one_draft_with_the_canonical_address_passes(self) -> None:
-        self.assertEqual(self.problems(self.draft(self.url)), [])
+        for path in (self.path, "de/projekte/index.html"):
+            self.assertEqual(self.problems(self.draft(self.url), path), [])
+
+    def test_an_application_carries_one_invitation_per_tab(self) -> None:
+        path, draft = "de/klarflux/index.html", self.draft(self.url)
+        tabs = "".join(
+            f'<section class="pane" id="{tab}">{draft}</section>'
+            for tab in ("overview", "performance", "architecture", "journal")
+        )
+        self.assertEqual(self.problems(tabs, path), [])
+        self.assertIn("expected 4", self.problems(tabs + draft, path)[0])
 
     def test_missing_or_double_invitation_fails(self) -> None:
         for body in ("", self.draft(self.url) * 2):
