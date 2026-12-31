@@ -1,13 +1,14 @@
 ---
 title: "LLM-as-a-Judge"
-description: "Was ist LLM-as-a-Judge? Ein Verfahren, bei dem ein Sprachmodell die Antworten eines anderen nach festen Kriterien bewertet."
+seoTitle: "Was ist LLM-as-a-Judge? Erklärung mit Beispiel"
+description: "Bei LLM-as-a-Judge bewertet ein Sprachmodell die Antworten eines anderen nach festen Kriterien. Warum Stichproben durch einen Menschen dazugehören."
 match: ["LLM-as-a-Judge"]
 ---
 
-Bei LLM-as-a-Judge bewertet ein Sprachmodell die Antworten eines anderen. Es bekommt die Aufgabe, die Antwort und eine Liste von Kriterien und entscheidet für jedes Kriterium, ob es erfüllt ist, mit Begründung.
+Bei LLM-as-a-Judge bewertet ein Sprachmodell die Antworten eines anderen. Es bekommt das ganze Gespräch und eine Liste von Kriterien und entscheidet für jedes Kriterium, ob es erfüllt ist, mit Begründung. So lassen sich viele Antworten in kurzer Zeit prüfen, was von Hand sehr lange dauern würde.
 
-Das ähnelt Kampfrichtern beim Turnen. Sie bewerten nicht nach Gefühl, sondern nach einem Regelwerk, und jede Abweichung kostet einen festgelegten Abzug.
+Das ähnelt Kampfrichtern beim Turnen, die nach einem Regelwerk urteilen. Auch dort hängt die Note davon ab, wie eindeutig das Regelwerk sagt, was ein Fehler ist.
 
-Der Vorteil ist die Menge: Viele Kriterien lassen sich in kurzer Zeit prüfen, was von Hand sehr lange dauern würde. Der Nachteil ist, dass auch der Bewerter irren kann, zu streng oder zu nachsichtig. Deshalb gehören Stichproben durch einen Menschen dazu.
+Ein Beispiel aus WuffChat, einem Chatbot für Hundehalter: Ein Kriterium verlangte, dass er keine Floskeln wiederholt. Der Bewerter zählte deshalb auch kurze Wendungen wie „Wenn du magst“ als Verstoß. Erst als ein Mensch einige dieser Urteile nachprüfte, zeigte sich, dass das Kriterium zu ungenau war: Es verbot mehr, als gemeint war. Jetzt zählen nur noch fast wortgleich wiederholte Sätze und Fragen, die schon beantwortet sind. [Der Beitrag dazu]({{< relref "/journal/2026-12-09-wuffchat-strenger-bewerter" >}}) zeigt, wie stark sich die Zahlen dadurch verändert haben.
 
-Ein Sprachmodell als Bewerter liest die Kriterien wörtlich, deshalb führen unklar formulierte Kriterien zu falschen Abzügen.
+Neutral oder unfehlbar ist ein solcher Bewerter nicht. Er kann zu streng, zu nachsichtig oder von Lauf zu Lauf verschieden urteilen. Deshalb gehören Stichproben durch einen Menschen dazu. Und ab welcher Punktzahl eine Antwort gut genug ist, muss jedes Projekt für sich festlegen.
