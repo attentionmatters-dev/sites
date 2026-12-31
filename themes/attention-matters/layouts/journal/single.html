@@ -1,10 +1,11 @@
 {{ define "main" }}
 <article>
   {{- $terms := .GetTerms "projects" }}{{ $journal := site.GetPage "/journal" }}
-  <header class="field">
+  <header class="field with-figure">
     <p class="crumb"><a href="{{ $journal.RelPermalink }}"><span aria-hidden="true">‹ </span>{{ T "journal" }}</a></p>
     <h1 class="ptitle">{{ .Title }}</h1>
     <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2. January 2006" }}</time>{{ range $terms }} · <a href="{{ .RelPermalink }}" data-mark="{{ .Data.Term | lower | urlize }}" class="tag-link"><i aria-hidden="true"></i>{{ .Data.Term }}</a>{{ end }}</p>
+    {{ partial "indi.html" "explaining" }}
   </header>
   {{ partial "wave.html" . }}
   {{- $raw := .RawContent }}{{ $projects := .Params.projects }}{{ $apps := slice }}

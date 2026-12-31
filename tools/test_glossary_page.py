@@ -70,7 +70,8 @@ def test_a_plain_entry_stays_whole(pages: dict[str, str]) -> None:
     html = pages["plain"]
     assert re.search(r'<h1[^>]* itemprop="name">Plain</h1>', html)
     assert "Plain is a term without additions," in html
-    for extra in ('class="indi"', "<mark>", 'class="card"'):
+    assert 'src="/indi/explaining.webp"' in html
+    for extra in ("<mark>", 'class="card"'):
         assert extra not in html
 
 

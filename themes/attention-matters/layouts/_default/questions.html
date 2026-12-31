@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- /* Questions from practice: rows as a table of contents, then one section per question. */ -}}
 <article class="questions-page">
-  {{ partial "head.html" (dict "back" site.Home "title" .Title) }}
+  {{ partial "head.html" (dict "back" site.Home "title" .Title "indi" "skeptical") }}
   {{ partial "question-rows.html" . }}
   <div class="prose">{{ .Content }}
     <p class="next">{{ with site.GetPage "/projekte" }}<a href="{{ .RelPermalink }}">{{ T "moreApplications" }}</a>{{ end }}</p>

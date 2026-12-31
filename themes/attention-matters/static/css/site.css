@@ -62,9 +62,12 @@ small { font-size: 0.875rem; }
 .filters i, .tag-link i { width: 10px; height: 10px; border-radius: 50%; background: var(--t); }
 
 /* Glossary term: the figure looks at the question, its feet just above the band */
+.with-figure { min-height: 12.5rem; }
 .with-figure .ptitle, .with-figure .psub { max-width: 68%; }
 .with-figure .psub { max-width: 62%; }
-.indi { position: absolute; right: 5%; bottom: -31px; width: 16.875rem; height: auto; }
+.indi { position: absolute; right: 3%; bottom: -1.625rem; width: 14rem; height: auto; }
+.claim-row { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+.claim-row .indi { position: static; flex: none; width: 12.5rem; margin: -2.2rem 0 -0.6rem; }
 
 /* Reading column and one side card */
 .cols { display: grid; grid-template-columns: minmax(0, 1.82fr) minmax(0, 1fr); gap: 0 7%; align-items: start; }
@@ -201,9 +204,13 @@ footer a:hover { text-decoration: underline; }
   .crumb { font-size: 0.75rem; }
   .ptitle { margin-top: 1.1rem; }
   .psub { margin-top: 1.1rem; font-size: 1.0625rem; line-height: 1.42; }
-  .with-figure .ptitle { max-width: none; }
+  .with-figure { min-height: min(30vw, 8.25rem); }
+  .with-figure .ptitle { max-width: 73%; hyphens: auto; }
+  .with-figure .post-meta { max-width: 68%; }
   .with-figure .psub { max-width: 70%; min-height: 5.5rem; }
-  .indi { width: 36%; right: -5%; bottom: -11px; }
+  .indi { width: min(36%, 9.5rem); right: -1.3rem; bottom: -11px; }
+  .claim-row { gap: 0; }
+  .claim-row .indi { width: 9rem; margin: -1.4rem -1.4rem -0.4rem -1rem; }
   .home-head { padding: 1.6rem 0 1.25rem; }
   .claim { margin-top: 0; }
   .home-head, .block { font-size: 1rem; }
@@ -225,7 +232,7 @@ footer a:hover { text-decoration: underline; }
   body { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
   .app-head, .me-head, .profile-head, .sec-h, .row { flex-wrap: wrap; }
   .ptitle, .claim { font-size: 1.75rem; }
-  .with-figure .psub { max-width: none; min-height: 0; }
+  .with-figure .ptitle, .with-figure .psub, .with-figure .post-meta { max-width: none; min-height: 0; }
   .indi { position: static; display: block; width: 9rem; margin: 0 auto -11px; }
   .tx { flex-basis: 8rem; }
   .tiles { grid-template-columns: minmax(0, 1fr); }

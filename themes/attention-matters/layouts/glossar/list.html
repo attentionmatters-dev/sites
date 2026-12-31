@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- /* Glossary: one entry per term, alphabetical (schema.org DefinedTermSet as microdata, no script). */ -}}
 <div itemscope itemtype="https://schema.org/DefinedTermSet">
-{{ partial "head.html" (dict "back" site.Home "title" .Title "lead" .Description "props" true) }}
+{{ partial "head.html" (dict "back" site.Home "title" .Title "lead" .Description "props" true "indi" "explaining") }}
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 <ul class="group">
   {{- range .Pages.ByTitle }}
