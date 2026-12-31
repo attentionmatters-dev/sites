@@ -1,5 +1,4 @@
 # Functions above the complexity limit from before the gate: path::function value  # reason
-tools/check_addresses.py::check 13  # split with its next change
 tools/check_editorial.py::check_text 21  # split with its next change
 tools/check_sites.py::handle_starttag 13  # split with its next change
 tools/check_sites.py::check_site 17  # split with its next change

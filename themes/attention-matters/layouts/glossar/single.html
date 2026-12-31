@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- /* One glossary term (schema.org DefinedTerm as microdata). Optional front matter from the editorial
        process: question with questionAccent, short (definition, then not repeated in the text) and figure
-       (assets/indi/<figure>.webp). Without them the term is the heading and the text stays whole. */ -}}
+       (assets/images/indi/<figure>.webp). Without them the term is the heading and the text stays whole. */ -}}
 {{- $glossary := site.GetPage "/glossar" -}}
 {{- $key := .File.ContentBaseName -}}
 {{- $link := printf "{{< g \"%s\" >}}" $key -}}

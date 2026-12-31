@@ -57,7 +57,7 @@ def test_additions_are_shown(pages: dict[str, str]) -> None:
     assert html.count("<h1") == 1
     assert '<span itemprop="name">Probe</span>' in html
     assert "<mark>Probe</mark> is a sample." in html
-    assert re.search(r'<img class="indi" src="/indi/skeptical\.webp"[^>]* alt="">', html)
+    assert re.search(r'<img class="indi" src="/images/indi/skeptical\.webp"[^>]* alt="">', html)
 
 
 def test_definition_stands_once(pages: dict[str, str]) -> None:
@@ -70,7 +70,7 @@ def test_a_plain_entry_stays_whole(pages: dict[str, str]) -> None:
     html = pages["plain"]
     assert re.search(r'<h1[^>]* itemprop="name">Plain</h1>', html)
     assert "Plain is a term without additions," in html
-    assert 'src="/indi/explaining.webp"' in html
+    assert 'src="/images/indi/explaining.webp"' in html
     for extra in ("<mark>", 'class="card"'):
         assert extra not in html
 

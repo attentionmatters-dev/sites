@@ -23,11 +23,11 @@
 <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{- end }}{{ end }}
 <link rel="icon" href="{{ .Params.favicon | default "/favicon.svg" }}" type="image/svg+xml">
-<link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/header.css">
+{{ partial "stylesheet.html" "css/tokens.css" }}
+{{ partial "stylesheet.html" "css/site.css" }}
+{{ partial "stylesheet.html" "css/header.css" }}
 {{- if eq .Layout "project-page" }}
-<link rel="stylesheet" href="/css/project.css">
+{{ partial "stylesheet.html" "css/project.css" }}
 {{- end }}
 {{- with site.Params.analytics }}
 <script defer src="/js/count.js" data-website="{{ .website }}" data-domain="{{ .domain }}"></script>
