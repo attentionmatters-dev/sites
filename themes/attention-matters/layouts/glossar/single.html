@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- /* One glossary term (schema.org DefinedTerm as microdata). Optional front matter from the editorial
-       process: question with questionAccent, short (definition, then not repeated in the text), figure
-       (assets/indi/<figure>.webp) and try. Without them the term is the heading and the text stays whole. */ -}}
+       process: question with questionAccent, short (definition, then not repeated in the text) and figure
+       (assets/indi/<figure>.webp). Without them the term is the heading and the text stays whole. */ -}}
 {{- $glossary := site.GetPage "/glossar" -}}
 {{- $key := .File.ContentBaseName -}}
 {{- $link := printf "{{< g \"%s\" >}}" $key -}}
@@ -23,15 +23,18 @@
   {{- range where site.RegularPages "Section" "in" (slice "journal" "glossar") }}{{ if in .RawContent $link }}{{ $posts = $posts | append . }}{{ end }}{{ end }}
   <div class="cols">
     <div class="prose">{{ .Content }}</div>
-    {{ with $p.try }}{{ partial "try-card.html" . }}{{ else }}{{ partial "practice-card.html" (dict "apps" $apps) }}{{ end }}
-    {{- if or $posts (and $p.try $apps) }}
-    <section class="related">
-      {{ if $p.try }}{{ partial "practice-card.html" (dict "apps" $apps) }}{{ end }}
+    {{- if or $apps $posts }}
+    <div class="side">
+      {{ partial "practice-card.html" (dict "apps" $apps) }}
       {{ with $posts }}
-      <h2>{{ T "glossaryUsedIn" }}</h2>
-      <ul class="group">{{ range sort . "Date" "desc" }}{{ if eq .Section "journal" }}{{ partial "post-row.html" . }}{{ else }}<li><a class="row" href="{{ .RelPermalink }}"><span class="ico">{{ partial "icon.html" "glossary" }}</span><span class="tx"><span class="tt">{{ .Title }}</span><span class="mt">{{ $glossary.Title }}</span></span><span class="chev" aria-hidden="true">›</span></a></li>{{ end }}{{ end }}</ul>
+      <aside class="card">
+        <h2 class="accent">{{ T "glossaryUsedIn" }}</h2>
+        {{- $rows := sort . "Date" "desc" }}{{ $first := cond (gt (len $rows) 6) 5 (len $rows) }}
+        <ul class="group">{{ range first $first $rows }}{{ partial "link-row.html" . }}{{ end }}</ul>
+        {{ with after $first $rows }}<details class="rest"><summary>{{ T "all" }} {{ len $rows }}<span class="chev" aria-hidden="true">›</span></summary><ul class="group">{{ range . }}{{ partial "link-row.html" . }}{{ end }}</ul></details>{{ end }}
+      </aside>
       {{ end }}
-    </section>
+    </div>
     {{- end }}
   </div>
 </article>

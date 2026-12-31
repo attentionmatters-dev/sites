@@ -42,7 +42,7 @@ and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
   Translate only the values of these keys: title, seoTitle, seoDescription, description, question,
   lead, lab, why, storyLabel, story, about, experienceLabel, experience, outcome, label, text,
-  summary, alt, note, source, short, say, titleAccent, outcomeAccent, questionAccent, and under
+  summary, alt, note, source, short, titleAccent, outcomeAccent, questionAccent, and under
   architecture.facts: type, runtime, tech, model, gdpr, cost.
   Keep every other value as it is (dates, projects, tags, layout, mark,
   project, url, name, icon, favicon, repo, stack, cta url, adr, norm).

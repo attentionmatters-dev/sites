@@ -68,9 +68,8 @@ small { font-size: 0.875rem; }
 
 /* Reading column and one side card */
 .cols { display: grid; grid-template-columns: minmax(0, 1.82fr) minmax(0, 1fr); gap: 0 7%; align-items: start; }
-.cols > .card { grid-column: 2; grid-row: 1 / span 3; }
-.cols > .related { grid-column: 1; margin-top: var(--space-8); }
-.related .card { margin-bottom: var(--space-8); }
+.cols > .card, .cols > .side { grid-column: 2; }
+.side { display: grid; gap: 1.6rem; }
 .card { --mark-cutout: var(--card); background: var(--card); border-top: 6px solid var(--t); border-radius: var(--r); padding: 1.6875rem; font-size: 1.0625rem; }
 .card > :last-child { margin-bottom: 0; }
 .card h2.accent { font-size: 1.9375rem; }
@@ -78,7 +77,13 @@ small { font-size: 0.875rem; }
 .card .group > :last-child { border-bottom-color: transparent; }
 .card .group { margin-bottom: -0.75rem; }
 .card h2 + .group { margin-top: -0.75rem; }
-.card blockquote { margin: 0.6875rem 0 1.25rem; padding: 0.8125rem 0.9375rem; background: var(--inner); border-radius: 14px 14px 14px 1px; font-size: 1.125rem; }
+.rest { margin: 0.75rem 0 -0.75rem; }
+.rest summary { display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; border-top: 1px solid var(--line); font-weight: 700; cursor: pointer; list-style: none; }
+.rest summary::-webkit-details-marker { display: none; }
+.rest [aria-hidden] { transition: transform 0.15s; }
+.rest[open] summary [aria-hidden] { transform: rotate(90deg); }
+.rest .group { margin-bottom: 0; }
+.rest .group > :first-child { border-top-color: var(--line); }
 
 /* Lists of links: lines, no boxes */
 .group { list-style: none; padding: 0; margin: 0; }
@@ -184,8 +189,7 @@ footer a:hover { text-decoration: underline; }
 
 @media (max-width: 53rem) {
   .cols, .home-head { grid-template-columns: minmax(0, 1fr); }
-  .cols > .card, .cols > .related { grid-column: 1; grid-row: auto; }
-  .cols > .card { margin-top: 1.6rem; }
+  .cols > .card, .cols > .side { grid-column: 1; margin-top: 1.6rem; }
   .home-head .profile { margin-top: 1.25rem; }
 }
 
@@ -235,4 +239,4 @@ footer a:hover { text-decoration: underline; }
   /* The figure is drawn with dark lines; a light contour keeps arms and legs visible */
   .indi { filter: drop-shadow(0 0 1px var(--am-mist)) drop-shadow(0 0 1px var(--am-mist)); }
 }
-@media (prefers-reduced-motion: reduce) { .questions summary .chev { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .questions summary .chev, .rest [aria-hidden] { transition: none; } }

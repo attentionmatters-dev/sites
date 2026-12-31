@@ -18,9 +18,6 @@ question: "Is this a <sample>, or not?"
 questionAccent: "or not?"
 short: "Probe is a sample."
 figure: "skeptical"
-try:
-  - text: "Ask."
-  - say: "Is it?"
 ---
 
 The explanation.
@@ -30,7 +27,7 @@ title: "Plain"
 description: "Another description for search results."
 ---
 
-Plain is a term without additions.
+Plain is a term without additions, next to {{< g "probe" >}}Probe{{< /g >}}.
 """
 
 
@@ -61,7 +58,6 @@ def test_additions_are_shown(pages: dict[str, str]) -> None:
     assert '<span itemprop="name">Probe</span>' in html
     assert "<mark>Probe</mark> is a sample." in html
     assert re.search(r'<img class="indi" src="/indi/skeptical\.webp"[^>]* alt="">', html)
-    assert "<p>Ask.</p>" in html and "<blockquote>Is it?</blockquote>" in html
 
 
 def test_definition_stands_once(pages: dict[str, str]) -> None:
@@ -73,6 +69,12 @@ def test_definition_stands_once(pages: dict[str, str]) -> None:
 def test_a_plain_entry_stays_whole(pages: dict[str, str]) -> None:
     html = pages["plain"]
     assert re.search(r'<h1[^>]* itemprop="name">Plain</h1>', html)
-    assert "Plain is a term without additions." in html
-    for extra in ('class="indi"', "<mark>", "<blockquote>", 'class="card"'):
+    assert "Plain is a term without additions," in html
+    for extra in ('class="indi"', "<mark>", 'class="card"'):
         assert extra not in html
+
+
+def test_references_stand_in_the_side_card(pages: dict[str, str]) -> None:
+    side = pages["probe"].split('<div class="side">', 1)[1]
+    assert "Kommt vor in" in side
+    assert '<a class="row" href="/de/glossar/plain/">' in side
