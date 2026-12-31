@@ -1,2 +1,1 @@
 # Files above 300 lines from before the gate; the length must not grow: path length  # reason
-themes/attention-matters/static/css/site.css 341  # the style sheet of every page; project pages are split off
