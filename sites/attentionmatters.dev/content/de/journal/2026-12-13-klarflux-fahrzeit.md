@@ -1,29 +1,30 @@
 ---
-title: "Fahrzeit statt Ortsliste"
-description: "Wie klarflux 1.0.0-rc.2 Stellen nach der Autofahrzeit vom Wohnort filtert, mit openrouteservice, und warum der erste echte Lauf an einem Accept-Header scheiterte."
+title: "Alle Tests grün, und trotzdem kein Ergebnis"
+seoTitle: "API-Integration: Warum grüne Tests mit Mocks nicht reichen"
+description: "Ein Mock kann dieselbe falsche Annahme enthalten wie der eigene Code. Wie ein Accept-Header das zeigte und warum der Fehler nichts aussortieren konnte."
 date: 2026-12-13
 draft: false
 textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "release", "geocoding", "routing", "jobsuche"]
+tags: ["klarflux", "mock", "api", "integrationstest", "accept-header", "fail-safe"]
 ---
 
 ## Kontext
 
-Eine Liste aller Orte, in denen ich arbeiten würde, wird nie fertig. klarflux sortiert Stellen aus, die regelmäßige Präsenz an einem Ort verlangen, der nicht zu meiner Region gehört, und bisher war diese Region eine Ortsliste, die ich von Hand gepflegt habe. Am 12. Dezember fiel deshalb eine passende Stelle in erreichbarer Entfernung heraus, nur weil ihr Ort auf der Liste fehlte.
+Grüne Tests zeigen, dass ein Programm mit der Schnittstelle zurechtkommt, die wir uns vorgestellt haben. Ob der echte Dienst genauso antwortet, zeigt erst der Kontakt mit ihm.
+
+Bei klarflux, einer Software, die Stellenanzeigen vorsortiert, haben wir das an einem Kartendienst gelernt. Die Software soll prüfen, ob ein Arbeitsort mit dem Auto in einer vorgegebenen Zeit erreichbar ist. Dafür fragt sie openrouteservice zweimal: Zuerst wird aus dem Ortsnamen eine Koordinate (Geocoding), danach aus zwei Koordinaten eine Strecke mit Fahrzeit (Routing). Aus unserer Entwicklungsumgebung war der Dienst nicht erreichbar, deshalb haben wir nur mit nachgebauten Antworten getestet, also mit {{< g "mock" >}}Mocks{{< /g >}}.
+
+Ein Mock ist wie ein Flugsimulator: Er trainiert genau das, was seine Entwickler über das echte Flugzeug wussten.
 
 ## Vorgehen
 
-Statt Orte aufzuzählen, lege ich jetzt eine maximale Fahrzeit mit dem Auto fest. Luftlinie hätte ohne API-Key funktioniert, unterschätzt aber Täler und Bergstraßen, deshalb habe ich mich für die Fahrzeit entschieden. Wir haben dafür die gehostete API von openrouteservice angebunden: Geocoding macht aus einem Ortsnamen Koordinaten, Routing berechnet die Fahrzeit. Die Entscheidung für den externen Dienst steht in einem {{< g "adr" >}}ADR{{< /g >}}, weil damit ein neuer Schlüssel und eine neue Abhängigkeit dazukommen.
+Im ersten echten Lauf fragte klarflux 100 Orte ab und berechnete keine einzige Strecke. Das Geocoding funktionierte, das Routing nicht. [Die Ursache](https://github.com/attentionmatters-dev/klarflux/pull/278) war ein Header: Unser Client verlangte über `Accept` die Antwort als `application/json`, das Routing antwortet aber als GeoJSON (`application/geo+json`). Diese Anfrage lehnt der Dienst ab. In unseren Tests kam die Ablehnung nicht vor, weil wir beim Nachbauen der Antworten selbst nichts von ihr wussten.
 
-Die Abfragen laufen in einem eigenen Schritt, und das Ergebnis jedes Orts landet in einer Tabelle. Die eigentliche Prüfung liest nur diese Tabelle und ruft nie das Netz auf, damit sie deterministisch bleibt. Jeder Ort wird nur einmal abgefragt, höchstens 100 neue pro Lauf, und Orte, die schon in Luftlinie zu weit weg sind, bekommen gar keine Route. Ein Ort, den klarflux noch nicht kennt, gilt als unklar und schließt nie aus.
-
-Der erste echte Lauf hat 100 Orte nachgeschlagen und keinen einzigen geroutet. Getestet hatten wir nur mit nachgebauten Antworten ({{< g "mock" >}}Mocks{{< /g >}}), denn aus der Entwicklungsumgebung war der Dienst nicht erreichbar. Ein Mock ist wie ein Flugsimulator: Er trainiert genau das, was seine Entwickler über das echte Flugzeug wussten. Die Ursache war ein Header: Das Routing antwortet in GeoJSON (`application/geo+json`), unser Client verlangte per `Accept` aber nur `application/json`, und diese Kombination lehnt der Dienst ab. Seit der Client beide Formate akzeptiert, hat der nächste Lauf 57 Strecken berechnet, und nach dem täglichen Lauf am 13. Dezember war kein Ort mehr offen.
+Dass der erste Lauf mehr zeigen würde als die Tests, hatten wir eingeplant. [Schon beim Einbau](https://github.com/attentionmatters-dev/klarflux/pull/277) stand fest, dass wir danach die Zähler im Protokoll prüfen: Wie viele Orte wurden abgefragt, wie viele Strecken berechnet? Null Strecken bei 100 Orten fielen sofort auf. Für viele Orte braucht es zwar gar keine Strecke, weil sie schon in der Luftlinie zu weit weg liegen, aber die 24 Anfragen, die nötig gewesen wären, waren alle gescheitert. Seit der Korrektur akzeptiert der Client beide Formate, und der nächste Lauf berechnete 57 Strecken.
 
 ## Ergebnis
 
-Ich pflege keine Ortsliste mehr, und Stellen in der Nähe fallen nicht mehr heraus, weil ein Dorf fehlt. Weil Unbekanntes nie ausschließt, hat der fehlgeschlagene erste Lauf auch keine Stelle gekostet: Die Orte blieben einfach unklar, bis der nächste Lauf sie nachholte. Nach dem ersten Lauf reichen ein paar Dutzend Abfragen am Tag.
+Der Fehler konnte keine Anzeige aussortieren. Scheitert die Abfrage zu einem Ort, gilt er als „unklar“, und das führt nicht zum Ausschluss. Ein fehlgeschlagener Aufruf wird auch nicht als Ergebnis gespeichert, sondern im nächsten Lauf wiederholt. Hätten wir fehlende Fahrzeiten stattdessen als „zu weit“ gewertet, wären passende Anzeigen unbemerkt verschwunden.
 
-Mit der Fahrzeit ist am 13. Dezember die Version `1.0.0-rc.2` erschienen, der zweite {{< g "release-candidate" >}}Release Candidate{{< /g >}}. Er bündelt außerdem zwei Änderungen aus dem [Beitrag zu rc.1](/de/journal/2026-12-12-klarflux-release-candidate/): einen neuen Schritt, der Texte für Stellen aus E-Mail-Alerts suchen soll, und die Fehlerbehebung für abgeschnittene KI-Antworten. Die offenen Bewertungen waren schon am 12. Dezember nachgeholt, und der tägliche Lauf am 13. Dezember kam ohne eine einzige abgeschnittene Antwort aus.
-
-**Was ich daraus mitnehme:** Mocks testen nur, was wir über eine API zu wissen glauben, und Content Negotiation über den `Accept`-Header gehört genau zu den Details, die erst ein Integrationstest gegen den echten Dienst zeigt. Wenn der nicht möglich ist, braucht der erste Lauf eine geplante Prüfung anhand von Zählern im Log und einen Fail-safe-Default, bei dem ein Fehler nichts aussortiert.
+**Was ich daraus mitnehme:** Mocks prüfen die eigene Logik, aber nicht, ob die Annahmen über eine fremde API stimmen. Das zeigt erst ein Integrationstest gegen den echten Dienst. Ist der nicht möglich, braucht der erste Lauf eine geplante Prüfung anhand von Zählern und einen Fail-safe-Default, bei dem ein Fehler nichts aussortiert.

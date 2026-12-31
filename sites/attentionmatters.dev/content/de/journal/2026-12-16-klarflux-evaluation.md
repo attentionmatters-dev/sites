@@ -1,31 +1,32 @@
 ---
 title: "Messen, was klarflux nicht zeigt"
-description: "Wie klarflux seine KI-Schritte künftig in zwei Schichten evaluiert: Offline-Evaluation als Quality Gate, Feld-Evaluation alle 14 Tage gegen echte Entscheidungen und eine Recall-Probe, die jeder verpassten Stelle eine Ursache zuordnet."
+seoTitle: "Recall messen: Wie findet man, was eine KI übersehen hat?"
+description: "Wer nur die Auswahl einer KI prüft, sieht ihre Lücken nicht. Wie eine unabhängige Stichprobe hilft, den Recall zu prüfen, und Ursachen zeigt."
 date: 2026-12-16
 draft: false
 textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "evaluation", "recall", "llm", "quality-gate"]
+tags: ["klarflux", "evaluation", "recall", "llm", "stichprobe"]
 ---
 
 ## Kontext
 
-Ein Netz zeigt nur die Fische, die es fängt. Bei klarflux ist es genauso: Eine Stelle, die aussortiert wird, sehe ich nie und kann sie deshalb auch nicht vermissen.
+Wer nur prüft, was eine KI ausgewählt hat, erfährt nichts über das, was ihr entgangen ist. Diese Seite der Qualität heißt {{< g "precision-und-recall" >}}Recall{{< /g >}}: der Anteil der passenden Treffer, die auch gefunden wurden. Bei klarflux, einer Software, die Stellenanzeigen sammelt und vorsortiert, sieht der Nutzer die Auswahl und kann sagen, ob sie passt. Eine Anzeige, die fälschlich aussortiert oder nie gefunden wurde, sieht er nicht und kann sie deshalb auch nicht vermissen.
 
-KI ist in klarflux an sieben Schritten beteiligt, von der Suche hinter den LinkedIn-Alerts über die Rollenpassung bis zu den Bewerbungsunterlagen. Geprüft wurden sie bisher auf zwei Wegen. Die Offline-Evaluation auf synthetischen Testsätzen läuft bei jeder Änderung an Prompt, Modell oder Testsatz als {{< g "quality-gate" >}}Quality Gate{{< /g >}} und schützt vor Regressionen, sagt aber nichts über echte Anzeigen. Einzelanalysen beantworten eine konkrete Sorge, jede mit eigenen Maßen, und danach schaut niemand mehr hin.
+Das ist wie bei einem Fischernetz: Der Fang zeigt, was im Netz hängen blieb. Was durch die Maschen geschlüpft oder am Netz vorbeigeschwommen ist, erfährt nur, wer auch an anderer Stelle nachsieht.
+
+Unsere Tests helfen dabei nicht. Bei jeder Änderung an einem Prompt oder Modell laufen die KI-Schritte gegen [erfundene Anzeigen](https://github.com/attentionmatters-dev/klarflux/blob/main/CONTRIBUTING.md#evaluation), deren richtige Bewertung feststeht. Das schützt vor Rückschritten, sagt aber nichts darüber, was auf dem echten Stellenmarkt fehlt.
 
 ## Vorgehen
 
-Am 14. Dezember haben wir die {{< g "evaluation" >}}Evaluation{{< /g >}} deshalb in einem {{< g "adr" >}}ADR{{< /g >}} neu angelegt, als Referenz für alle KI-Schritte des Projekts. Die Offline-Evaluation bleibt das Gate. Dazu kommen soll eine Feld-Evaluation auf echten Daten, die alle 14 Tage läuft und nur ein Signal gibt, also nie einen Merge oder Lauf blockiert. Als Ground Truth dienen meine eigenen Entscheidungen: Relevant ist eine Stelle, die ich behalte oder auf die ich mich bewerben will. Jeder KI-Schritt bekommt einen festen Satz an Messgrößen, und eine Quote aus weniger als 20 bewerteten Stellen erscheint als „zu wenige“ statt als Zahl, damit niemand aus Rauschen Schlüsse zieht.
+Deshalb haben wir eine [Recall-Probe](https://github.com/attentionmatters-dev/klarflux/pull/286) gebaut. Sie braucht einen Vergleich, der nicht aus klarflux selbst stammt: Claude sucht in einer eigenen Sitzung auf festgelegten Jobbörsen und mit festgelegten Suchen nach offenen Anzeigen, die passen würden. Welche das sind, gibt der Nutzer frei, und die Liste ändert sich nur mit seiner Zustimmung, damit sich die Proben vergleichen lassen.
 
-Bleibt das Netz vom Anfang. Dafür gibt es die {{< g "precision-und-recall" >}}Recall{{< /g >}}-Probe, die wir am 16. Dezember als ersten Teil umgesetzt haben. Alle 14 Tage sucht eine Claude-Session an festen Orten, die ich freigegeben habe, nach offenen Stellen, die passen würden, und legt sie in einem Eingangskorb ab. Den Rest erledigt Code: Er gleicht jede Stelle mit dem Bestand ab und ordnet sie genau einer Ursache zu, etwa aussortiert von der Titelregel, der Rollenpassung, einem Must-have oder dem Ort, oder von der Quelle nie geliefert. Das Finden ist Urteil, das Zählen ist Verfahren, und so bleiben die Ursachen nachvollziehbar.
-
-Die Ergebnisse landen in einer eigenen Tabelle, eine Zeile pro Messgröße mit Zeitraum, KI-Schritt und Stichprobengröße. Die Namen sind so gewählt, dass sie später unverändert als OpenMetrics-Werte in ein Monitoring mit Prometheus und Grafana passen.
-
-Der erste echte Lauf scheiterte zugegebenermaßen am Lese-Kontingent der Google Sheets API, weil der neue Schritt zwölf Tabellenblätter las, obwohl der Eingangskorb leer war. Seitdem liest er nur, wenn es etwas zu prüfen gibt, und wiederholt Lesezugriffe mit Backoff. Schreibzugriffe wiederholt er bewusst nicht, damit keine Zeile doppelt entsteht.
+Den Abgleich übernimmt danach Code. Er prüft, ob klarflux die Anzeige kennt, und ordnet jeder Lücke genau eine Ursache zu. Entweder hat ein eigener Schritt sie aussortiert, zum Beispiel die Regel für Titel oder die Prüfung des Orts, oder sie ist nie bei klarflux angekommen. Davon hängt ab, was zu tun ist: Im ersten Fall prüfen wir den Filter, im zweiten die Quelle. Fehlt sie ganz, oder hat sie nur nicht geliefert?
 
 ## Ergebnis
 
-Der erste Teil steht: Die Recall-Probe hat einen festen Takt und ordnet jeder verpassten Stelle eine Ursache zu. Ob eine Änderung an den Alerts geschadet hat, soll künftig die letzte Evaluation beantworten. Die Messgrößen der übrigen KI-Schritte und der Vergleich mit einem zweiten Modell im {{< g "shadow-mode" >}}Schattenbetrieb{{< /g >}} folgen als eigene Stories.
+Mit diesem Schritt steht der Aufbau, ein Messergebnis noch nicht. Jede gefundene Lücke lässt sich jetzt auf eine Ursache zurückführen. Wie hoch der Recall von klarflux ist, wissen wir damit nicht, denn die Probe zählt Funde und berechnet keinen Anteil.
 
-**Was ich daraus mitnehme:** Ob eine Auswahl gute Treffer enthält (Precision), kann ich selbst prüfen. Um übersehene Treffer zu finden (Recall), brauche ich eine unabhängige Stichprobe. Daraus kann ich ableiten, an welcher Stelle der Auswahlprozess verbessert werden muss.
+Vollständig ist auch sie nicht. Sie findet nur, was auf den festgelegten Seiten steht und was Claude als passend erkennt.
+
+**Was ich daraus mitnehme:** Precision lässt sich an der Auswahl selbst prüfen. Für den Recall braucht es eine unabhängige Referenz, also eine Stichprobe, die nicht durch denselben Filter gelaufen ist. Nützlich wird sie, wenn zu jeder Lücke auch die Ursache feststeht.

@@ -1,6 +1,7 @@
 ---
 title: "Kann eine KI eine Stelle nach ihrem Titel beurteilen?"
-description: "Warum klarflux Stellenanzeigen ohne Text nicht mehr von der KI bewerten lässt: Ein Verbot im Prompt hielt das kleine Modell nicht ein, jetzt erzwingt es der Code, und eine Titel-Triage mit Human in the Loop entscheidet."
+seoTitle: "KI-Guardrails: Wann eine KI nicht entscheiden sollte"
+description: "Fehlt der Text einer Anzeige, fehlt der KI die Grundlage für ein Urteil. Warum der Guardrail dafür in den Code gehört und wer dann entscheidet."
 date: 2026-12-19
 publishDate: 2026-12-27T00:00:00+01:00
 draft: false
@@ -11,22 +12,24 @@ tags: ["klarflux", "llm", "guardrails", "human-in-the-loop", "prompt", "triage"]
 
 ## Kontext
 
-klarflux findet Stellenanzeigen und lässt eine KI einschätzen, ob die Rolle zu mir passt. Manche Quellen liefern aber nur den Titel, etwa E-Mail-Alerts von Jobbörsen, und den Text der Anzeige findet klarflux nicht immer. Eine Woche Laufprotokolle zeigte, dass die KI solche Stellen trotzdem bewertet und viele davon aussortiert hatte, darunter auch Rollen, die laut meinem Suchprofil gut passen.
+Eine KI sollte nicht urteilen, wenn ihr die Grundlage dafür fehlt. Darauf, dass sie das selbst merkt, ist aber kein Verlass. Es braucht eine Leitplanke, einen Guardrail.
 
-Das ist, als würde man ein Buch nach seinem Umschlag beurteilen. Der Prompt verbot das sogar ausdrücklich: Aus dem Titel allein sollte die KI keine Anforderungen ableiten. Das kleine Modell hielt sich nur nicht daran.
+klarflux ist eine Software, die Stellenanzeigen sammelt und eine KI einschätzen lässt, ob eine Rolle zum Nutzer passt. Manche Quellen liefern nur den Titel, etwa E-Mail-Alerts von Jobbörsen, und den Text dazu findet klarflux nicht immer. In den Ergebnissen einer Woche sahen wir, dass die KI solche Anzeigen trotzdem bewertet und viele davon aussortiert hatte, auch solche, deren Titel zum Suchprofil passte.
+
+Das ist, als würde man ein Buch nach seinem Umschlag beurteilen. Der Prompt untersagte es sogar: Aus dem Titel allein sollte die KI keine Anforderungen ableiten. Das kleine Modell hielt sich nur nicht daran.
 
 ## Vorgehen
 
-Den Fehler haben wir nicht im Prompt gesucht, sondern in der Aufteilung der Arbeit. Bei klarflux gilt der Grundsatz, dass feste Abläufe in den Code gehören und Prompts nur das Urteil liefern. Ob eine Anzeige Text hat, ist keine Urteilsfrage, und deshalb entscheidet jetzt der Code: Eine Stelle ohne Text bekommt nie eine Bewertung von der KI.
+Wir haben deshalb nicht am Prompt weitergearbeitet, sondern die Aufgaben anders verteilt. Ob eine Anzeige einen Text hat, ist keine Frage des Urteils, sondern eine Tatsache, und die kann Code zuverlässig prüfen. Das folgt einem [Grundsatz von klarflux](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md): Feste Abläufe stehen im Code, die KI liefert nur Urteile. Über eine Anzeige ohne Text entscheidet sie seitdem nicht mehr mit.
 
-Weil das ein Verhalten ändert, das ich als Nutzer sehe, haben wir zuerst die Spezifikation angepasst, und ich habe sie freigegeben. Seitdem durchläuft eine Stelle ohne Text erst die festen Regeln, etwa für Ort, Erfahrungsstufe und Ausschlusskriterien. Was übrig bleibt, landet in einer täglichen Titel-Triage, in der ich selbst entscheide. Die Auswahl ist dieselbe wie auf den Karten für normale Stellen: aussortieren, erst nachfragen oder bewerben. Jede Entscheidung wird gespeichert, und wiederkehrende Muster schlägt klarflux einmal im Monat als neue feste Regel vor, die erst nach meiner Freigabe gilt.
+Damit stellt sich die Frage, was mit diesen Anzeigen geschieht. Zuerst greifen feste Regeln, für die der Titel und die übrigen Angaben reichen, etwa zum Ort. Was danach übrig bleibt, kommt in eine tägliche Titel-Triage: Der Nutzer geht die Liste durch, öffnet über den Link die Anzeige, wenn der Titel nicht reicht, und entscheidet selbst. Denn auch für ihn gilt: Ein guter Titel beweist noch nicht, dass die Stelle passt.
 
-Einmalig haben wir außerdem alle Stellen der letzten 14 Tage, die nur nach Titel bewertet worden waren, in die Triage zurückgeholt.
+Findet klarflux den Text später doch noch, darf die KI urteilen.
 
 ## Ergebnis
 
-Eine neue Kennzahl im Laufprotokoll zählt Stellen, die ohne Text bewertet wurden. Ihr Ziel ist null, und jeder andere Wert gilt als Fehler im Lauf. Die KI sortiert damit keine Stelle mehr allein nach ihrem Titel aus, und über die übrigen Stellen ohne Text entscheide ich.
+Ob die Grenze hält, zeigt eine Zahl im Protokoll jedes Laufs: Sie zählt Anzeigen, die ohne Text eine wirksame Bewertung der KI bekommen haben. Ihr Ziel ist null, und jeder andere Wert wird als Befund gemeldet.
 
-Oft fehlt klarflux der Text der Anzeige. Deshalb versucht es weiter, ihn zu finden, und erst wenn das gelingt, darf die KI urteilen.
+Die Entscheidungen aus der Triage werden gespeichert. Wiederholt sich darin ein Muster, soll daraus ein Vorschlag für eine neue Regel werden. Von selbst wird sie nicht gültig, denn dafür muss der Nutzer sie freigeben. Der Preis der Lösung ist seine Zeit: Was die KI nicht mehr aussortiert, sieht jetzt ein Mensch durch.
 
-**Was ich daraus mitnehme:** Ein Verbot im Prompt ist eine Bitte, keine Garantie, besonders bei kleinen Modellen. Guardrails gehören in den Code, und wo die Informationen für ein Urteil fehlen, ist {{< g "human-in-the-loop" >}}Human in the Loop{{< /g >}} mit gespeicherten Entscheidungen der bessere Weg, weil daraus mit der Zeit feste Regeln werden.
+**Was ich daraus mitnehme:** Ein Verbot im Prompt ist eine Bitte, keine Garantie. Ob die Voraussetzungen für ein Urteil erfüllt sind, gehört als Guardrail in den Code. Und für die Fälle, in denen sie fehlen, braucht es einen festgelegten Weg zu einem Menschen, also {{< g "human-in-the-loop" >}}Human in the Loop{{< /g >}}.

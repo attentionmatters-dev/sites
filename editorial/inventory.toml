@@ -524,16 +524,14 @@ projects = ["klarflux"]
 sources = [
   "klarflux#277",
   "klarflux#278",
-  "klarflux#279",
   "klarflux:docs/architecture/adr/0034-drive-time-with-openrouteservice.md",
-  "klarflux#271",
 ]
 state = "reviewed"
 question = "Warum scheitert eine Schnittstelle, obwohl alle Tests grün sind?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "2d66f5ae97ff"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "e3cebf141ca3"
 
 [journal."2026-12-16-klarflux-evaluation"]
 date = "2026-12-16"
@@ -541,16 +539,15 @@ projects = ["klarflux"]
 sources = [
   "klarflux#282",
   "klarflux#286",
-  "klarflux#289",
   "klarflux:docs/architecture/adr/0035-field-evaluation-of-ai-touchpoints.md",
   "klarflux:CONTRIBUTING.md",
 ]
 state = "reviewed"
 question = "Wie misst man, was eine KI übersehen hat?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "c2343b7dfba8"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "3311b429db69"
 
 [journal."2026-12-17-klarflux-stille-fehler"]
 date = "2026-12-17"
@@ -588,13 +585,17 @@ text = "7cb292ea11c4"
 date = "2026-12-19"
 publish_date = "2026-12-27T00:00:00+01:00"
 projects = ["klarflux"]
-sources = ["klarflux#330", "klarflux#332"]
+sources = [
+  "klarflux#330",
+  "klarflux#332",
+  "klarflux:docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md",
+]
 state = "reviewed"
 question = "Wann sollte eine KI gar nicht erst urteilen?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "8f62eb3ec057"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "283322ac1b67"
 
 [journal."2026-12-20-bedrohungsmodelle"]
 date = "2026-12-20"
@@ -877,10 +878,11 @@ sources = [
 ]
 state = "reviewed"
 question = "Was sind Precision und Recall?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "e7501bd61388"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "eae40e3c6af2"
+note = "The application page has no passage on recall, so the entry links the journal post."
 
 [glossary."prompt-injection"]
 sources = [
