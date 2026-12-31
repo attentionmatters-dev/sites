@@ -59,7 +59,7 @@ A glossary entry can carry more, all of it optional and written in the editorial
 | --- | --- |
 | `question`, `questionAccent` | Heading in the reader's words and the words of it in italics; the term moves to the line above |
 | `short` | Definition below the heading, with the term marked; take it out of the text, so that it stands on the page once |
-| `figure` | Pose of Indi beside the term, `themes/attention-matters/assets/indi/<figure>.webp`; `explaining` without it |
+| `figure` | Pose of Indi beside the term, `themes/attention-matters/assets/images/indi/<figure>.webp`; `explaining` without it |
 
 Without them the term is the heading and the text stays whole; `tools/test_glossary_page.py` builds both forms.
 

@@ -30,6 +30,16 @@ class CheckAddressesTests(unittest.TestCase):
     def test_sound_site_passes(self) -> None:
         self.assertEqual(run(moved=[("/de/old/", "/de/a/")], before=["/de/a/", "/de/old/"]), [])
 
+    def test_file_of_a_page_must_answer(self) -> None:
+        page = {"/de/a/": (200, "", '<link href="/css/a.css?v=1"><img src=/images/b.webp>')}
+        sheet = {"/css/a.css?v=1": (200, "", "")}
+        redirected = {"/images/b.webp": (301, "/de/images/b.webp", "")}
+        self.assertEqual(
+            run({**page, **sheet, **redirected}),
+            ["file /images/b.webp of a page: 301, expected 200 (see deploy/nginx.conf)"],
+        )
+        self.assertEqual(run({**page, **sheet, "/images/b.webp": (200, "", "")}), [])
+
     def test_removed_page_without_redirect_fails(self) -> None:
         self.assertIn("/de/gone/ is gone (404)", run(before=["/de/gone/"])[0])
 

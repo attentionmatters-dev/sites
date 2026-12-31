@@ -2,7 +2,8 @@
 
 Requests from the server, with the site's host name:
 
-- every address in the sitemaps: 200 without a redirect;
+- every address in the sitemaps, and every style sheet, script and image these
+  pages name: 200 without a redirect;
 - every old address in ``deploy/moved.txt``: one permanent redirect (301) to
   the address named there, which answers 200; ``-`` instead of a new address
   marks a page removed on purpose without a successor (404);
@@ -67,15 +68,31 @@ def sitemap_paths(fetch: Fetch, host: str, path: str = "/sitemap.xml") -> list[s
     return paths
 
 
-def check(fetch: Fetch, host: str, moved: list[tuple[str, str]], before: list[str]) -> list[str]:
-    problems = []
-    listed = sitemap_paths(fetch, host)
-    if not listed:
-        problems.append("the sitemap is empty")
+def files(body: str) -> list[str]:
+    """Style sheets, scripts and images of our own that a page names."""
+    named = re.findall(r"""(?:href|src)=["']?(/[^"'\s>]+)""", body)
+    return [path for path in named if re.search(r"\.(css|js|svg|png|jpe?g|webp)(\?|$)", path)]
+
+
+def check_listed(fetch: Fetch, listed: list[str]) -> list[str]:
+    """The pages of the sitemaps and the files they name."""
+    problems = [] if listed else ["the sitemap is empty"]
+    named: set[str] = set()
     for path in listed:
-        status, _, _ = fetch(path)
+        status, _, body = fetch(path)
         if status != 200:
             problems.append(f"sitemap address {path}: {status}, expected 200")
+        named.update(files(body))
+    for path in sorted(named):
+        if (status := fetch(path)[0]) != 200:
+            problems.append(
+                f"file {path} of a page: {status}, expected 200 (see deploy/nginx.conf)"
+            )
+    return problems
+
+
+def check(fetch: Fetch, host: str, moved: list[tuple[str, str]], before: list[str]) -> list[str]:
+    problems = check_listed(fetch, sitemap_paths(fetch, host))
     for old, new in moved:
         status, location, _ = fetch(old)
         if new == "-":
