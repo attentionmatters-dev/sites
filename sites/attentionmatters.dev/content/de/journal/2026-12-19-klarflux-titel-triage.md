@@ -22,7 +22,7 @@ Das ist, als würde man ein Buch nach seinem Umschlag beurteilen. Der Prompt unt
 
 Wir haben deshalb nicht am Prompt weitergearbeitet, sondern die Aufgaben anders verteilt. Ob eine Anzeige einen Text hat, ist keine Frage des Urteils, sondern eine Tatsache, und die kann Code zuverlässig prüfen. Das folgt einem [Grundsatz von klarflux](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md): Feste Abläufe stehen im Code, die KI liefert nur Urteile. Über eine Anzeige ohne Text entscheidet sie seitdem nicht mehr mit.
 
-Damit stellt sich die Frage, was mit diesen Anzeigen geschieht. Zuerst greifen feste Regeln, für die der Titel und die übrigen Angaben reichen, etwa zum Ort. Was danach übrig bleibt, kommt in eine tägliche Titel-Triage: Der Nutzer geht die Liste durch, öffnet über den Link die Anzeige, wenn der Titel nicht reicht, und entscheidet selbst. Denn auch für ihn gilt: Ein guter Titel beweist noch nicht, dass die Stelle passt.
+Damit stellt sich die Frage, was mit diesen Anzeigen geschieht. Zuerst greifen feste Regeln, für die der Titel und die übrigen Angaben reichen, etwa zum Ort. Was danach übrig bleibt, kommt in eine tägliche Titel-Triage: Der Nutzer geht die Liste durch, öffnet die Anzeige über den Link, liest sie dort und entscheidet selbst. Denn auch für ihn gilt: Ein guter Titel beweist noch nicht, dass die Stelle passt.
 
 Findet klarflux den Text später doch noch, darf die KI urteilen.
 

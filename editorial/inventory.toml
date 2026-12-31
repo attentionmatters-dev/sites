@@ -531,7 +531,7 @@ question = "Warum scheitert eine Schnittstelle, obwohl alle Tests grün sind?"
 recipe = 2
 reviewed = "2026-12-31"
 result = "rewritten"
-text = "e3cebf141ca3"
+text = "7d9516a50de9"
 
 [journal."2026-12-16-klarflux-evaluation"]
 date = "2026-12-16"
@@ -595,7 +595,7 @@ question = "Wann sollte eine KI gar nicht erst urteilen?"
 recipe = 2
 reviewed = "2026-12-31"
 result = "rewritten"
-text = "283322ac1b67"
+text = "c19ae01b5ec4"
 
 [journal."2026-12-20-bedrohungsmodelle"]
 date = "2026-12-20"
@@ -881,7 +881,7 @@ question = "Was sind Precision und Recall?"
 recipe = 2
 reviewed = "2026-12-31"
 result = "rewritten"
-text = "eae40e3c6af2"
+text = "e23f9f57dc96"
 note = "The application page has no passage on recall, so the entry links the journal post."
 
 [glossary."prompt-injection"]
