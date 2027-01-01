@@ -339,7 +339,7 @@ question = "Braucht ein Chatbot mit eigenem Wissen RAG, oder passt das Wissen in
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "9a2c37d55179"
+text = "25a493136dc2"
 
 [journal."2026-12-10-halokline-start"]
 date = "2026-12-10"
@@ -400,7 +400,7 @@ question = "Warum stimmt ein Chatbot zu schnell zu?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "15b36f574ddb"
+text = "3412373f2476"
 
 [journal."2026-12-10-wuffchat-schlanker-chat"]
 date = "2026-12-10"
@@ -696,7 +696,7 @@ question = "Wie prüfe ich die Qualität eines Chatbots im laufenden Betrieb?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "b141a8bf7d4f"
+text = "fc26a8c918d2"
 
 [journal."2026-12-24-klarflux-regeln-freigeben"]
 date = "2026-12-24"
@@ -753,6 +753,7 @@ text = "cffc00828007"
 [glossary."evaluation"]
 sources = [
   "dogbot:evaluation/README.md",
+  "dogbot#73",
   "klarflux:docs/architecture/adr/0035-field-evaluation-of-ai-touchpoints.md",
 ]
 state = "reviewed"
@@ -761,7 +762,7 @@ question = "Was ist eine Evaluation bei Sprachmodellen?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "6a7d480b9c7e"
+text = "2972ac0b8f37"
 
 [glossary."flux"]
 sources = [

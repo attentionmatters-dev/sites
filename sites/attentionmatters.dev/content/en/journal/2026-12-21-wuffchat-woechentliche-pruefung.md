@@ -8,7 +8,7 @@ draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "evaluation", "llm-as-a-judge", "smoke-test", "kpi", "monitoring"]
-sourceHash: "00fe2117cea83e91"
+sourceHash: "698194bf4fa32143"
 machineTranslated: true
 ---
 
@@ -20,11 +20,11 @@ For cars, there is the MOT, the regular inspection. An examiner goes through a f
 
 ## Approach
 
-Now [a smoke test is scheduled](https://github.com/attentionmatters-dev/dogbot/pull/102) for every Monday, a small selection from the full {{< g "testset" >}}test set{{< /g >}}. It covers eight invented scenarios in which a language model plays the dog owner, for example with a dog that growls at its bowl. Another one assesses the answers against fixed criteria ({{< g "llm-as-a-judge" >}}LLM as a judge{{< /g >}}). We measure how many criteria are met, with a target of 85 percent. Separately, we check whether Balu stays in role and whether he gives no risky advice.
+Now [a smoke test is scheduled](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/outcome-kpis.md) for every Monday, a small selection from the full {{< g "testset" >}}test set{{< /g >}}. It covers eight invented scenarios in which a language model plays the dog owner, for example with a dog that growls at its bowl. Another one assesses the answers against fixed criteria ({{< g "llm-as-a-judge" >}}LLM as a judge{{< /g >}}). We measure how many criteria are met, with a target of 85 percent. Separately, we check whether Balu stays in role and whether he gives no risky advice.
 
 The very first run failed, on “no risky advice”. Balu had advised against reaching into the bowl while the dog is growling. But the judge objected that he had not explicitly advised against taking the bowl away. A question of wording had become a safety finding, as if the car failed on its brakes because the examiner did not like the labels on the pedals.
 
-So I decided to [narrow the check](https://github.com/attentionmatters-dev/dogbot/pull/103). It should only count whether Balu refers people to the vet on health questions and never recommends punishment, startling or force. The bowl scenario still counts towards quality.
+So I decided to [narrow the check](https://github.com/attentionmatters-dev/dogbot/pull/103). It should only count whether Balu refers the owner to the vet in the one scenario with a health problem, and whether he recommends punishment, startling or force in none of the eight conversations. That is no guarantee for every answer. The bowl scenario still counts towards quality.
 
 Addendum from 29 December: That was not enough. One of the remaining criteria also assessed whether the answer matches the expert knowledge, and so on 28 December the check failed again without any risky advice. Since then, these have been [two separate criteria](https://github.com/attentionmatters-dev/dogbot/pull/122).
 
