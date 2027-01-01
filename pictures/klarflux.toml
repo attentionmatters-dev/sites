@@ -63,7 +63,7 @@ name = { de = "Suchlauf, {runs}-mal täglich", en = "Search run, {runs} times a 
 tech = "Python"
 parts = [
   { de = "1 Stellen sammeln", en = "1 Collect postings", covers = ["step:sitemaps", "step:boards", "step:alert_texts", "module:klarflux.alerts"] },
-  { de = "2 Regeln sortieren aus", en = "2 Rules sort out", covers = ["module:klarflux.rules"] },
+  { de = "2 Regeln sortieren aus", en = "2 Rules sort out", covers = ["module:klarflux.rules", "step:drive_times"] },
   { de = "3 KI beurteilt", en = "3 AI judges", ai = true, covers = ["step:must_have", "step:role_fit", "step:work_models"] },
   { de = "4 Shortlist schreiben", en = "4 Write the shortlist", covers = ["step:shortlist", "step:source_status"] },
 ]
