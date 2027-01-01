@@ -1,11 +1,11 @@
-{{- /* Tab "Architektur": up to six facts, the picture (partials/pictures/<mark>.<language>.html,
+{{- /* Tab "Architektur": up to four facts, the picture (partials/pictures/<mark>.<language>.html,
        drawn by tools/pictures.py), an optional proof in words, three decisions and three security points,
        each linked to its source in the repository. */ -}}
 {{- $a := .Params.architecture | default dict -}}
 {{- with $a.facts }}
 <div class="sheet">
   <dl class="facts6">
-    {{- range slice "type" "runtime" "tech" "model" "gdpr" "cost" }}
+    {{- range slice "type" "runtime" "tech" "model" }}
     {{- $fact := . }}
     {{- with index $a.facts . }}
     <div><dt>{{ T (printf "fact_%s" $fact) }}</dt><dd>{{ . }}</dd></div>

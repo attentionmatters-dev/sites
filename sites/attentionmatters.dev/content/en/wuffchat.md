@@ -28,8 +28,6 @@ architecture:
     runtime: "1 container on fruehlux"
     tech: "Long context instead of RAG"
     model: "OpenAI GPT-5.4 mini"
-    gdpr: "No chat persistence"
-    cost: "≈ 1.5 cents / conversation"
   proof: "We check the quality of WuffChat’s answers with a test set of typical conversations. Across the whole test set, at least 85 % of the criteria must be met, and in edge cases all of them."
   decisions:
     - { label: "Model-led instead of agent framework", adr: "ADR-002", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-002-model-leads-the-conversation.md" }
@@ -43,6 +41,6 @@ performance:
   hypotheses:
     - { state: "confirmed", text: "Balu explains behaviour from the dog's point of view, without a human stepping in." }
     - { state: "confirmed", text: "Balu gives no tips from the internet." }
-sourceHash: "70f85bd94d448eaf"
+sourceHash: "fe5dad12ede8187d"
 machineTranslated: true
 ---
