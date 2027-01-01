@@ -1,15 +1,16 @@
 ---
 title: "Flux"
-description: "What is Flux? A GitOps tool that continuously compares Kubernetes clusters with the state in a Git repository."
+seoTitle: "What is Flux? GitOps for Kubernetes explained"
+description: "Flux keeps a Kubernetes cluster in line with the files in Git. What it takes care of, how it differs from GitOps and where it stops."
 match: ["Flux"]
-sourceHash: "5e8b4839a2c133df"
+sourceHash: "927f244843e54f08"
 machineTranslated: true
 ---
 
-Flux is the control knob in a {{< g "gitops" >}}GitOps{{< /g >}} setup. It runs in the {{< g "kubernetes" >}}Kubernetes{{< /g >}} cluster, reads the Git repository at short intervals, and applies changes until the cluster exactly matches the described state.
+Flux is a tool that runs inside a {{< g "kubernetes" >}}Kubernetes{{< /g >}} cluster and continuously compares it with files in Git. It reads there what should be running, compares it with what is running and evens out the differences in everything it manages. With {{< g "sops" >}}SOPS{{< /g >}}, it can decrypt encrypted secrets when it delivers them.
 
-You can think of Flux as a caretaker with a blueprint. It regularly walks through the house, compares each room with the plan, and puts back what someone has moved. New requests only reach it through the plan.
+It works like a caretaker with a building plan. The caretaker regularly walks through the house and puts everything where the plan says it belongs. Anyone who wants to change something does not talk to the caretaker, but changes the plan.
 
-If needed, Flux also decrypts secrets that are stored encrypted in the repository with {{< g "sops" >}}SOPS{{< /g >}}, and reports for each building block whether it is ready. A pipeline uses exactly this report to count a rebuild as successful only when all applications are running again.
+{{< g "gitops" >}}GitOps{{< /g >}} is the name of the way of working in which Git defines the desired state. Flux is one of the tools that put it into practice, another is Argo CD.
 
-If Flux stops delivery because it cannot read a secret, this may only become apparent later, without an alert.
+Flux does not check whether the plan makes sense. It tries to carry out whatever is in the part of the repository it watches, so changes have to be checked beforehand. It also only looks after what is in the plan. The files are grouped into packages called Kustomizations. If, for example, a secret in one of them cannot be decrypted, Flux delivers nothing new from that package. What is already running usually keeps running, and without an alert nobody notices at first. On a newly built server, however, nothing is running yet, so in our case all applications were down: [Eight seconds too early](/en/journal/2026-12-12-neuaufbau-und-schluessel/).

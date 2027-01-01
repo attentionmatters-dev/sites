@@ -1,6 +1,7 @@
 ---
 title: "WuffChat läuft auf meinem Cluster"
-description: "Wie WuffChat per GitOps mit Flux und SOPS auf die eigene Kubernetes-Plattform fruehlux kam, und wo die Kette noch hakte."
+seoTitle: "GitOps in der Praxis: vom Code in den Cluster"
+description: "Wie kommt eine Anwendung nachvollziehbar in den Betrieb? Der Weg einer Version von der Codeänderung bis zum laufenden Chatbot und wieder zurück."
 date: 2026-12-09
 draft: false
 textLang: "de"
@@ -10,20 +11,28 @@ tags: ["fruehlux", "wuffchat", "gitops", "flux", "sops", "kubernetes"]
 
 ## Kontext
 
-Am 9. Dezember sollte WuffChat zum ersten Mal auf fruehlux laufen, meiner eigenen {{< g "kubernetes" >}}Kubernetes{{< /g >}}-Plattform. Die Aufteilung stand fest: Das dogbot-Repository baut und testet die Anwendung, fruehlux liefert sie aus. Am Morgen gab es dafür aber auf beiden Seiten noch keinen Weg, und WuffChat selbst hatte noch keinen Agent-Kern und keine Chat-Schnittstelle.
+Am 9. Dezember lief WuffChat zum ersten Mal auf fruehlux, meiner eigenen {{< g "kubernetes" >}}Kubernetes{{< /g >}}-Plattform. Am Morgen gab es dafür noch keinen Weg, weder auf der Seite der Anwendung noch auf der Seite der Plattform.
+
+Einfach hochladen wollte ich die Anwendung nicht. Später soll sich bei jeder Version sagen lassen, was läuft, seit wann und wie man zur vorigen zurückkommt.
 
 ## Vorgehen
 
-Auf der dogbot-Seite haben wir an diesem Tag den Agent-Kern gebaut, dazu die Chat-Schnittstelle mit Grenzen für Länge und Anzahl der Anfragen und ein Container-Image. Das Image wird bei jedem Pull Request gebaut und mit einem kurzen Smoke-Test geprüft, so wie fruehlux es später startet, und jeder Merge auf `main` veröffentlicht ein neues.
+Bauen und Ausliefern sind getrennt: Das Repository von WuffChat baut, fruehlux liefert aus. Das ist wie bei Hersteller und Händler. Der Hersteller verpackt sein Produkt und stellt es ins Lager, und der Händler entscheidet mit seiner Bestellliste, was in den Laden kommt. Eine Version nimmt diesen Weg:
 
-Auf der fruehlux-Seite läuft {{< g "flux" >}}Flux{{< /g >}}, ein {{< g "gitops" >}}GitOps{{< /g >}}-Werkzeug, das jede Minute ins Repository schaut und den Cluster auf den dort beschriebenen Stand bringt. Flux arbeitet wie ein Hausmeister mit Bauplan: Er geht regelmäßig durchs Haus und stellt alles so hin, wie es im Plan steht, und wer etwas ändern will, ändert den Plan. Flux setzt um, was auf `main` steht, ohne nachzufragen, und deshalb schützt die CI genau diesen Zweig. Neue Images holt ein geplanter Job, der dafür selbst einen Pull Request öffnet. Bei grüner CI wird er automatisch gemergt, und ein Revert ist der Rollback. dogbot hat dabei keine Schreibrechte auf fruehlux. Den OpenAI-Schlüssel verschlüsselt {{< g "sops" >}}SOPS{{< /g >}}, sodass er im öffentlichen Repository liegen kann und nur der Cluster ihn lesen kann.
+1. **Bauen:** Bei jedem Pull Request an WuffChat entsteht ein fertiges Paket, ein Container-Image, und wird kurz so gestartet, wie es später auf der Plattform läuft. Nach dem Merge wird das Image veröffentlicht, mit einer eindeutigen Kennung, die nicht noch einmal vergeben wird.
+2. **Bestellen:** fruehlux soll regelmäßig nach neuen Versionen suchen und trägt sie per Pull Request, also als prüfbaren Änderungsvorschlag, [in eine Datei ein](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/update_image_tag.py). Sind die Prüfungen grün, wird er von selbst gemergt.
+3. **Abgleichen:** {{< g "flux" >}}Flux{{< /g >}}, ein Werkzeug im Cluster, vergleicht in kurzen Abständen die Dateien mit dem, was läuft, und stellt den beschriebenen Stand her. Es fragt nicht nach, deshalb müssen die Prüfungen vorher greifen.
+
+Der Hersteller räumt also nicht selbst die Regale ein: WuffChat hat keine Schreibrechte auf die Plattform. Sein Zugangsschlüssel für das Sprachmodell liegt mit {{< g "sops" >}}SOPS{{< /g >}} verschlüsselt im Repository, und erst der Cluster entschlüsselt ihn.
 
 ## Ergebnis
 
-Um 23:35 Uhr habe ich den Pull Request gemergt, der in einer Datei die Zahl der Instanzen von 0 auf 1 setzt, und kurz danach lief WuffChat: meine erste eigene Anwendung auf der eigenen Plattform. Jede Version auf dem Cluster hat seitdem einen Eintrag in der Git-Historie, und Starten oder Stoppen ist eine Änderung in einer Zeile. Von außen erreichbar ist WuffChat noch nicht, dafür fehlt die öffentliche Adresse.
+Um 23:35 Uhr habe ich den Pull Request gemergt, der in einer Datei die Zahl der laufenden Instanzen von 0 auf 1 setzt. Kurz danach lief WuffChat. Von außen erreichbar ist es noch nicht, dafür fehlt die öffentliche Adresse.
 
-Ganz rund lief die Kette zugegebenermaßen nicht: Der geplante Job für neue Images ist bisher noch nicht von selbst gelaufen.
+![Die Kommandozeile zeigt WuffChat (intern DogBot): 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
 
-![kubectl zeigt den DogBot-Pod: 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
+Jede ausgelieferte Version steht seitdem in der Git-Historie. Um zu einer früheren zurückzukehren, soll es genügen, den Eintrag rückgängig zu machen (ein Revert). Flux stellt dann das frühere Image und seine Konfiguration wieder her, sofern das Image noch abrufbar ist und der Abgleich gelingt. Gezeigt ist das damit noch nicht. Laufende Gespräche hält WuffChat nur im Arbeitsspeicher. Ein Neustart beendet sie, und auch ein Revert bringt sie nicht zurück.
 
-**Was ich daraus mitnehme:** Mit GitOps (Flux) wird jedes Deployment zu einem Commit, und ein Rollback ist ein Revert. Die Trennung von Build (Anwendungs-Repository) und Auslieferung (Plattform-Repository) per Pull Request hält die Schreibrechte klein. Secrets lassen sich mit SOPS verschlüsselt im Repository ablegen, solange nur der Cluster den Schlüssel besitzt.
+Ganz rund läuft die Kette zugegebenermaßen noch nicht: Die Suche nach neuen Versionen ist eingerichtet, aber am 9. Dezember kein einziges Mal von selbst gestartet. Die erste Version haben wir von Hand angestoßen.
+
+**Was ich daraus mitnehme:** Mit {{< g "gitops" >}}GitOps{{< /g >}} wird jedes Deployment zu einem Commit, und der Rückweg beginnt mit einem Revert. Er stellt die beschriebene Version wieder her, nicht die laufenden Gespräche. Die Trennung von Build im Anwendungs-Repository und Auslieferung im Plattform-Repository hält die Schreibrechte klein.
