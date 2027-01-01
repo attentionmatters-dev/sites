@@ -13,7 +13,7 @@ tags: ["klarflux", "ki", "claude", "google", "vertex-ai", "adr"]
 
 Ob ein KI-Modell bei einem Cloud-Anbieter verfügbar ist, sagt noch nicht, ob das eigene Konto es auch nutzen darf. Dazwischen liegt die Quote, also die Menge, die der Anbieter einem Projekt zuteilt. An ihr ist meine erste Entscheidung für klarflux gescheitert.
 
-klarflux ist eine Software für die Jobsuche, und ein Sprachmodell sollte dort neue Stellen grob einschätzen. Ich wollte Claude Haiku, ein Modell von Anthropic, über Vertex AI nutzen, die KI-Plattform von Google ([Entscheidung im Pull Request](https://github.com/attentionmatters-dev/klarflux/pull/93)). Dafür sprach viel: Die Anmeldung bei Google lief schon ohne gespeicherten Schlüssel, und die Verarbeitung wäre in der EU geblieben.
+klarflux ist eine Software für die Jobsuche, und ein Sprachmodell sollte dort neue Stellen grob einschätzen. Ich wollte Claude Haiku, ein Modell von Anthropic, über Vertex AI nutzen, die KI-Plattform von Google. Dafür sprach viel: Die Anmeldung bei Google lief schon ohne gespeicherten Schlüssel, und die Verarbeitung wäre in der EU geblieben.
 
 ## Vorgehen
 
@@ -21,7 +21,7 @@ Jeder Aufruf kam mit `429 RESOURCE_EXHAUSTED` zurück. Das klingt nach zu vielen
 
 Es war wie bei einem Neubau, dessen Leitungen schon liegen, den der Netzbetreiber aber noch nicht ans Netz nimmt. An den Leitungen zu arbeiten hilft dann nicht.
 
-Damit blieben drei Wege. Warten hätte diesen Schritt um Tage verzögert, mit offenem Ausgang. Auch die Gemini-Modelle von Google, die wir ausprobiert haben, standen unserem Projekt nicht zur Verfügung. Also haben wir noch am selben Tag auf die Schnittstelle von Anthropic umgestellt ([Umstellung im Code](https://github.com/attentionmatters-dev/klarflux/pull/96)).
+Damit blieben drei Wege. Warten hätte diesen Schritt um Tage verzögert, mit offenem Ausgang. Auch die Gemini-Modelle von Google, die wir ausprobiert haben, standen unserem Projekt nicht zur Verfügung. Also haben wir noch am selben Tag auf die Schnittstelle von Anthropic umgestellt ([der Code dafür](https://github.com/attentionmatters-dev/klarflux/blob/main/src/klarflux/ai.py)).
 
 Der Ausweg hat einen Preis. Es gibt nun doch einen Schlüssel, der geschützt werden muss, und die Verarbeitung ist nicht mehr ausdrücklich auf die EU festgelegt. Das habe ich abgewogen und für diesen Zweck akzeptiert. In einem anderen Projekt kann genau dieser Punkt den Ausweg ausschließen.
 

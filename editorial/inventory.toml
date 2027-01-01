@@ -51,16 +51,15 @@ text = "d91eb349ada7"
 date = "2026-11-27"
 projects = ["klarflux"]
 sources = [
-  "klarflux#93",
-  "klarflux#95",
-  "klarflux#96",
+  "klarflux:src/klarflux/ai.py",
+  "klarflux:tests/test_ai.py",
 ]
 state = "reviewed"
 question = "Was passiert, wenn der Cloud-Anbieter die Quote für ein KI-Modell nicht freischaltet?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "70569c927d13"
+text = "49e300df2c2d"
 
 [journal."2026-11-30-klarflux-quellen"]
 date = "2026-11-30"
@@ -447,11 +446,10 @@ text = "c868fc99ace3"
 date = "2026-12-12"
 projects = ["klarflux"]
 sources = [
-  "klarflux#262",
-  "klarflux#270",
   "klarflux#272",
   "klarflux#273",
-  "klarflux#275",
+  "klarflux:src/klarflux/batching.py",
+  "klarflux:src/klarflux/budget.py",
 ]
 state = "reviewed"
 question = "Wie behält man die Kosten einer KI-Anwendung im Griff?"
