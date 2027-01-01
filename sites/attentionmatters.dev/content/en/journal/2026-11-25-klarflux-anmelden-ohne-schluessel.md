@@ -1,29 +1,38 @@
 ---
 title: "An ID instead of a key"
-description: "How Workload Identity Federation signs GitHub Actions into Google Cloud, without a service account key stored as a secret."
+seoTitle: "GitHub Actions and Google Cloud: sign in without a key"
+description: "Workload identity federation: how a pipeline accesses Google Cloud without a stored key, using an ID card for each run that Google checks and that expires."
 date: 2026-11-25
 draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "google", "github-actions", "sicherheit", "workload-identity-federation"]
-sourceHash: "3e02f613bfa53423"
+sourceHash: "3dad36c378915909"
 machineTranslated: true
 ---
 
 ## Context
 
-The safest key is the one that does not exist. klarflux is meant to read job alerts from a folder in Google Drive and write the results into a Google Sheet, every day in GitHub Actions. Normally, you would store a service account key as a secret in GitHub, and that was exactly what I wanted to avoid. Such a key is like leaving your front door key with the neighbour: it works for anyone who gets hold of it, and keeps working until someone changes the lock.
+The safest key is the one that does not exist. klarflux, an AI-supported application for the job search, is meant to read files from a folder in Google Drive, automatically in GitHub Actions, that is, on someone else’s computer and without me being there.
+
+The usual way would be a key for a service account, that is, a Google account for programs instead of people, stored in GitHub. That is like a front door key you leave with the neighbour: it works for anyone who gets hold of it, and it keeps working until someone changes the lock.
 
 ## Approach
 
-Instead, we set up Workload Identity Federation, a method I admittedly did not know before. Each workflow run gets a short-lived, signed token from GitHub, in effect an ID card that says: I am a run from the repository attentionmatters-dev/klarflux. Google checks the signature and, in addition, a condition I defined, namely that only runs from exactly this repository are allowed in. Only then does Google issue an access token for the service account, which expires after an hour. In the workflow, this requires the `id-token: write` permission and a login step, but no secret, and the service account only sees what I share with it.
+Instead, we set up workload identity federation, a method I admittedly did not know before. Access takes three steps:
 
-I set this up from my phone, and a few things tripped me up along the way. Drive does not suggest service accounts when sharing, so you have to type the address in full. The folder ID has to be cut exactly from the URL, otherwise you get a 404. And the first version of our access check reported success even though Drive had rejected the request.
+1. **ID card:** A run that is set up for it receives a short-lived, signed ID card from GitHub. It says which repository the run comes from, that is, which code store.
+2. **Check:** Google checks the signature and a condition that I have set. Only runs from exactly this repository get in.
+3. **Access for a limited time:** Only then does the run receive access, which expires after a short time.
+
+The ID card only says who is at the door. What they may do is a second decision. The service account has no roles of its own in the cloud and only sees what I have explicitly shared with it.
 
 ## Result
 
-There is no key lying around that could be stolen, and therefore none that I need to protect or rotate. The stumbling blocks are now in the [guide](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/operations/setup-google.md), and the access check now fails when it should fail.
+For access to Google, there is no permanent key in GitHub that someone could steal or that I have to renew. That is not entirely without risk. Anyone who gets their own code into a workflow that may request the ID card and meets the condition at Google can also use it. So the protection shifts to who is allowed to change something there.
 
-The ID card and the access token both expire after a short time. So if someone intercepts one of them, they only have a small window.
+Something else came to light during the setup. Our access check reported success although Google had rejected the request. It [now fails when the access fails](https://github.com/attentionmatters-dev/klarflux/pull/56).
 
-**What I take away from this:** Workload Identity Federation with {{< g "oidc" >}}OIDC{{< /g >}} tokens from GitHub Actions replaces long-lived service account keys and restricts access to a single repository through a condition. A test that cannot fail is not a test: check scripts need a negative case too.
+Two more stumbling blocks: Google Drive does not suggest service accounts when you share something, so you have to type the address in full. And if the ID of the folder is not exactly right, Google only reports that nothing was found.
+
+**What I take away from this:** Workload identity federation with {{< g "oidc" >}}OIDC{{< /g >}} tokens replaces long-lived service account keys in the pipeline. The condition on your own repository is part of it, and so are as few permissions as possible for the service account. And every access check needs a negative test that shows it can fail.

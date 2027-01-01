@@ -1,6 +1,7 @@
 ---
 title: "Ein Ausweis statt eines Schlüssels"
-description: "Wie Workload Identity Federation GitHub Actions bei Google Cloud anmeldet, ganz ohne Service-Account-Key als Secret."
+seoTitle: "GitHub Actions bei Google Cloud: Anmelden ohne Schlüssel"
+description: "Workload Identity Federation: Wie eine Pipeline auf Google Cloud zugreift, ohne dass ein Schlüssel gespeichert ist. Mit einem Ausweis pro Lauf, der verfällt."
 date: 2026-11-25
 draft: false
 textLang: "de"
@@ -10,18 +11,26 @@ tags: ["klarflux", "google", "github-actions", "sicherheit", "workload-identity-
 
 ## Kontext
 
-Der sicherste Schlüssel ist der, den es nicht gibt. klarflux soll Job-Alerts aus einem Ordner in Google Drive lesen und die Ergebnisse in ein Google Sheet schreiben, und zwar täglich in GitHub Actions. Normalerweise legt man dafür einen Schlüssel für ein Dienstkonto als Secret in GitHub ab, und genau das wollte ich vermeiden. Ein solcher Schlüssel ist wie ein Haustürschlüssel, den man beim Nachbarn hinterlegt: Er funktioniert für jeden, der ihn in die Hand bekommt, und das so lange, bis jemand das Schloss tauscht.
+Der sicherste Schlüssel ist der, den es nicht gibt. klarflux, eine KI-gestützte Anwendung für die Stellensuche, soll Dateien aus einem Ordner in Google Drive lesen, und zwar automatisch in GitHub Actions, also auf einem fremden Rechner und ohne dass ich dabei bin.
+
+Üblich wäre ein Schlüssel für ein Dienstkonto, also ein Google-Konto für Programme statt für Menschen, abgelegt in GitHub. Das ist wie ein Haustürschlüssel, den man beim Nachbarn hinterlegt: Er funktioniert für jeden, der ihn in die Hand bekommt, und das so lange, bis jemand das Schloss tauscht.
 
 ## Vorgehen
 
-Wir haben stattdessen Workload Identity Federation eingerichtet, ein Verfahren, das ich zugegebenermaßen vorher nicht kannte. Jeder Workflow-Lauf bekommt von GitHub ein kurzlebiges, signiertes Token, gewissermaßen einen Ausweis mit dem Vermerk: Ich bin ein Lauf aus dem Repository attentionmatters-dev/klarflux. Google prüft die Signatur und zusätzlich eine Bedingung, die ich festgelegt habe, nämlich dass nur Läufe aus genau diesem Repository hineindürfen. Erst dann gibt Google ein Zugriffstoken für das Dienstkonto heraus, das nach einer Stunde verfällt. Im Workflow braucht es dafür die Berechtigung `id-token: write` und einen Anmeldeschritt, aber kein Geheimnis, und das Dienstkonto sieht nur, was ich mit ihm teile.
+Stattdessen haben wir Workload Identity Federation eingerichtet, ein Verfahren, das ich zugegebenermaßen vorher nicht kannte. Der Zugriff läuft in drei Schritten:
 
-Eingerichtet habe ich das vom Smartphone aus, und ein paar Dinge haben dabei gehakt. Drive schlägt Dienstkonten beim Teilen nicht vor, die Adresse muss man komplett eintippen. Die Ordner-ID muss genau aus der URL geschnitten werden, sonst gibt es einen 404. Und die erste Version unserer Zugriffsprüfung meldete Erfolg, obwohl Drive die Anfrage abgelehnt hatte.
+1. **Ausweis:** Ein Lauf, der dafür eingerichtet ist, bekommt von GitHub einen kurzlebigen, signierten Ausweis. Darin steht, aus welchem Repository er kommt, also aus welcher Code-Ablage.
+2. **Prüfung:** Google prüft die Signatur und eine Bedingung, die ich festgelegt habe. Nur Läufe aus genau diesem Repository kommen hinein.
+3. **Zugriff auf Zeit:** Erst dann bekommt der Lauf einen Zugang, der nach kurzer Zeit verfällt.
+
+Der Ausweis sagt nur, wer da kommt. Was derjenige darf, ist eine zweite Entscheidung. Das Dienstkonto hat keine eigenen Rollen in der Cloud und sieht nur, was ich ausdrücklich mit ihm geteilt habe.
 
 ## Ergebnis
 
-Es gibt keinen Schlüssel, der irgendwo liegt und gestohlen werden könnte, und damit auch keinen, den ich schützen oder erneuern muss. Die Stolpersteine stehen jetzt in der [Anleitung](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/operations/setup-google.md), und die Zugriffsprüfung scheitert inzwischen, wenn sie scheitern soll.
+Für den Zugriff auf Google liegt in GitHub kein dauerhafter Schlüssel, den jemand stehlen könnte oder den ich erneuern muss. Ganz ohne Risiko ist das nicht. Wer eigenen Code in einen Ablauf bringt, der den Ausweis anfordern darf und die Bedingung bei Google erfüllt, kann ihn auch nutzen. Der Schutz verlagert sich also darauf, wer dort etwas ändern darf.
 
-Ausweis und Zugriffstoken verfallen nach kurzer Zeit. Wer eines davon abfängt, hat deshalb nur ein kleines Zeitfenster.
+Beim Einrichten fiel noch etwas auf. Unsere Zugriffsprüfung meldete Erfolg, obwohl Google die Anfrage abgelehnt hatte. Sie [schlägt jetzt fehl, wenn der Zugriff fehlschlägt](https://github.com/attentionmatters-dev/klarflux/pull/56).
 
-**Was ich daraus mitnehme:** Workload Identity Federation mit {{< g "oidc" >}}OIDC{{< /g >}}-Tokens aus GitHub Actions ersetzt langlebige Service-Account-Keys und schränkt den Zugriff per Bedingung auf ein einzelnes Repository ein. Ein Test, der nicht scheitern kann, ist kein Test: Auch Prüfskripte brauchen einen Negativfall.
+Zwei weitere Stolpersteine: Google Drive schlägt Dienstkonten beim Teilen nicht vor, man muss die Adresse vollständig eintippen. Und stimmt die Kennung des Ordners nicht genau, meldet Google nur, dass nichts gefunden wurde.
+
+**Was ich daraus mitnehme:** Workload Identity Federation mit {{< g "oidc" >}}OIDC{{< /g >}}-Tokens ersetzt langlebige Service-Account-Keys in der Pipeline. Die Bedingung auf das eigene Repository gehört dazu, ebenso möglichst wenige Rechte für das Dienstkonto. Und jede Zugriffsprüfung braucht einen Negativtest, der zeigt, dass sie auch scheitern kann.
