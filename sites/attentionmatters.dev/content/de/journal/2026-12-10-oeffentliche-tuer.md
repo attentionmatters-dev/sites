@@ -1,27 +1,36 @@
 ---
 title: "Der Cluster bekommt eine öffentliche Tür"
-description: "Wie fruehlux mit Primary IPs, Traefik und cert-manager Websites mit HTTPS öffnet, und warum ein harmloser Terraform-Plan fast den Server gestoppt hätte."
+seoTitle: "Kubernetes öffentlich erreichbar: Ingress, TLS und feste IP"
+description: "Feste Adresse, Eingang, Zertifikate: Wie ein Cluster sicher öffentlich erreichbar wird und warum ein harmloser Terraform-Plan fast den Server gestoppt hätte."
 date: 2026-12-10
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "oauth2-proxy", "terraform"]
+tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "terraform"]
 ---
 
 ## Kontext
 
-Eine Adresse, die sich bei jedem Neuaufbau ändert, taugt nicht als Eingang, so wenig wie eine Hausnummer, die sich bei jedem Umbau ändert: Dann findet kein Briefträger mehr hin. Bis zum 10. Dezember war mein Cluster von außen nicht erreichbar, und nun sollten mehrere Websites mit eigener Domain darauf laufen. Dafür brauchte es laut ADR-0018 eine feste Adresse, einen Eingang, der Anfragen nach Domain verteilt, und Zertifikate für HTTPS. Bei Hetzner hängt die Adresse aber am Server, und der wird bei mir regelmäßig neu gebaut. Dazu kam WuffChat, das bei jeder Nachricht ein Sprachmodell aufruft und erst einmal nur für mich erreichbar sein sollte.
+Bis zum 10. Dezember war der Cluster von fruehlux, meiner Cloud-Plattform, für Besucher nicht erreichbar. Nun sollten mehrere Websites mit eigener Domain darauf laufen. Bei unserem Hoster hing die Adresse aber am Server, und der wird bei mir ab und zu neu gebaut. Mit jedem Neuaufbau hätte sich die Adresse geändert, als bekäme ein Haus nach jedem Umbau eine neue Hausnummer.
 
 ## Vorgehen
 
-Die Adressen sind jetzt eigene Ressourcen in {{< g "terraform" >}}Terraform{{< /g >}}, sogenannte Primary IPs, die einen Neuaufbau überleben und gegen Löschen geschützt sind. Ein Load Balancer hätte das auch gelöst, aber mit einem zusätzlichen Baustein und verdeckter Besucheradresse.
+Zur festen Hausnummer gehört auch eine Tür. Wir brauchten drei Dinge:
 
-Heikel war die Übernahme der laufenden Adressen. Der Terraform-Plan im Pull Request zeigte eine harmlos aussehende Änderung am Server, doch im Code des Hetzner-Providers stand, dass er dafür den Server ausschalten und die Adresse abziehen würde. Wir haben das Feld deshalb bewusst ignorieren lassen, und die Merge-Regel lautete: Zeigt der Plan irgendeine Änderung am Server, wird nicht gemergt.
+- **Eine feste Adresse:** Sie gehört jetzt nicht mehr zum Server, sondern wird einzeln verwaltet. Ein neuer Server übernimmt sie, und gegen versehentliches Löschen ist sie geschützt.
+- **Einen Eingang (Ingress):** Traefik nimmt die Anfragen von Besuchern aus dem Web an und leitet sie je nach Domain weiter. Es ist bei unserer {{< g "kubernetes" >}}Kubernetes{{< /g >}}-Variante [schon dabei](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_traefik_values.py), und das lange übliche ingress-nginx wird nicht mehr gepflegt. Wer ohne Verschlüsselung kommt, wird auf HTTPS umgeleitet.
+- **Zertifikate für HTTPS (TLS):** cert-manager holt sie automatisch bei Let's Encrypt. Jede neue Domain beginnt mit einem Testzertifikat, damit ein Fehler nicht die begrenzte Zahl echter Zertifikate aufbraucht.
 
-Als Eingang nutzen wir Traefik, das bei k3s ohnehin mitläuft. Das lange übliche ingress-nginx wird seit März 2026 nicht mehr gepflegt. Traefik leitet auf HTTPS um, setzt Sicherheits-Header und gibt die echte Besucheradresse weiter. Die Zertifikate holt cert-manager von Let's Encrypt, und jede neue Domain startet mit einem Test-Zertifikat, damit ein Fehler nicht in die Limits läuft. Unfertige Anwendungen soll oauth2-proxy schützen (ADR-0019), der nur mein GitHub-Konto durchlässt und sich mit einer Zeile ein- und ausschalten lässt.
+Die Verwaltung des Clusters läuft nicht durch diese Tür.
+
+Heikel wurde es, als der laufende Server seine feste Adresse bekommen sollte. {{< g "terraform" >}}Terraform{{< /g >}} zeigt in unserem Ablauf vor der Übernahme einen Plan, und der sah harmlos aus: eine kleine Anpassung am Server, kein Neubau. Erst im Code des Providers, also des Bausteins, mit dem Terraform unseren Hoster steuert, stand, was dafür geschehen wäre. Er hätte den Server ausgeschaltet, ihm die Adresse abgenommen und versucht, sie zu löschen. Gegen das Löschen gab es einen Schutz, gegen das Ausschalten nicht.
+
+Die Änderung war gar nicht nötig, denn der Server hatte die Adressen bereits. Wir haben Terraform deshalb angewiesen, dieses Feld zu übergehen. Für diesen Pull Request galt außerdem: Zeigt der Plan noch irgendeine Änderung am Server, wird er nicht übernommen.
 
 ## Ergebnis
 
-Am selben Abend lief attentionmatters.dev mit gültigem Zertifikat, und wuffchat.de blieb für Besucher geschlossen, weil dem Login noch die Zugangsdaten fehlten. Eine neue Website ist seitdem ein Ordner im Repository und ein DNS-Eintrag, und ein Plattformvertrag beschreibt, was die Plattform liefert und was jede Anwendung mitbringen muss. Die Verwaltung des Clusters bleibt geschlossen.
+Der Cluster hat jetzt eine Tür, deren Adresse einen Neuaufbau übersteht. Am selben Abend war attentionmatters.dev darüber erreichbar, und kurz darauf haben wir auf echte Zertifikate umgestellt. Eine weitere Website braucht jetzt vor allem einen Ordner im Repository und einen Eintrag bei der Domain.
 
-**Was ich daraus mitnehme:** Ein Terraform-Plan zeigt, was sich ändert, aber nicht immer, was der Provider dafür tut. Bei zustandsbehafteten Ressourcen gehört ein Blick in den Provider-Code und eine harte Merge-Regel dazu. Für Ingress auf einem kleinen Cluster reichen Traefik und cert-manager, der jede neue Domain zuerst mit einem Staging-Zertifikat prüft.
+Dafür ist die Plattform nun für jeden im Internet sichtbar, auch für Angreifer. Und alles hängt weiter an einem einzelnen Server. Solange ein Neuaufbau dauert, antwortet an der Adresse niemand.
+
+**Was ich daraus mitnehme:** Für Ingress und TLS auf einem kleinen Kubernetes-Cluster reichen Traefik und cert-manager. Ein Terraform-Plan zeigt, was sich ändert, aber nicht immer, wie der Provider es umsetzt. Bei Ressourcen, die nicht ausfallen dürfen, gehören deshalb ein Blick in den Provider-Code und eine klare Merge-Regel dazu.

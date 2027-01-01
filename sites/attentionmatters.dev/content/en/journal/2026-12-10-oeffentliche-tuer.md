@@ -1,29 +1,38 @@
 ---
 title: "The cluster gets a public door"
-description: "How fruehlux opens websites with HTTPS using Primary IPs, Traefik and cert-manager, and why a harmless Terraform plan almost stopped the server."
+seoTitle: "Exposing Kubernetes: ingress, TLS and a fixed IP"
+description: "Fixed address, entrance, certificates: how a cluster safely becomes public, and why a harmless Terraform plan almost stopped the server."
 date: 2026-12-10
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "oauth2-proxy", "terraform"]
-sourceHash: "8608c592fd0f82bd"
+tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "terraform"]
+sourceHash: "c1b60bb31312f96b"
 machineTranslated: true
 ---
 
 ## Context
 
-An address that changes every time something is rebuilt is no use as an entrance, just as little as a house number that changes with every renovation: then no letter carrier can find it any more. Until 10 December, my cluster was not reachable from the outside, and now several websites with their own domain were to run on it. According to ADR-0018, that needed a fixed address, an entrance that routes requests by domain, and certificates for HTTPS. At Hetzner, though, the address is tied to the server, and mine is regularly rebuilt. On top of that came WuffChat, which calls a language model for every message and was at first supposed to be reachable only by me.
+Until 10 December, visitors could not reach the cluster of fruehlux, my cloud platform. Now several websites with their own domains were to run on it. But at our hosting provider, the address was tied to the server, and I rebuild that now and then. With every rebuild, the address would have changed, as if a house got a new number after every conversion.
 
 ## Approach
 
-The addresses are now separate resources in {{< g "terraform" >}}Terraform{{< /g >}}, so-called Primary IPs, which survive a rebuild and are protected against deletion. A load balancer would have solved that too, but with an extra component and a hidden visitor address.
+A permanent house number also needs a door. We needed three things:
 
-Taking over the existing addresses was the tricky part. The Terraform plan in the pull request showed a harmless-looking change to the server, but the Hetzner provider code said that to do that it would shut down the server and detach the address. So we deliberately had that field ignored, and the merge rule was: if the plan shows any change to the server, it does not get merged.
+- **A fixed address:** It no longer belongs to the server but is managed separately. A new server takes it over, and it is protected against accidental deletion.
+- **An entrance (ingress):** Traefik receives the requests of web visitors and passes them on depending on the domain. It is [already included](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_traefik_values.py) in our {{< g "kubernetes" >}}Kubernetes{{< /g >}} variant, and ingress-nginx, long the usual choice, is no longer maintained. Anyone who arrives without encryption is redirected to HTTPS.
+- **Certificates for HTTPS (TLS):** cert-manager fetches them automatically from Let’s Encrypt. Every new domain starts with a test certificate, so that a mistake does not use up the limited number of real ones.
 
-We use Traefik as the entrance, which runs with k3s anyway. ingress-nginx, long the usual choice, has not been maintained since March 2026. Traefik redirects to HTTPS, sets security headers and forwards the real visitor address. cert-manager gets the certificates from Let's Encrypt, and every new domain starts with a staging certificate so that an error does not run into the limits. oauth2-proxy is meant to protect unfinished applications (ADR-0019); it lets only my GitHub account through and can be switched on and off with a single line.
+Managing the cluster does not go through this door.
+
+It became tricky when the running server was to get its fixed address. {{< g "terraform" >}}Terraform{{< /g >}} shows a plan in our process before a change is accepted, and this one looked harmless: a small adjustment to the server, no rebuild. Only the code of the provider, that is, the component Terraform uses to control our hosting provider, showed what would have happened. It would have switched the server off, taken its address away and tried to delete it. There was protection against the deletion, but not against the switching off.
+
+The change was not even necessary, because the server already had the addresses. So we told Terraform to skip this field. For this pull request, we also agreed: if the plan still shows any change to the server, it is not accepted.
 
 ## Result
 
-That same evening, attentionmatters.dev was running with a valid certificate, and wuffchat.de stayed closed to visitors because the login was still missing its credentials. Since then, a new website is just a folder in the repository and a DNS entry, and a platform contract describes what the platform provides and what each application has to bring. The cluster administration remains closed.
+The cluster now has a door whose address survives a rebuild. That same evening, attentionmatters.dev could be reached through it, and shortly afterwards we switched to real certificates. Another website now mainly needs a folder in the repository and an entry for the domain.
 
-**What I take away from this:** A Terraform plan shows what changes, but not always what the provider does to make it happen. For stateful resources, that calls for a look at the provider code and a hard merge rule. For ingress on a small cluster, Traefik and cert-manager are enough, with cert-manager checking every new domain first with a staging certificate.
+In return, the platform is now visible to everyone on the internet, including attackers. And everything still depends on a single server. While a rebuild is under way, nobody answers at the address.
+
+**What I take away from this:** For ingress and TLS on a small Kubernetes cluster, Traefik and cert-manager are enough. A Terraform plan shows what changes, but not always how the provider does it. For resources that must not go down, a look at the provider code and a clear merge rule are therefore part of the job.
