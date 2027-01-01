@@ -1,29 +1,36 @@
 ---
 title: "The architecture was ready, only the quota was missing"
-description: "Why Claude on Vertex AI failed because of a missing quota, and why klarflux switched to the Anthropic API via a new ADR on the very same day."
+seoTitle: "No quota for the AI model: what now?"
+description: "Without quota for the AI model, every call in klarflux failed with error 429. What to check before the decision, and which way out worked."
 date: 2026-11-27
 draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "ki", "claude", "google", "vertex-ai", "adr"]
-sourceHash: "d7eef16a899274df"
+sourceHash: "8953d52e346517fc"
 machineTranslated: true
 ---
 
 ## Context
 
-An architectural decision is only really decided once the first real call works. For assessing new job openings in klarflux, I wanted to use Claude Haiku via Vertex AI, Google’s AI platform ([ADR-0021](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0021-ai-model-access.md)). It felt elegant, because keyless sign-in with Google was already in place, processing would have stayed in the EU, and no additional provider would have been needed.
+That an AI model is available from a cloud provider does not yet mean that your own account may use it. In between lies the quota, the amount the provider allots to a project. That is where my first decision for klarflux failed.
 
-It was like a new building whose plans have been approved and whose cables are already in place. But whether the grid operator actually switches on the power only becomes clear when the lights are first turned on.
+klarflux is software for the job search, and a language model was meant to give a rough assessment of new jobs there. I wanted to use Claude Haiku, a model by Anthropic, through Vertex AI, Google's AI platform. Much spoke for it: the sign-in to Google already worked without a stored key, and processing would have stayed in the EU.
 
 ## Approach
 
-Every call came back with `429 RESOURCE_EXHAUSTED`, and that was not because of too many requests. A new Google Cloud project simply has no quota for models from partners such as Anthropic. I requested one, and Google rejected it because the project and billing account were still too new.
+Every call came back with `429 RESOURCE_EXHAUSTED`. That sounds like too many requests, but here it meant something else: our new project had no quota at all for Anthropic's Claude models. That does not apply to every new project or to every model, but it did to ours. I requested one, and Google declined until the project and the billing account have existed for longer.
 
-On the same day, we therefore switched to the Anthropic API, with prepaid credit and a spending limit in the console as a hard boundary ([ADR-0022](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0022-anthropic-api-for-role-fit.md)). That does mean there is now an API key as a secret after all, and processing is no longer guaranteed to stay in the EU, which I consider acceptable for my personal use. We rolled back the changes in Google Cloud again so that no unused permissions are left lying around there.
+It was like a new house whose wiring is in place, but which the grid operator has not connected yet. Working on the wiring does not help then.
+
+That left three ways. Waiting would have delayed this step by days, with an open outcome. The Gemini models from Google that we tried were not available to our project either. So on the same day we switched to Anthropic's own interface ([the code for it](https://github.com/attentionmatters-dev/klarflux/blob/main/src/klarflux/ai.py)).
+
+This way out has a price. There is now a key after all that has to be protected, and processing is no longer explicitly fixed to the EU. I weighed that and accepted it for this purpose. In another project, exactly this point can rule the way out.
 
 ## Result
 
-Since 27 November, a language model has been able to assess new jobs and judge whether the role roughly fits me, initially only as a trial and without filtering anything out. Which provider does this is now a setting, not code, and the Vertex AI adapter remains in the repository in case the quota ever does come through after all.
+Since 27 November klarflux has been able to assess new jobs with Claude Haiku, at first only as a trial and without sorting anything out. The provider is a setting, and the part of the code for Vertex AI stays. If the quota comes later, the route through Google can be looked at again. We rolled back the changes in Google Cloud so that no unused permissions are left there.
 
-**What I take away from this:** quotas and enablement at cloud providers belong in the architectural decision, not only in the first test. A provider adapter behind configuration makes switching the LLM provider cheap. And an {{< g "adr" >}}ADR{{< /g >}} can be replaced by a new one on the very same day, as long as both remain in place with their reasoning.
+Even a granted quota, by the way, is no promise that there is always enough capacity. A successful trial call only shows that access works on that day.
+
+**What I take away from this:** Before an architecture decision for an AI model comes a real call from your own cloud project, along with a look at quota and activation. A provider adapter behind a configuration keeps the way out open. And an {{< g "adr" >}}ADR{{< /g >}} may be superseded on the same day, as long as both decisions can still be read with their reasons.
