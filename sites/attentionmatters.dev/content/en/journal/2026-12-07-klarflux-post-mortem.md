@@ -1,29 +1,36 @@
 ---
 title: "A post-mortem on technical debt"
-description: "A post-mortem on 13 pull requests for a small feature, and why AI agents do not reduce debt without a rule."
+seoTitle: "Technical debt with AI agents: a post-mortem"
+description: "A small feature turned into 13 pull requests, partly because copied code was left lying around. Why refactoring needs a goal you can check."
 date: 2026-12-07
 draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "post-mortem", "agentic-engineering", "refactoring", "technische-schulden"]
-sourceHash: "e90a68789ceb2e76"
+sourceHash: "ddfa3af730732055"
 machineTranslated: true
 ---
 
 ## Context
 
-klarflux was only meant to learn one small check: comparing the must-have criteria of a job ad with my exclusion criteria. By the end of the day, there were 13 pull requests in about four hours, with several sessions side by side the overview was gone, and a deviation from the acceptance criterion had been merged without me deciding on it. Nothing was broken, but the day was worth a [post-mortem](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md).
+klarflux, an AI-supported application for the job search, was meant to learn one small check. It turned into 13 pull requests, that is, separate packages of changes, in about four hours. Several sessions worked side by side, the overview was lost, and one change deviated from what I had ordered without anyone asking me first. Nothing went down, but the day was worth a {{< g "post-mortem" >}}post-mortem{{< /g >}} to me.
 
 ## Approach
 
-In the {{< g "post-mortem" >}}post-mortem{{< /g >}}, we looked for the cause, not for someone to blame. Every AI step in klarflux had been created in its own agent session, each one a copy of the previous one. Reading the text, forming the batches, and evaluating the answers therefore happened up to four times, and two modules had more than 600 lines. So a fifth step had to touch something everywhere. A code review four days earlier had found exactly that, but nobody took it into account when planning.
+A good part of the effort came not from the new check but from old, copied code. That showed when we looked for causes and not for someone to blame. Every AI step had been created in a session of its own, and each new one began as a copy of the previous one. As a result some parts existed up to four times, and a further step had to touch many places.
 
-I had assumed that regular tidying up was agreed, and it wasn’t. It was like a shared flat without a cleaning rota: nobody is to blame, everyone only puts their dishes down for a moment, and eventually no plate is clean any more. Agents have no sense of time, but they can measure how much code a change affects. We had just never asked them to.
+This was not new. A code review four days earlier had found the copies and recommended merging them before the next AI step. That did not make it into the planning.
+
+I had assumed that regular tidying was agreed, and it was not. It is like a shared flat without a cleaning rota: everyone only puts their dishes down for a moment, and at some point there is no clean plate left. “We’ll tidy up more often” does not help much either, because nobody can say when it is done.
 
 ## Result
 
-From now on, any deviation from the acceptance criterion is a question to me before the pull request exists, and only one session works at a time.
+We tidied up on the same day. It even brought a real defect to light: two of the copies lacked a setting that the others had.
 
-Further measures are planned: every story is to get a size from S to XL in advance, measured by the code it touches. The CI is to report modules with more than 300 lines, so I notice when a rule gets lost. And a session is to start with nothing but an issue number, so I no longer copy prompts between chats.
+More important is what now counts as a signal ([principle D1](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/product/principles.md)): the same logic exists in a third place, a module, that is, a file with code, has more than 300 lines, or one change touches more than two modules. If one of these occurs, tidying up comes before the next extension in that place. It is done when the signal has disappeared.
 
-**What I take away from this:** in agentic engineering, AI agents only reduce technical debt when refactoring is explicitly part of their rules. What an experienced team does as a matter of course has to be a rule and a measurement here: story sizes based on touched code, limits for module sizes in CI, and a clear escalation path for deviations from the acceptance criterion.
+For now this is an instruction. So that it does not get lost again, the automated check (CI) is meant to show such signals on every pull request. In addition, only one session is to build at a time, and whoever wants to deviate from a requirement is to ask first.
+
+This is the experience from one project and one day. Whether the signals are well chosen remains to be seen.
+
+**What I take away from this:** With AI agents, refactoring should be a task of its own with an end state you can check, for example “this logic exists only once”. Measurable thresholds for duplicates and module size show when it is due, and findings from a code review belong in the planning of the next story.

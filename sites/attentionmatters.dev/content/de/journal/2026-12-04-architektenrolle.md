@@ -1,6 +1,7 @@
 ---
 title: "Vom Handwerker zum Architekten"
-description: "Wie behält man die Kontrolle, wenn KI-Agenten die Software entwickeln? Mit Agentic Engineering, Guardrails und klaren Entscheidungen, am Beispiel fruehlux."
+seoTitle: "KI-Agenten entwickeln Software: Wer behält die Kontrolle?"
+description: "Wer jeden Schritt eines KI-Agenten freigibt, wird zum Engpass. Welche Entscheidungen beim Menschen bleiben und was automatische Prüfungen übernehmen."
 date: 2026-12-04
 draft: false
 textLang: "de"
@@ -10,20 +11,26 @@ tags: ["fruehlux", "arbeitsweise", "architektur", "agentic-engineering"]
 
 ## Kontext
 
-Wer jeden Schritt freigibt, wird selbst zum Engpass. So haben wir in fruehlux bisher gearbeitet: Jeder Schritt wartete auf meine Zustimmung, und jeden Pull Request habe ich selbst gemergt. Zugegebenermaßen habe ich dabei auch Details freigegeben, die ich gar nicht beurteilen konnte. Das war keine echte Kontrolle, sondern ein Gefühl davon. Die Entscheidungen, die eine Plattform wirklich prägen, bekamen dagegen nicht mehr Aufmerksamkeit als eine geänderte Zeile. Wenn KI-Agenten den Code schreiben, muss Kontrolle also anders entstehen als durch Mitlesen.
+Wer jeden Schritt freigibt, wird selbst zum Engpass. So haben wir in fruehlux, meiner Cloud-Plattform, bisher gearbeitet: Jeder Schritt von Claude wartete auf meine Zustimmung, und jede Änderung habe ich selbst übernommen.
+
+Zugegebenermaßen habe ich dabei auch Details freigegeben, die ich gar nicht beurteilen konnte. Das war keine echte Kontrolle, sondern ein Gefühl davon. Die Entscheidungen, die eine Plattform wirklich prägen, bekamen dagegen nicht mehr Aufmerksamkeit als eine geänderte Zeile.
 
 ## Vorgehen
 
-Auf einer Baustelle prüft der Architekt auch nicht jeden Stein. Er zeichnet den Plan, legt die Anforderungen fest und beurteilt, ob das Gebäude ihnen entspricht. So arbeite ich ab jetzt mit Claude: Ich setze für jede Aufgabe Ziel und Rahmen, genehmige jede Architekturentscheidung, bevor gebaut wird, und beurteile, was dabei herauskommt. Dazwischen arbeitet der Agent selbstständig. Diese Arbeitsweise heißt Agentic Engineering.
+Auf einer Baustelle prüft der Architekt auch nicht jeden Stein. Er zeichnet den Plan und beurteilt, ob das Gebäude ihm entspricht. Nach diesem Vorbild haben wir aufgeteilt, wer was kontrolliert ([ADR-0013](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md)).
 
-Zum Rahmen gehören feste Leitplanken, im Fachjargon Guardrails. Jede Änderung muss durch die CI, also durch automatische Kontrollen und Sicherheitschecks, bevor sie übernommen wird. Auf mich warten nur noch neue Architekturentscheidungen, zusätzliche laufende Kosten und Eingriffe, bei denen Daten verloren gehen könnten. Weil niemand jedes Risiko vorher aufzählen kann, kommt eine Meldepflicht dazu: Erhöht eine Änderung das Betriebsrisiko, die Angriffsfläche oder den Wartungsaufwand spürbar oder lässt sie sich schwer zurücknehmen, muss der Agent das von sich aus sagen, und dann entscheide ich.
+**Bei mir bleiben** Ziel und Rahmen jeder Aufgabe, jede Architekturentscheidung, bevor gebaut wird, und am Ende das Urteil, ob das Ergebnis dazu passt. Auf meine Freigabe warten außerdem Änderungen, die laufende Kosten verursachen, bei denen Daten verloren gehen könnten oder die ein höheres Risiko melden.
 
-Auch ein guter Rahmen hat Lücken. Deshalb haben wir drei Dinge eingeplant, die sie sichtbar machen sollen: einen regelmäßigen Vergleich zwischen Code und tatsächlicher Infrastruktur (Drift-Erkennung), ein Monitoring mit mindestens einem Alarm und eine kurze Zusammenfassung pro Woche. Aus jeder gefundenen Lücke wird eine neue Prüfung.
+**Die Automatik übernimmt**, was sich eindeutig prüfen lässt. Jede Änderung muss durch die CI, also durch technische Kontrollen und Sicherheitsprüfungen. Ist alles grün und keiner der genannten Fälle berührt, soll sie künftig ohne mich übernommen werden. Solche festen Leitplanken heißen im Fachjargon Guardrails.
+
+**Der Agent muss sich melden**, wenn eine Änderung zum Beispiel das Betriebsrisiko, die Angriffsfläche oder den Wartungsaufwand spürbar erhöht. Ich kann nicht jedes Risiko vorher aufzählen, deshalb gilt die Pflicht auch für solche, an die niemand gedacht hat.
 
 ## Ergebnis
 
-Die neue Arbeitsweise ist beschlossen und steht mit ihren Nachteilen in [ADR-0013](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md). Ich sehe nicht mehr jede Änderung, bevor sie übernommen wird, und das Ergebnis hängt stärker davon ab, wie genau ich Ziel und Rahmen beschreibe.
+Die Aufteilung ist beschlossen. Ob sie sich bewährt, muss sich noch zeigen, und sie hat ihren Preis: Ich sehe nicht mehr jede Änderung, bevor sie übernommen wird. Mehr hängt davon ab, wie genau ich Ziel und Rahmen beschreibe.
 
-Auch ein Architekt muss sein Gebäude erklären können. Deshalb will ich zu jedem Baustein vier Fragen beantworten können: Welches Problem löst er, warum er und nicht die Alternative, was sind seine Stärken und Schwächen, und was geht typischerweise schief?
+Weil auch ein guter Rahmen Lücken hat, sind drei Dinge geplant, die sie sichtbar machen sollen: ein regelmäßiger Vergleich zwischen Code und tatsächlicher Infrastruktur (Drift-Erkennung), ein Alarm im Betrieb und eine kurze Zusammenfassung pro Woche. Aus jeder gefundenen Lücke soll eine neue Prüfung werden.
 
-**Was ich daraus mitnehme:** Entwickeln KI-Agenten die Software, verlagert sich die Kontrolle vom Code-Review zu den Guardrails: Architekturentscheidungen als {{< g "adr" >}}ADR{{< /g >}}, die CI als {{< g "quality-gate" >}}Quality Gate{{< /g >}} und eine Meldepflicht für Risiken. Wie gut das Ergebnis wird, hängt dann stärker von der Qualität der Vorgaben ab.
+Und ein Architekt muss sein Gebäude erklären können. Deshalb will ich zu jedem Baustein wissen, welches Problem er löst, warum er und nicht die Alternative, wo seine Schwächen liegen und woran man merkt, dass er ausfällt.
+
+**Was ich daraus mitnehme:** Entwickeln KI-Agenten die Software (Agentic Engineering), braucht es eine klare Trennung: Menschen entscheiden über Ziele, Architektur und Risiken, und was eindeutig prüfbar ist, kontrolliert ein {{< g "quality-gate" >}}Quality Gate{{< /g >}}. Eine Meldepflicht verbindet beides, denn manche Änderung besteht jede Prüfung und gehört trotzdem auf den Tisch eines Menschen.

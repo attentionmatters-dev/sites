@@ -108,10 +108,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wie arbeiten KI-Sessions dauerhaft nach denselben Regeln?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "7f84be32af92"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "8c5b9296d390"
 
 [journal."2026-12-04-architektenrolle"]
 date = "2026-12-04"
@@ -122,10 +122,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wie behalte ich die Kontrolle, wenn KI-Agenten die Software entwickeln?"
-recipe = 1
-reviewed = "2026-12-22"
+recipe = 2
+reviewed = "2027-01-01"
 result = "rewritten"
-text = "e7e7c8e74d27"
+text = "c5159f858189"
 
 [journal."2026-12-06-ci-mit-sicherheitschecks"]
 date = "2026-12-06"
@@ -160,15 +160,16 @@ text = "606030663358"
 date = "2026-12-07"
 projects = ["klarflux"]
 sources = [
-  "klarflux#243",
-  "klarflux:docs/operations/postmortems/0002-must-have-check-effort-and-overview.md",
+  "klarflux#220",
+  "klarflux#222",
+  "klarflux:docs/product/principles.md",
 ]
 state = "reviewed"
 question = "Warum bauen KI-Agenten technische Schulden nicht von selbst ab?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "18a3326f97ba"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "9f0b4a42a7c0"
 
 [journal."2026-12-08-qualitaetsstandard"]
 date = "2026-12-08"
@@ -176,18 +177,15 @@ projects = ["Attention Matters"]
 sources = [
   "fruehlux#20",
   "fruehlux#23",
-  "fruehlux#24",
-  "dogbot#44",
   "klarflux#254",
-  "klarflux#256",
   "fruehlux:docs/architecture/adr/0016-quality-baseline-across-projects.md",
 ]
 state = "reviewed"
 question = "Wie mache ich Qualität für KI-Agenten überprüfbar?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "67cbdfcf38eb"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "a03344a51812"
 
 [journal."2026-12-08-wuffchat-kurswechsel"]
 date = "2026-12-08"
@@ -633,10 +631,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wer findet, was die CI nicht prüft?"
-recipe = 1
-reviewed = "2026-12-22"
+recipe = 2
+reviewed = "2027-01-01"
 result = "rewritten"
-text = "9e0d08196a55"
+text = "cafd0b056585"
 
 [journal."2026-12-21-kennzahlen-projektseiten"]
 date = "2026-12-21"
