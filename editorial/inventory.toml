@@ -219,10 +219,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wie wird Fachwissen aus Excel für eine KI nachvollziehbar?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "7feb210216fd"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "d105ffcb5872"
 
 [journal."2026-12-09-cluster-aus-code"]
 date = "2026-12-09"
@@ -336,10 +336,10 @@ projects = ["WuffChat"]
 sources = ["dogbot#54", "dogbot:docs/adr/ADR-009-knowledge-in-context.md"]
 state = "reviewed"
 question = "Braucht ein Chatbot mit eigenem Wissen RAG, oder passt das Wissen in den Kontext?"
-recipe = 1
-reviewed = "2026-12-22"
+recipe = 2
+reviewed = "2027-01-01"
 result = "rewritten"
-text = "6b3fab62cd92"
+text = "9a2c37d55179"
 
 [journal."2026-12-10-halokline-start"]
 date = "2026-12-10"
@@ -397,10 +397,10 @@ projects = ["WuffChat"]
 sources = ["dogbot#71", "dogbot#72", "dogbot#73"]
 state = "reviewed"
 question = "Warum stimmt ein Chatbot zu schnell zu?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "1da1c9132016"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "15b36f574ddb"
 
 [journal."2026-12-10-wuffchat-schlanker-chat"]
 date = "2026-12-10"
@@ -690,13 +690,13 @@ text = "f7ffdac98abe"
 date = "2026-12-21"
 publish_date = "2026-12-26T00:00:00+01:00"
 projects = ["WuffChat"]
-sources = ["dogbot#102", "dogbot#103", "fruehlux#165"]
+sources = ["dogbot#102", "dogbot#103", "dogbot#122", "fruehlux#165"]
 state = "reviewed"
 question = "Wie prüfe ich die Qualität eines Chatbots im laufenden Betrieb?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "46111bdaec8a"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "b141a8bf7d4f"
 
 [journal."2026-12-24-klarflux-regeln-freigeben"]
 date = "2026-12-24"
@@ -756,11 +756,12 @@ sources = [
   "klarflux:docs/architecture/adr/0035-field-evaluation-of-ai-touchpoints.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist eine Evaluation bei Sprachmodellen?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "425e3a20e2fd"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "6a7d480b9c7e"
 
 [glossary."flux"]
 sources = [
