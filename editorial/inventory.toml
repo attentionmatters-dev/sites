@@ -547,7 +547,7 @@ question = "Wie misst man, was eine KI übersehen hat?"
 recipe = 2
 reviewed = "2026-12-31"
 result = "rewritten"
-text = "3311b429db69"
+text = "736c9fd61ed2"
 
 [journal."2026-12-17-klarflux-stille-fehler"]
 date = "2026-12-17"
@@ -881,7 +881,7 @@ question = "Was sind Precision und Recall?"
 recipe = 2
 reviewed = "2026-12-31"
 result = "rewritten"
-text = "e23f9f57dc96"
+text = "2387db99d3dc"
 note = "The application page has no passage on recall, so the entry links the journal post."
 
 [glossary."prompt-injection"]
