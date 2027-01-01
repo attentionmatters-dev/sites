@@ -3,6 +3,7 @@ title: "klarflux"
 seoTitle: "klarflux: job search with AI"
 seoDescription: "klarflux finds the few matching roles among a great many job adverts. The AI compares them with my skills profile, the decision is mine."
 outcome: "Finds the few matching roles among a great many job adverts."
+outcomeAccent: "the few matching roles"
 story:
   - label: "Starting point"
     text: "I want to be in the right place with the right people at the right time."
@@ -53,6 +54,6 @@ performance:
     - { state: "confirmed", text: "An application takes much less time: an hour at most instead of half a day.", note: "My own experience, not measured." }
     - { state: "refuted", text: "Roles from job alert e-mails can also be found on the employers' career pages." }
   source: "Precision: share of the decided roles from the last 20 shortlists that I selected for an application."
-sourceHash: "6029a09ed6b67672"
+sourceHash: "a42332b4677cc031"
 machineTranslated: true
 ---

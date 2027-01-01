@@ -55,15 +55,21 @@ weight = 2
 [languages.de.menus.main.params]
 icon = "projects"
 [[languages.de.menus.main]]
+name = "Glossar"
+url = "/de/glossar/"
+weight = 3
+[languages.de.menus.main.params]
+icon = "glossary"
+[[languages.de.menus.main]]
 name = "Journal"
 url = "/de/journal/"
-weight = 3
+weight = 4
 [languages.de.menus.main.params]
 icon = "journal"
 [[languages.de.menus.main]]
 name = "Über mich"
 url = "/de/ueber-mich/"
-weight = 4
+weight = 5
 [languages.de.menus.main.params]
 icon = "about"
 
@@ -101,15 +107,21 @@ weight = 2
 [languages.en.menus.main.params]
 icon = "projects"
 [[languages.en.menus.main]]
+name = "Glossary"
+url = "/en/glossary/"
+weight = 3
+[languages.en.menus.main.params]
+icon = "glossary"
+[[languages.en.menus.main]]
 name = "Journal"
 url = "/en/journal/"
-weight = 3
+weight = 4
 [languages.en.menus.main.params]
 icon = "journal"
 [[languages.en.menus.main]]
 name = "About"
 url = "/en/about/"
-weight = 4
+weight = 5
 [languages.en.menus.main.params]
 icon = "about"
 

@@ -1,8 +1,20 @@
 /* Project pages only, loaded after site.css: the tabs "Überblick", "Leistung" and "Architektur". */
 
-/* Project page: tabs on one page, switched by :target; without an anchor the overview shows */
-.ptabs { max-width: 40rem; display: flex; gap: 4px; background: var(--seg); padding: 4px; border-radius: 14px; margin: 0 0 var(--space-6); overflow-x: auto; scrollbar-width: none; }
-.ptabs a { flex: 1; text-align: center; white-space: nowrap; padding: 8px 12px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; color: var(--mu); text-decoration: none; }
+.project { font-size: 1.125rem; line-height: 1.49; }
+.project .cols { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 0 6%; }
+.project .ptitle { margin-top: 1.2rem; font-size: clamp(2.875rem, 1.6rem + 4vw, 4.75rem); line-height: 1; }
+.project .psub { margin-top: 0.95rem; }
+
+/* Head: name and benefit left, project mark right */
+.app-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); }
+.app-head .psub { max-width: 40rem; font-size: 1.625rem; line-height: 1.32; }
+.bm { flex: none; width: 14.6875rem; margin-right: 6%; --mark-cutout: var(--color-field-to); }
+.bm svg { width: 100%; height: auto; }
+.project .wave { height: 4.0625rem; margin-bottom: 0.8rem; }
+
+/* Tabs on one page, switched by :target; without an anchor the overview shows */
+.ptabs { display: flex; gap: 0 2.5rem; margin: 0 0 2.125rem; border-bottom: 1px solid var(--line); }
+.ptabs a { display: grid; place-items: center; min-width: 44px; min-height: 3.25rem; border-bottom: 4px solid transparent; font: 800 1.125rem var(--font-heading); color: var(--mu); text-decoration: none; }
 .ptabs a:hover { color: var(--tx); }
 .pane { display: none; scroll-margin-top: 100rem; }
 .pane:target, .panes:not(:has(.pane:target)) #overview { display: block; }
@@ -10,19 +22,26 @@
 .project:has(#performance:target) .ptabs a[href="#performance"],
 .project:has(#architecture:target) .ptabs a[href="#architecture"],
 .project:has(#journal:target) .ptabs a[href="#journal"],
-.project:not(:has(.pane:target)) .ptabs a[href="#overview"] { background: var(--card); color: var(--tx); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
-.pane > .block:first-of-type { padding-top: var(--space-6); }
-.example { max-width: var(--content-width); scroll-margin-top: 4rem; }
-.example .prose p:first-child { margin-top: 0; }
-.example .chips { margin: 0; }
+.project:not(:has(.pane:target)) .ptabs a[href="#overview"] { color: var(--tx); border-color: var(--t); }
+
+/* Overview: numbered steps, worked example, side card */
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 2.625rem 1fr; }
+.steps .n { grid-row: span 2; padding-top: 0.2rem; font: 700 1rem var(--font-code); color: var(--num); }
+.steps p { margin-bottom: 1.1rem; }
+.project { --num: color-mix(in srgb, var(--t) 35%, var(--tx)); }
+.example { margin-top: 1.4rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 0.35rem; margin: 0 0 1.1rem; padding: 0; }
+.pills li { padding: 0.45rem 0.65rem; border-radius: 8px; background: var(--inner); font: 700 0.8125rem var(--font-code); }
+.pills ~ .group > :first-child { border-top-color: var(--line); }
 
 /* Tabs "Leistung" and "Architektur": one sheet with the project colour line */
-.sheet { position: relative; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; box-shadow: var(--lift); padding: 4px 0 var(--space-4); max-width: 46rem; }
-.sheet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--t); }
+@media (max-width: 53rem) { .project .cols { grid-template-columns: minmax(0, 1fr); } }
+.sheet { background: var(--card); border-top: 6px solid var(--t); border-radius: var(--r); overflow: hidden; padding: 0 0 var(--space-4); max-width: 46rem; }
 .sheet h3 { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; margin: var(--space-6) var(--space-6) var(--space-3); }
 .state-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin: 0; padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--line); font-size: 0.92rem; }
 /* Lines between the figures: the background shows through a gap of 1px; a single last figure takes the row */
-.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
 .figs > div { padding: var(--space-4) var(--space-6); background: var(--card); }
 .figs > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .figs small, .facts6 dt { display: block; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mu); }
@@ -36,7 +55,7 @@
 .hypos span { color: var(--tx2); }
 .hypos small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--mu); }
 .source { max-width: 46rem; font-size: 0.82rem; color: var(--mu); margin: var(--space-3) 4px 0; }
-.facts6 { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-bottom: 1px solid var(--line); }
+.facts6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); }
 .facts6 > div { padding: var(--space-3) var(--space-6); border-top: 1px solid var(--line); }
 .facts6 > div:nth-child(-n+2) { border-top: 0; }
 .facts6 > div:nth-child(odd) { border-right: 1px solid var(--line); }
@@ -44,15 +63,15 @@
 .diagram { padding: var(--space-4) var(--space-4) 0; }
 .diagram svg { width: 100%; height: auto; max-width: 30rem; margin: 0 auto; font: 12px var(--font-body); }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 var(--space-6); padding: 0; }
-.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--soft); font-size: 0.88rem; color: var(--tx); text-decoration: none; }
-a.chip:hover { background: var(--seg); }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--inner); font-size: 0.88rem; color: var(--tx); text-decoration: none; }
+a.chip:hover { text-decoration: underline; }
 .chip i { font: normal 0.72rem var(--font-code); color: var(--mu); }
 
 /* Diagram shapes: colours follow light and dark mode */
-.dg-box { fill: var(--soft); }
+.dg-box { fill: var(--inner); }
 .dg-hl { fill: var(--card); stroke: var(--t); stroke-width: 2.5; }
 .dg-sub { fill: color-mix(in srgb, var(--t) 18%, var(--card)); }
-.dg-dark { fill: var(--am-ink); stroke: var(--line); }
+.dg-dark { fill: var(--am-night); stroke: var(--line); }
 .dg-a { stroke: var(--mu); stroke-width: 1.5; }
 .dg-head, .dg-person { fill: var(--mu); }
 .diagram text { fill: var(--tx); }
@@ -73,10 +92,17 @@ a.chip:hover { background: var(--seg); }
 .signal.confirmed i:nth-child(3) { background: #2FB36C; }
 
 @media (max-width: 40rem) {
-  .ptabs { margin-bottom: var(--space-4); }
-  .ptabs a { padding: 8px 6px; font-size: 0.85rem; }
+  .project { font-size: 1rem; }
+  .app-head { align-items: flex-start; }
+  .app-head .psub { font-size: 1.25rem; }
+  .bm { width: 5.5625rem; margin: 0.25rem 0 0; }
+  .project .wave { height: 2.375rem; margin-bottom: 0.4rem; }
+  .ptabs { gap: 0 0.75rem; justify-content: space-between; margin-bottom: 1.5rem; }
+  .ptabs a { font-size: clamp(0.8125rem, 3.8vw, 1.0625rem); }
+  .steps li { grid-template-columns: 2.1875rem 1fr; }
   .sheet h3, .hypos, .chips { margin-left: var(--space-4); margin-right: var(--space-4); }
   .state-row, .figs > div, .facts6 > div { padding-left: var(--space-4); padding-right: var(--space-4); }
   .soon { margin-left: var(--space-4); margin-right: var(--space-4); }
   .figs .v { font-size: 1.6rem; }
 }
+@media (max-width: 19.99rem) { .ptabs { flex-wrap: wrap; } .figs, .facts6 { grid-template-columns: minmax(0, 1fr); } }
