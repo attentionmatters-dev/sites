@@ -1,11 +1,21 @@
 ---
 title: "Terraform"
-description: "Was ist Terraform? Ein Werkzeug für Infrastructure as Code, das Server, Netze und Dienste aus Konfigurationsdateien anlegt."
+seoTitle: "Was ist Terraform? Einfach erklärt"
+description: "Terraform legt Server, Netze und Zugänge aus Textdateien an. Was Konfiguration, State, Plan und Apply bedeuten und was ein Plan nicht zeigt."
 match: ["Terraform"]
 ---
 
-Terraform beschreibt Infrastruktur als Code: Server, Netzwerke, Firewall-Regeln und Zugänge stehen in Textdateien. Terraform vergleicht diese Beschreibung mit dem, was beim Anbieter existiert, zeigt die Differenz als Plan und setzt sie nach Freigabe um.
+Terraform ist ein Werkzeug, das Infrastruktur aus Textdateien anlegt und verändert, zum Beispiel Server, Netze und Zugänge. Statt sich durch die Oberfläche eines Anbieters zu klicken, beschreibt man, was es geben soll.
 
-Das ähnelt einem Bauplan mit Stückliste. Der Bauleiter sieht vor dem ersten Handgriff, was neu entsteht, was umgebaut und was abgerissen wird. Ohne Plan entsteht ein Haus, das niemand mehr genau beschreiben kann.
+Vier Begriffe gehören dazu:
 
-Terraform merkt sich den aktuellen Stand in einer State-Datei. Sie gehört nicht ins Repository, sondern in einen geschützten Speicher, weil sie sensible Werte enthalten kann.
+- **Konfiguration:** die Textdateien mit dem gewünschten Stand.
+- **State:** eine Datei, in der Terraform sich merkt, was es bereits angelegt hat.
+- **Plan:** die Vorschau. Terraform vergleicht Konfiguration und State mit dem, was beim Anbieter existiert, und zeigt, was neu entsteht, was sich ändert und was gelöscht wird.
+- **Apply:** die Ausführung des Plans nach der Freigabe.
+
+Das ähnelt einem Umbau mit einem Handwerksbetrieb. Erst kommt die Liste aller Arbeiten, also was neu gebaut, umgebaut und abgerissen wird. Angefangen wird nach der Zusage.
+
+Der State kann vertrauliche Werte enthalten. Er gehört deshalb in einen geschützten Speicher und nicht zum Code ins Repository.
+
+Auch ein Plan hat Grenzen. Er zeigt, welche Eigenschaften sich ändern, aber nicht immer, was der Anbieter dafür tut. Eine harmlos aussehende Zeile kann bedeuten, dass ein Server ausgeschaltet wird. Wie wir das rechtzeitig bemerkt haben, steht im Beitrag [Der Cluster bekommt eine öffentliche Tür](/de/journal/2026-12-10-oeffentliche-tuer/).

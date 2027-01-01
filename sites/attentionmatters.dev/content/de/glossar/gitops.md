@@ -1,11 +1,16 @@
 ---
 title: "GitOps"
-description: "Was ist GitOps? Ein Betriebsmodell, bei dem Git den gewünschten Zustand der Plattform festlegt und ein Werkzeug ihn herstellt."
+seoTitle: "Was ist GitOps? Einfach erklärt"
+description: "Bei GitOps steht in Git, wie ein System aussehen soll, und ein Werkzeug stellt diesen Stand laufend her. Was das bringt und was nicht dazugehört."
 match: ["GitOps"]
 ---
 
-Bei GitOps beschreibt ein Git-Repository, wie die Plattform aussehen soll: welche Anwendungen in welcher Version mit welcher Konfiguration laufen. Ein Werkzeug im Cluster vergleicht diesen Soll-Zustand laufend mit dem Ist-Zustand und gleicht Abweichungen aus.
+GitOps ist eine Arbeitsweise, bei der in Git steht, wie ein System aussehen soll. Ein Werkzeug vergleicht diesen gewünschten Stand laufend mit dem tatsächlichen und gleicht Abweichungen aus.
 
-Das funktioniert wie ein Thermostat. Ich stelle die Wunschtemperatur ein, und die Heizung regelt so lange nach, bis sie erreicht ist. Wer das Fenster öffnet, ändert nichts an der Einstellung, nur am Aufwand der Heizung.
+Das funktioniert wie ein Thermostat. Man stellt die gewünschte Temperatur ein, und die Heizung regelt nach, auch wenn zwischendurch jemand das Fenster öffnet.
 
-Änderungen werden über Git nachvollziehbar und können vorab geprüft werden. Einen früheren Sollzustand kann ich über einen Commit wiederherstellen. Abweichungen werden für die Ressourcen korrigiert, die das GitOps-Werkzeug verwaltet.
+Darin liegt der Unterschied zu einer Auslieferung, die nur durch eine Änderung in Git ausgelöst wird. Dort bringt eine Pipeline die neue Version einmal auf den Server und schaut danach nicht mehr hin. Bei GitOps wird weiter verglichen, sodass auch eine spätere Änderung von Hand auffällt und korrigiert wird, soweit sie etwas betrifft, das in Git beschrieben ist.
+
+Der größte Vorteil ist die Nachvollziehbarkeit: Jede Änderung hat einen Eintrag mit Zeitpunkt und Urheber, im besten Fall auch mit Grund. Sie kann vorher geprüft und wieder zurückgenommen werden. Zurückgenommen wird aber nur, was in Git beschrieben ist. Gespeicherte Daten einer Anwendung gehören nicht dazu, sie brauchen eine eigene Sicherung.
+
+Den Weg einer Version mit GitOps zeigt der Beitrag [WuffChat läuft auf meinem Cluster](/de/journal/2026-12-09-dogbot-laeuft/).

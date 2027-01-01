@@ -1,13 +1,18 @@
 ---
 title: "Kubernetes"
-description: "What is Kubernetes? A platform that distributes containers across servers, starts them, monitors them and restarts them after failures."
+seoTitle: "What is Kubernetes? A simple explanation"
+description: "Kubernetes runs applications in containers: you describe what should be running, and Kubernetes keeps it running. With an example and limits."
 match: ["Kubernetes"]
-sourceHash: "f4fe5f1376e43e6c"
+sourceHash: "657a5f5791412938"
 machineTranslated: true
 ---
 
-Kubernetes runs applications in containers. You describe what should be running, for example two instances of a website with certain resources, and Kubernetes makes sure it stays that way: it restarts crashed containers, balances the load and rolls out new versions gradually.
+Kubernetes is a system that runs applications on one or more servers. For this, the applications are packed into containers, that is, packages with everything they need to run. You describe what should be running, and Kubernetes makes sure it stays that way.
 
-You can think of it like a harbourmaster. He decides which container goes on which ship, and if one goes overboard, he orders a replacement. The shipping company only says what should arrive.
+An example: two copies of a website should be running. For each of them, Kubernetes looks for a server with enough free computing power and memory and starts it there. If one crashes, Kubernetes restarts it without anyone stepping in.
 
-For smaller environments, there are slim distributions such as k3s, which use little memory and still provide the same interface.
+It is like the shift manager in a restaurant. The plan says two people should be serving in the evening. If someone drops out, the manager finds a replacement, and the plan stays the same.
+
+That alone does not make an application fail-safe. If there is only one server and it goes down, even Kubernetes has nowhere left to move things. And it can check whether an application answers, but not whether the answer is right.
+
+For small environments, there are lightweight variants such as k3s. The post [My first cluster is up, without an open door](/en/journal/2026-12-09-cluster-aus-code/) describes how I started with it.

@@ -1,31 +1,40 @@
 ---
 title: "WuffChat runs on my cluster"
-description: "How WuffChat came to my own Kubernetes platform fruehlux with GitOps with Flux and SOPS, and where the chain still snagged."
+seoTitle: "GitOps in practice: from code to cluster"
+description: "How does an application get into operation in a traceable way? The path of a version from the code change to the running chatbot and back again."
 date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["fruehlux", "WuffChat"]
 tags: ["fruehlux", "wuffchat", "gitops", "flux", "sops", "kubernetes"]
-sourceHash: "08e3dc9e4e8c6b20"
+sourceHash: "f1e16f0d556d96aa"
 machineTranslated: true
 ---
 
 ## Context
 
-On 9 December, WuffChat was meant to run on fruehlux for the first time, my own {{< g "kubernetes" >}}Kubernetes{{< /g >}} platform. The split was clear: the dogbot repository builds and tests the application, and fruehlux delivers it. But that morning there was still no path on either side, and WuffChat itself still had neither an agent core nor a chat interface.
+On 9 December, WuffChat ran for the first time on fruehlux, my own {{< g "kubernetes" >}}Kubernetes{{< /g >}} platform. That morning, there was no path for it yet, neither on the side of the application nor on the side of the platform.
+
+I did not want to simply upload the application. Later on, it should be possible to say for every version what is running, since when, and how to get back to the previous one.
 
 ## Approach
 
-On the dogbot side, that day we built the agent core, along with the chat interface with limits on length and on the number of requests, and a container image. The image is built with every pull request and checked with a short smoke test, just as fruehlux later starts it, and every merge to `main` publishes a new one.
+Building and delivering are separate: WuffChat’s repository builds, fruehlux delivers. It is like a manufacturer and a shop. The manufacturer packs the product and puts it in the warehouse, and the shop decides with its order list what goes on sale. A version takes this path:
 
-On the fruehlux side, {{< g "flux" >}}Flux{{< /g >}} runs, a {{< g "gitops" >}}GitOps{{< /g >}} tool that looks in the repository every minute and brings the cluster to the state described there. Flux works like a caretaker with a building plan: they go through the house regularly and put everything where the plan says it should be, and anyone who wants to change something changes the plan. Flux applies whatever is on `main` without asking, and that is why the CI protects exactly this branch. A scheduled job fetches new images and opens a pull request for them itself. If the CI is green, it is merged automatically, and a revert is the rollback. dogbot has no write access to fruehlux. The OpenAI key is encrypted by {{< g "sops" >}}SOPS{{< /g >}}, so it can live in the public repository and only the cluster can read it.
+1. **Building:** Every change to WuffChat becomes a finished package, a container image. Before the merge, it is briefly started the way it will later run on the platform. After the merge, it is published with a unique version number.
+2. **Ordering:** fruehlux is meant to look for new versions regularly, and it enters them in a file through a pull request, that is, as a proposed change that can be checked. If the checks are green, it is merged automatically.
+3. **Comparing:** {{< g "flux" >}}Flux{{< /g >}}, a tool inside the cluster, compares the files with what is running at short intervals and brings about the state they describe. It does not ask first, so the checks have to work before that.
+
+So the manufacturer does not stock the shelves: WuffChat has no write access to the platform. Its access key for the language model is stored in the repository, encrypted with {{< g "sops" >}}SOPS{{< /g >}}, and only the cluster decrypts it.
 
 ## Result
 
-At 23:35 I merged the pull request that changes the number of instances in one file from 0 to 1, and shortly afterwards WuffChat was running: my first own application on my own platform. Since then, every version on the cluster has had an entry in Git history, and starting or stopping it is a change in one line. WuffChat is not yet reachable from outside, as the public address is still missing.
+At 23:35, I merged the pull request that sets the number of running instances from 0 to 1 [in a file](https://github.com/attentionmatters-dev/fruehlux/blob/main/apps/dogbot/deployment.yaml). Shortly afterwards, WuffChat was running. It cannot be reached from the outside yet, the public address is still missing.
 
-To be honest, the chain was not quite smooth: the scheduled job for new images has not yet run on its own.
+![The command line shows WuffChat (internally DogBot): 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
 
-![kubectl shows the DogBot pod: 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
+Since then, every delivered version is in the Git history. To return to an earlier one, it should be enough to undo the entry (a revert), so that Flux restores it. This applies to the application and its configuration. WuffChat does not store any data permanently. If it did, that data would not return to its old state this way.
 
-**What I take away from this:** With GitOps (Flux), every deployment becomes a commit, and a rollback is a revert. Separating build (application repository) and delivery (platform repository) via pull request keeps write access small. Secrets can be stored in the repository encrypted with SOPS, as long as only the cluster has the key.
+The chain admittedly does not run smoothly yet: the scheduled search for new versions has not started by itself a single time so far, and we triggered the first version by hand.
+
+**What I take away from this:** With {{< g "gitops" >}}GitOps{{< /g >}}, every deployment becomes a commit, and a rollback of the application is a revert. Separating the build in the application repository from the delivery in the platform repository keeps write permissions small.

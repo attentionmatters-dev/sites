@@ -1,13 +1,23 @@
 ---
 title: "Terraform"
-description: "What is Terraform? A tool for Infrastructure as Code that creates servers, networks and services from configuration files."
+seoTitle: "What is Terraform? A simple explanation"
+description: "Terraform creates servers, networks and access from text files. What configuration, state, plan and apply mean, and what a plan does not show."
 match: ["Terraform"]
-sourceHash: "2508873fbad60bb9"
+sourceHash: "089fd30a0ffe5756"
 machineTranslated: true
 ---
 
-Terraform describes infrastructure as code: servers, networks, firewall rules and access rights are written in text files. Terraform compares this description with what exists at the provider, shows the difference as a plan, and applies it after approval.
+Terraform is a tool that creates and changes infrastructure from text files, for example servers, networks and access. Instead of clicking through a provider’s interface, you describe what should exist.
 
-It is a bit like a blueprint with a bill of materials. Before the first step, the site manager can see what is being built, what is being altered and what is being torn down. Without a plan, you end up with a house that nobody can describe precisely any more.
+Four terms belong to it:
 
-Terraform stores the current state in a state file. It does not belong in the repository, but in protected storage, because it can contain sensitive values.
+- **Configuration:** the text files with the desired state.
+- **State:** a file in which Terraform remembers what it has already created.
+- **Plan:** the preview. Terraform compares configuration and state with what exists at the provider and shows what will be created, changed and deleted.
+- **Apply:** carrying out the plan once it has been approved.
+
+It is similar to having a house converted by a building firm. First comes the list of all the work, that is, what will be built, altered and torn down. Work starts once you have agreed.
+
+The state can contain confidential values. That is why it belongs in protected storage and not next to the code in the repository.
+
+A plan has limits, too. It shows which properties change, but not always what the provider does to get there. A harmless-looking line can mean that a server is switched off. How we noticed that in time is described in the post [The cluster gets a public door](/en/journal/2026-12-10-oeffentliche-tuer/).
