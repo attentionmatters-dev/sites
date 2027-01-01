@@ -1,6 +1,7 @@
 ---
 title: "Eine Hausordnung für KI-Sessions"
-description: "Wie fruehlux Arbeitsregeln für KI-Sessions in CLAUDE.md, CONTRIBUTING.md und einem einzigen Check-Skript festhält, als Teil einer kleinen Software Factory."
+seoTitle: "Feste Regeln für KI-Sessions: CLAUDE.md und CI"
+description: "Eine neue KI-Session kennt die Absprachen der letzten nicht. Wie Arbeitsregeln ins Repository kommen und was davon eine automatische Prüfung übernimmt."
 date: 2026-12-02
 draft: false
 textLang: "de"
@@ -10,16 +11,27 @@ tags: ["fruehlux", "setup", "ci", "software-factory"]
 
 ## Kontext
 
-Was nur im Chat steht, muss jede neue Session wieder lernen. Es ist wie in einem Mietshaus, in dem die Regeln nur mündlich weitergegeben werden: Jeder neue Mieter erfährt sie anders oder gar nicht, bis jemand eine Hausordnung ins Treppenhaus hängt. In fruehlux arbeite ich so, dass Claude umsetzt und ich entscheide und prüfe, aber viele Absprachen dazu standen bisher nur im Chat. In meinem zweiten Projekt klarflux war diese Arbeitsweise schon recht ausgereift, und Story 2 sollte sie bewusst übernehmen: Was sich in zwei Projekten bewährt, wird ein gemeinsamer Baustein meiner kleinen Software Factory.
+Was nur im Chat steht, kennt die nächste Session nicht. In fruehlux, meiner Cloud-Plattform, arbeiten wir so, dass Claude umsetzt und ich entscheide. Viele Absprachen dazu hatten wir bisher nur im Gespräch getroffen.
+
+Das ist wie in einem Mietshaus, in dem die Regeln nur mündlich weitergegeben werden. Jeder neue Mieter erfährt sie anders oder gar nicht, bis jemand eine Hausordnung ins Treppenhaus hängt.
 
 ## Vorgehen
 
-Wir haben die Regeln dorthin geschrieben, wo jede Session sie findet. Die `CLAUDE.md` enthält die harten Regeln, etwa keine Secrets und keine manuellen Änderungen an der Infrastruktur, und die Arbeitsweise: erst erklären, dann bauen, eine Frage nach der anderen. Die `CONTRIBUTING.md` beschreibt, wie eine Idee zur Änderung wird, mit Definition of Ready und Definition of Done. Fertig ist eine Story erst, wenn sich ihre Infrastruktur aus Code anlegen und wieder abbauen lässt und ich sie erklären kann.
+Unsere Hausordnung besteht aus zwei Dateien im Repository, also dort, wo auch der Code liegt:
 
-ADR-0012 führt eine Liste der Bausteine, die fruehlux mit anderen Projekten teilt, mit Herkunft und Abweichungen, und jeder Pull Request sagt, ob er einen davon berührt. Alle Prüfungen haben mit `tools/check.sh` einen einzigen Einstiegspunkt, sodass lokal, im Pre-commit-Hook und in der CI dasselbe läuft. Werkzeuge laufen in festen Versionen, und Updates kommen wöchentlich per Dependabot.
+- **[CLAUDE.md](https://github.com/attentionmatters-dev/fruehlux/blob/main/CLAUDE.md)** ist für die KI geschrieben, und Claude Code liest sie zu Beginn einer Session ein. Darin stehen harte Regeln, etwa keine Zugangsdaten im Repository, und die Art der Zusammenarbeit: immer nur eine Frage auf einmal und ehrliche Einschätzungen ohne Schmeichelei.
+- **[CONTRIBUTING.md](https://github.com/attentionmatters-dev/fruehlux/blob/main/CONTRIBUTING.md)** beschreibt den Weg von der Idee zur fertigen Änderung, für Menschen und KI gleichermaßen. Dort steht auch, wann eine Aufgabe klar genug ist, um anzufangen (Definition of Ready), und wann sie fertig ist (Definition of Done).
+
+Weil beide Dateien in Git liegen, lässt sich nachlesen, wann eine Regel dazukam, und eine Änderung geht denselben Weg wie eine Änderung am Code.
+
+Eine Regel zu lesen heißt aber noch nicht, sie einzuhalten. Einen Teil der Regeln prüft deshalb ein Skript, und zwar dasselbe auf dem eigenen Rechner und in der CI, also bei der automatischen Prüfung jeder Änderung auf GitHub.
+
+Vieles davon stammt aus klarflux, meinem zweiten Projekt, in dem diese Arbeitsweise schon weiter war. Damit die Kopien nicht unbemerkt auseinanderlaufen, führt fruehlux eine Liste der gemeinsamen Bausteine mit Herkunft und Abweichungen.
 
 ## Ergebnis
 
-Eine neue Session startet jetzt mit denselben Regeln wie die letzte, und die CI prüft, was sich prüfen lässt. Eine Lücke zeigte sich allerdings sofort: In meinen Cloud-Sessions vom Smartphone laufen die Pre-commit-Hooks gar nicht. Verbindlich ist deshalb die CI, und wie Prüfungen auch dort zuverlässig früh greifen, schaue ich mir nach dem MVP an.
+Jede neue Session beginnt jetzt mit denselben Regeln. Den Stand der Arbeit kennt sie damit noch nicht. Der gehört ebenfalls aufgeschrieben, in die Aufgabe oder die Roadmap, sonst beginnt das Erklären doch wieder von vorn.
 
-**Was ich daraus mitnehme:** Bei der Arbeit mit KI-Agenten gehören Regeln als Docs-as-Code ins Repository, und eine Kontrolle wirkt erst, wenn sie automatisiert ist. Ein einziges Check-Skript für lokal und CI verhindert, dass beide auseinanderlaufen, und eine Liste gemeinsamer Bausteine hält mehrere Projekte auf derselben Linie.
+Eine Lücke zeigte sich gleich am Anfang. Lokal soll die Prüfung vor jedem Commit von selbst starten, in Cloud-Sessions passiert das in der Regel nicht. Umso wichtiger ist, dass die Prüfung in der CI verbindlich ist.
+
+**Was ich daraus mitnehme:** Arbeitsregeln für KI-Agenten gehören versioniert ins Repository (Docs as Code) und nicht in den Chat, und zu jeder Übergabe gehört der aktuelle Stand in schriftlicher Form. Eine Regel, die sich automatisch prüfen lässt, wird zu einem Check in der CI, weil eine Anweisung allein übersehen werden kann.
