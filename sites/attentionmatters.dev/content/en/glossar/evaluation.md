@@ -1,15 +1,21 @@
 ---
 title: "Evaluation"
-description: "What is an evaluation for language models? A repeatable measurement of whether an AI system solves the task as it should."
+seoTitle: "LLM evaluation explained: what the score tells you"
+description: "What is an evaluation for language models? Fixed test cases, fixed criteria and a result you can compare. What the score tells you and what it does not."
 match: ["Evaluation"]
-sourceHash: "05f518db39a5863a"
+sourceHash: "ddd9b2467a0824a3"
 machineTranslated: true
 ---
 
-A language model does not always give the same answer to the same question, so a single test is not enough. An evaluation measures the quality of an AI system in a repeatable way: defined tasks, fixed criteria, and an assessment that can be compared across runs.
+An evaluation measures in a repeatable way how well an AI system does its job. It consists of defined test cases, fixed criteria for a good answer and a result that can be compared across several runs. A single try is not enough, because a language model does not always give the same answer to the same question.
 
-It is like a wine tasting with a scoring sheet. If you only sip once, you get an impression. If you taste several glasses with a fixed sheet, you can say whether the new vintage is better.
+It is like a wine tasting with a scoring sheet. If you only sip once, you get an impression. If you taste several glasses with a fixed sheet, you can say whether the new vintage does better by these criteria.
 
-A distinction is made between offline evaluation on a {{< g "testset" >}}test set{{< /g >}}, which checks a change as a {{< g "quality-gate" >}}Quality Gate{{< /g >}} before it is merged, and field evaluation on real data, which shows whether the quality is confirmed in the real cases examined.
+There are two kinds:
 
-Assessment is often done by a second language model, whose judgements I check in samples.
+- **Offline evaluation:** The system runs against a fixed {{< g "testset" >}}test set{{< /g >}}, usually before a change is adopted. With a minimum threshold, this becomes a {{< g "quality-gate" >}}quality gate{{< /g >}}.
+- **Field evaluation:** Real cases from live use are checked. This shows whether the quality holds up there.
+
+A value such as “88 percent” means that this share of the defined criteria was met. It does not mean that 88 percent of all answers are correct. What the test set does not ask, the evaluation does not measure either. Often a second language model assesses the answers. Then a human should check a sample as well, because the judge can be wrong too.
+
+How an evaluation leads to a decision is shown by the [comparison of two ways to give a chatbot its knowledge]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}}).
