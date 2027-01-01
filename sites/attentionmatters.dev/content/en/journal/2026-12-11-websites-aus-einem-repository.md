@@ -1,29 +1,36 @@
 ---
 title: "From five websites to one"
-description: "How five planned landing pages became a bilingual Hugo website, delivered as a container with GitOps and translated by workflow."
+seoTitle: "One shared website or several separate ones?"
+description: "When is one shared website better than several separate ones? Using five sites of our own: what spoke for merging them, and the drawback it has."
 date: 2026-12-11
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "hugo", "gitops", "container", "i18n", "adr"]
-sourceHash: "d43c5c1ede8b4591"
+sourceHash: "d93cfcd6d8ca6402"
 machineTranslated: true
 ---
 
 ## Context
 
-Five websites that share almost everything are four too many. For the Attention Matters umbrella brand, there was a design system with a logo, colours, fonts and a page template, and several domains were meant to get a landing page with it: attentionmatters.dev and the projects klarflux, halokline, fruehlux and WuffChat. ADR-0018 split them across several repositories. That would have meant maintaining the theme, build pipeline and update automation three to five times for static pages that change rarely.
+Whether several websites belong together comes down to two questions: what do they share, and how do visitors move between them? For my umbrella brand Attention Matters and its four projects, five separate sites were planned at first, each with its own domain and its own repository, that is, its own store for texts and code.
 
 ## Approach
 
-A chain store does not build a separate till for every branch either. In ADR-0020, we turned that around. One public repository contains all the pages and a shared theme, built with the static site generator Hugo. CI builds a small container image from it with a web server without root privileges, and fruehlux runs this one image with {{< g "gitops" >}}GitOps{{< /g >}}: a workflow opens a pull request for every new image, and after the merge {{< g "flux" >}}Flux{{< /g >}} pulls the version onto the cluster. The pages load nothing from third-party servers, and a strict {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} enforces that.
+The first question led to a shared repository. All sites were meant to have the same design and to change rarely. Five repositories would have meant maintaining design, build process and delivery several times over. So three sites first came from one repository and in one package, and the other two followed shortly after.
 
-A day later came the second correction. Five domains would have meant five separate websites for visitors, each with its own menu. With ADR-0024, the project pages are therefore paths under attentionmatters.dev, and the project domains redirect there.
+A day later the five sites stood at five addresses, and that raised the second question. For visitors it was like a house in which every room can only be reached via the street: anyone going from the start page to a project landed on another domain with another menu and had to go back for the journal. The shared technology behind it did not help the visitor. With [ADR-0024](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0024-project-pages-under-attentionmatters-dev.md) I therefore made the projects subpages of attentionmatters.dev, with one menu and one journal. The project domains redirect there.
 
-With ADR-0026, the site became bilingual. The source is the German version, and the English version is only created once a pull request is ready: a workflow translates only the changed files with a language model and adds the result to the same pull request. That means the translation lives in Git, and if the model fails, only the new post has to wait, not the live website. Which language a visitor sees is decided by the web server based on the browser setting, without script or cookie.
+The WuffChat chat, on the other hand, stayed separate. It is meant to be used like an app on a smartphone, and there everything gets in the way that is not part of the conversation.
+
+The English version was added on the same day. The translation only had to be built into one repository.
 
 ## Result
 
-There is now one website with one menu, one journal and one design, and a new page is one file in the repository. New versions are delivered by the update workflow without me doing anything. The price is in the {{< g "adr" >}}ADR{{< /g >}}: a broken build affects all pages at once, and the way back is a single line in Git, the previous image tag.
+There is now one website in two languages. A new page is essentially one more file, and delivery through {{< g "gitops" >}}GitOps{{< /g >}} is the same for all of them.
 
-**What I take from this:** For static pages with a shared design, a monorepo with one container image is simpler than many small repositories. Machine translation belongs as a step in the pull request and therefore in Git, not in the build, and GitOps makes rollback a single commit.
+The drawback: an error in the build holds up all pages, and a faulty version affects all of them at once. The way back is to enter the previous version in Git again.
+
+For other cases the answer can be different. If the sites have different teams, a design of their own or their own schedules, the advantages of separation may outweigh the rest. And a project that becomes a product of its own can use its domain itself again.
+
+**What I take away from this:** A shared repository suits sites that share design and delivery. Whether it should also be one shared website is a separate question of information architecture, and it is answered by the visitor’s path and not by the technology.

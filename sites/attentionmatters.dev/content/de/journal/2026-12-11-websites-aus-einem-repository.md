@@ -1,6 +1,7 @@
 ---
 title: "Aus fünf Websites wird eine"
-description: "Wie aus fünf geplanten Landingpages eine zweisprachige Hugo-Website wurde, als ein Container per GitOps ausgeliefert und per Workflow übersetzt."
+seoTitle: "Eine gemeinsame Website oder viele einzelne?"
+description: "Wann ist eine gemeinsame Website besser als mehrere einzelne? An fünf eigenen Seiten: was für das Zusammenlegen sprach und welchen Nachteil es hat."
 date: 2026-12-11
 draft: false
 textLang: "de"
@@ -10,18 +11,24 @@ tags: ["fruehlux", "hugo", "gitops", "container", "i18n", "adr"]
 
 ## Kontext
 
-Fünf Websites, die fast alles gemeinsam haben, sind vier zu viel. Für die Dachmarke Attention Matters gab es ein Design-System mit Logo, Farben, Schriften und einer Seitenvorlage, und mehrere Domains sollten damit eine Landingpage bekommen: attentionmatters.dev und die Projekte klarflux, halokline, fruehlux und WuffChat. ADR-0018 verteilte sie auf mehrere Repositories. Das hätte bedeutet, Theme, Build-Pipeline und Update-Automatik drei- bis fünfmal zu pflegen, für statische Seiten, die sich selten ändern.
+Ob mehrere Websites zusammengehören, entscheidet sich an zwei Fragen: Was teilen sie, und wie bewegen sich Besucher zwischen ihnen? Für meine Dachmarke Attention Matters und ihre vier Projekte waren zunächst fünf einzelne Seiten vorgesehen, jede mit eigener Domain und eigenem Repository, also einer eigenen Ablage für Texte und Code.
 
 ## Vorgehen
 
-Eine Ladenkette baut auch nicht für jede Filiale eine eigene Kasse. In ADR-0020 haben wir das umgedreht. Ein öffentliches Repository enthält alle Seiten und ein gemeinsames Theme, gebaut mit dem Static Site Generator Hugo. Die CI baut daraus ein kleines Container-Image mit einem Webserver ohne Root-Rechte, und fruehlux betreibt dieses eine Image per {{< g "gitops" >}}GitOps{{< /g >}}: Ein Workflow öffnet für jedes neue Image einen Pull Request, und nach dem Merge holt {{< g "flux" >}}Flux{{< /g >}} die Version auf den Cluster. Die Seiten laden nichts von fremden Servern, und eine strenge {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} erzwingt das.
+Die erste Frage führte zu einem gemeinsamen Repository. Alle Seiten sollten dasselbe Design haben und sich selten ändern. Fünf Repositories hätten bedeutet, Design, Bauprozess und Auslieferung mehrfach zu pflegen. Deshalb kamen zuerst drei Seiten aus einem Repository und in einem Paket, die beiden anderen folgten kurz darauf.
 
-Einen Tag später folgte die zweite Korrektur. Fünf Domains hätten für Besucher fünf getrennte Websites mit eigenem Menü bedeutet. Mit ADR-0024 sind die Projektseiten deshalb Pfade unter attentionmatters.dev, und die Projektdomains leiten dorthin um.
+Einen Tag später standen die fünf Seiten unter fünf Adressen, und da kam die zweite Frage. Für Besucher war es wie in einem Haus, in dem jedes Zimmer nur über die Straße zu erreichen ist: Wer von der Startseite zu einem Projekt wollte, landete auf einer anderen Domain mit einem anderen Menü und musste für das Journal wieder zurück. Dieselbe Technik dahinter half dem Besucher nicht. Mit [ADR-0024](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0024-project-pages-under-attentionmatters-dev.md) habe ich die Projekte deshalb zu Unterseiten von attentionmatters.dev gemacht, mit einem Menü und einem Journal. Die Projekt-Domains leiten dorthin weiter.
 
-Mit ADR-0026 wurde die Seite zweisprachig. Die Quelle ist die deutsche Fassung, und die englische Fassung entsteht erst, wenn ein Pull Request fertig ist: Ein Workflow übersetzt nur die geänderten Dateien mit einem Sprachmodell und legt das Ergebnis im selben Pull Request ab. So liegt die Übersetzung in Git, und ein Ausfall des Modells hält nur den neuen Beitrag auf, nicht die laufende Website. Welche Sprache ein Besucher sieht, entscheidet der Webserver anhand der Browsereinstellung, ohne Skript und Cookie.
+Der Chat von WuffChat blieb dagegen getrennt. Er soll sich auf dem Smartphone wie eine App benutzen lassen, und da stört alles, was nicht zum Gespräch gehört.
+
+Am selben Tag kam die englische Fassung dazu. Die Übersetzung musste nur in ein Repository eingebaut werden.
 
 ## Ergebnis
 
-Es gibt jetzt eine Website mit einem Menü, einem Journal und einem Design, und eine neue Seite ist eine Datei im Repository. Neue Versionen liefert der Update-Workflow ohne mein Zutun aus. Der Preis steht im {{< g "adr" >}}ADR{{< /g >}}: Ein kaputter Build trifft alle Seiten auf einmal, und zurück geht es mit einer Zeile in Git, dem vorherigen Image-Tag.
+Es gibt jetzt eine Website in zwei Sprachen. Eine neue Seite ist im Kern eine weitere Datei, und die Auslieferung über {{< g "gitops" >}}GitOps{{< /g >}} ist für alle dieselbe.
 
-**Was ich daraus mitnehme:** Für statische Seiten mit gemeinsamem Design ist ein Monorepo mit einem Container-Image einfacher als viele kleine Repositories. Maschinelle Übersetzung gehört als Schritt in den Pull Request und damit in Git, nicht in den Build, und GitOps macht den Rollback zu einem einzigen Commit.
+Der Nachteil: Ein Fehler beim Bauen hält alle Seiten auf, und eine fehlerhafte Version trifft alle zugleich. Zurück geht es, indem die vorherige Version wieder in Git eingetragen wird.
+
+Für andere Fälle kann die Antwort anders ausfallen. Haben die Seiten verschiedene Teams, ein eigenes Design oder eigene Zeitpläne, überwiegen womöglich die Vorteile der Trennung. Auch ein Projekt, aus dem ein eigenes Produkt wird, kann seine Domain wieder selbst nutzen.
+
+**Was ich daraus mitnehme:** Ein gemeinsames Repository passt zu Seiten, die Design und Auslieferung teilen. Ob es auch eine gemeinsame Website sein soll, ist eine eigene Frage der Informationsarchitektur, und die beantwortet der Weg des Besuchers und nicht die Technik.

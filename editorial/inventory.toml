@@ -21,14 +21,14 @@ sources = [
   "dogbot#34",
   "dogbot#35",
   "dogbot#36",
-  "dogbot:README.md",
+  "dogbot:docs/adr/ADR-001-rebuild-in-dogbot-repository.md",
 ]
 state = "reviewed"
 question = "Was sollte ich klären, bevor ich eine Anwendung umbaue?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "a05c1bbf6a7c"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "1a03e1ebe669"
 
 [journal."2026-11-25-klarflux-anmelden-ohne-schluessel"]
 date = "2026-11-25"
@@ -88,16 +88,15 @@ date = "2026-12-02"
 projects = ["fruehlux"]
 sources = [
   "fruehlux:docs/architecture/adr/0008-mvp-scope-and-public-visibility.md",
-  "fruehlux:docs/architecture/adr/0009-k3s-on-hetzner-cloud.md",
   "fruehlux:docs/architecture/adr/0010-learning-by-briefing-and-teach-back.md",
   "fruehlux:docs/architecture/adr/0011-s3-native-state-locking.md",
 ]
 state = "reviewed"
 question = "Wie schneide ich ein großes Vorhaben so zu, dass es fertig wird?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "422e809e2244"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "1c17ec666baa"
 
 [journal."2026-12-02-projekt-setup"]
 date = "2026-12-02"
@@ -196,16 +195,15 @@ projects = ["WuffChat"]
 sources = [
   "dogbot#37",
   "dogbot#38",
-  "dogbot#49",
   "dogbot:docs/adr/ADR-007-hosting-on-fruehlux.md",
   "dogbot:docs/adr/ADR-008-runtime-model-openai.md",
 ]
 state = "reviewed"
 question = "Wie ändere ich eine Architekturentscheidung, ohne die alte zu verlieren?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "37e8567c5128"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "2d726f0ccefd"
 
 [journal."2026-12-08-wuffchat-wissensbasis"]
 date = "2026-12-08"
@@ -411,18 +409,17 @@ sources = [
   "fruehlux#64",
   "fruehlux#82",
   "fruehlux#85",
-  "sites#1",
-  "sites#20",
   "fruehlux:docs/architecture/adr/0020-landing-pages-from-one-repository.md",
   "fruehlux:docs/architecture/adr/0024-project-pages-under-attentionmatters-dev.md",
   "fruehlux:docs/architecture/adr/0026-bilingual-site-with-release-translation.md",
+  "sites:tools/check_sites.py",
 ]
 state = "reviewed"
 question = "Wann ist eine gemeinsame Website besser als viele einzelne?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "828c00949361"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "48a355e9840b"
 
 [journal."2026-12-11-wuffchat-probegespraeche"]
 date = "2026-12-11"
@@ -709,11 +706,12 @@ sources = [
   "klarflux:docs/architecture/adr/README.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Architecture Decision Record?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "c0e9cdea324d"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "59d08dda92cf"
 
 [glossary."content-security-policy"]
 sources = [

@@ -1,31 +1,36 @@
 ---
 title: "A review before the rebuild"
-description: "Why a review of WuffChat V2, with lessons learned and ADRs, came before the first line of code for V3."
+seoTitle: "What to clarify before rebuilding an application"
+description: "Before an application is rebuilt, an honest look back pays off: what held up, what did not, and what has already failed once? An example."
 date: 2026-11-12
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "review", "adr", "ci", "lessons-learned"]
-sourceHash: "742c697dab535123"
+sourceHash: "f1516f91918d07ce"
 machineTranslated: true
 ---
 
 ## Context
 
-WuffChat already existed once, and for version 3 I first wanted to know what I was building on. Version 2 had been running on Scalingo since May 2025, with a state machine as a hard-coded conversation flow and a vector database for the knowledge. An attempt to replace this with a self-built agent logic was abandoned in summer 2025, and at the end of 2025 I switched off V2.
+If you rebuild an application without looking back first, you easily build the old mistakes in again. With WuffChat, my chatbot for dog owners, that risk was high. Version 2 was online in 2025, but it followed a hard-coded conversation flow. A first attempt at version 3 was meant to solve this with a self-built agent logic, and I abandoned it in summer 2025.
 
-If you are renovating an old house, you first let an inspector go through the existing fabric: what is load-bearing, what is rotten, and what already did not work in the last renovation? Only then does the architect draw up the new plan.
+With an old house, a surveyor first walks through what is there before anyone draws the new plan. That is exactly how I wanted to begin the new attempt.
 
 ## Approach
 
-So it all began with this inspection, a [review](https://github.com/attentionmatters-dev/dogbot#state-and-lessons-learned-of-v2) of V2, in other words a factual look back at the product. Where possible, the statements in it refer to the code at tag `v2-final`: what V2 achieved, what it did not, why the agent attempt failed, and which lessons learned follow from that. Claude turned the open points into questions for me instead of guessing them.
+That I would [build anew instead of repairing version 2](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-001-rebuild-in-dogbot-repository.md) was already settled. Even so, the work began not with code but with a look back at version 2. It answers three questions:
 
-On the basis of the review, we opened three pull requests on the same day: a `CLAUDE.md` with the goal, MVP definition and guardrails as working rules for the AI, the first six architecture decisions as {{< g "adr" >}}ADRs{{< /g >}} and a CI pipeline with linter and tests.
+- **What held up?** A conversation from start to finish, and answers that came from our own knowledge base.
+- **What did not?** If an answer did not fit the expected step, the conversation went round in circles. Nobody measured whether the explanations were good. And there were no real users, I was the only one testing.
+- **Why did the last attempt fail?** One reason was this: the agent understood the name, breed and concern, but did not tick them off as done and therefore kept asking for the same details.
+
+Where possible, the review points to the place in the old code. Claude wrote it and put open points to me as questions instead of guessing, for example whether there had been real users.
 
 ## Result
 
-By the evening, the foundation was in place, first in the form of decisions: the model is to lead the conversation instead of a state machine, no vector database is planned for the MVP, keys belong on the server only, and a {{< g "testset" >}}test set{{< /g >}} with a target of 85 per cent will be the benchmark for quality.
+On the same day we wrote down the first six architecture decisions as {{< g "adr" >}}ADRs{{< /g >}}. I had made them two days earlier, and the review supplies the evidence. Because the fixed flow made the conversation rigid, [the model is to lead the conversation in future](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-002-model-leads-the-conversation.md), and the code only sets hard limits, for example on the length of a message. Because nobody measured quality, [a {{< g "testset" >}}test set{{< /g >}} becomes the yardstick](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md). Working rules for the AI and an automated check of every change came on top.
 
-Looking back, the ADRs paid for themselves quite quickly, because two of them changed in December: WuffChat now runs on my platform fruehlux instead of on Scalingo, and the language model comes from OpenAI instead of Anthropic. Both changes stand as new ADRs next to the old ones, so it remains traceable what changed, when, and why.
+Whether version 3 will be better for it, I do not know on this day. The review only shows which mistakes I am aware of and what I want to do differently.
 
-**What I take away from this:** A review with documented lessons learned helps to avoid repeating old mistakes during a rebuild. Architecture Decision Records pay off above all when a decision changes, because the old reasoning is preserved and the new one explicitly replaces it.
+**What I take away from this:** Before a rebuild comes a retrospective that names its evidence: what was achieved, what was not, and why earlier attempts failed. It becomes useful when every lesson learned leads to a decision or a test criterion, and architecture decision records capture the experience behind it.
