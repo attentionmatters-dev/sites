@@ -1,5 +1,5 @@
 ---
-title: "So hängt alles zusammen"
+title: "Systemlandschaft"
 seoTitle: "Architektur von Attention Matters im Überblick"
 seoDescription: "Ein Bild zeigt, wie WuffChat, klarflux und die Website auf der Plattform fruehlux laufen und wie Änderungen dorthin kommen."
 description: "Meine Projekte haben jeweils ein eigenes Repository. Wie sie zusammenspielen, erschließt sich daraus aber nicht unmittelbar. Das Bild zeigt den Gesamtzusammenhang. Über die unterstrichenen Namen geht es weiter in die Tiefe."

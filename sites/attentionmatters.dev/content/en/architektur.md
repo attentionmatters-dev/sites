@@ -1,12 +1,12 @@
 ---
-title: "How it all fits together"
+title: "System landscape"
 seoTitle: "The architecture of Attention Matters at a glance"
 seoDescription: "One picture shows how WuffChat, klarflux and the website run on the platform fruehlux, and how changes get there."
 description: "Each of my projects has its own repository. How they work together is not obvious from that. This picture shows the whole. The underlined names lead into the details."
 layout: "landscape"
 area: "projects"
 slug: "architecture"
-sourceHash: "2f71e3f41e2bc8c6"
+sourceHash: "4434db5b2bc4760c"
 ---
 
 ## One way for every change {#weg}
