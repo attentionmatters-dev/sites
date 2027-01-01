@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "ki", "claude", "google", "vertex-ai", "adr"]
-sourceHash: "b91aae2623348880"
+sourceHash: "dd5bb1cf69e28eef"
 machineTranslated: true
 ---
 
@@ -15,15 +15,15 @@ machineTranslated: true
 
 That an AI model is available from a cloud provider does not yet mean that your own account may use it. In between lies the quota, the amount the provider allots to a project. That is where my first decision for klarflux failed.
 
-klarflux is software for the job search, and a language model was meant to give a rough assessment of new jobs there. I wanted to use Claude Haiku, a model by Anthropic, through Vertex AI, Google's AI platform ([ADR-0021](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0021-ai-model-access.md)). Much spoke for it: the sign-in to Google already worked without a stored key, and processing would have stayed in the EU.
+klarflux is software for the job search, and a language model was meant to give a rough assessment of new jobs there. I wanted to use Claude Haiku, a model by Anthropic, through Vertex AI, Google's AI platform ([decision in the pull request](https://github.com/attentionmatters-dev/klarflux/pull/93)). Much spoke for it: the sign-in to Google already worked without a stored key, and processing would have stayed in the EU.
 
 ## Approach
 
-Every call came back with `429 RESOURCE_EXHAUSTED`. That sounds like too many requests, but here it meant something else: our new project had no quota at all for models from partners such as Anthropic. I requested one, and Google declined until the project and the billing account have existed for longer.
+Every call came back with `429 RESOURCE_EXHAUSTED`. That sounds like too many requests, but here it meant something else: our new project had no quota at all for Anthropic's Claude models. That does not apply to every new project or to every model, but it did to ours. I requested one, and Google declined until the project and the billing account have existed for longer.
 
 It was like a new house whose wiring is in place, but which the grid operator has not connected yet. Working on the wiring does not help then.
 
-That left three ways. Waiting would have delayed this step by days, with an open outcome. The Gemini models from Google that we tried were not available to the new project either. So on the same day we switched to Anthropic's own interface ([ADR-0022](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0022-anthropic-api-for-role-fit.md)).
+That left three ways. Waiting would have delayed this step by days, with an open outcome. The Gemini models from Google that we tried were not available to our project either. So on the same day we switched to Anthropic's own interface ([change in the code](https://github.com/attentionmatters-dev/klarflux/pull/96)).
 
 This way out has a price. There is now a key after all that has to be protected, and processing is no longer explicitly fixed to the EU. I weighed that and accepted it for this purpose. In another project, exactly this point can rule the way out.
 

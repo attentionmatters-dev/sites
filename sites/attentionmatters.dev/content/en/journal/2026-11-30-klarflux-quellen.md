@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "quellen", "daten", "jobsuche", "schema-org"]
-sourceHash: "0b127c994bb8b17d"
+sourceHash: "4f49dc056653f203"
 machineTranslated: true
 ---
 
@@ -15,15 +15,18 @@ machineTranslated: true
 
 When an AI judges poorly, the model quickly comes under suspicion. Before that, a simpler question is worth asking: did the data even contain what it was supposed to judge?
 
-At klarflux, software for the job search, the answer was no at first. A language model is meant to assess there whether a job fits the user's profile. The first source was e-mail alerts from LinkedIn, and they name only title, employer and location. But "Senior Consultant, Berlin" does not tell you what someone does there all day. So the model judged titles and not jobs.
+At klarflux, software for the job search, the answer was no at first. A language model is meant to assess there whether a job fits the user's profile. The first source was e-mail alerts from LinkedIn, and they name only title, employer and location. But an invented entry such as "Project lead, Sampletown" does not tell you what someone does there all day. So the model judged titles and not jobs.
 
 ## Approach
 
-That is why we did not swap the model but [compared the sources](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0023-first-full-text-source.md): do they deliver the full text of the posting, and is automated reading allowed?
+That is why we did not swap the model but [compared the sources](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0023-first-full-text-source.md): do they deliver the full text of the posting, and did their rules allow automated reading at the time?
 
 It is like witnesses to an accident. One only heard the bang, the other stood right next to it. Questioning the first one for longer does not help much.
 
-E-mail alerts contain only the key data, and klarflux does not read the pages of portals such as LinkedIn automatically, because their terms of use forbid it. The employers themselves know more. Some career sites offer a directory of their open jobs that is meant for programs, and the full text is there, often in a uniform, machine-readable format (schema.org). Several systems that companies use to manage their applications also have open interfaces for this.
+E-mail alerts contain only the key data, and klarflux does not read the pages of portals such as LinkedIn automatically. When we checked in November, their terms of use ruled that out. The employers themselves know more, and there are two ways to get at it:
+
+- **Career site:** Some offer a sitemap, that is, a list of the addresses of their open jobs that is meant for programs. The full text is only on the page of the individual job, sometimes also in a uniform, machine-readable format (JobPosting from schema.org).
+- **Official interface:** Several systems that companies use to manage their applications hand the full text directly to programs.
 
 That fits a rule that had already been set before ([ADR-0019](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): a portal gives the hint about a job, the original at the employer is what counts.
 

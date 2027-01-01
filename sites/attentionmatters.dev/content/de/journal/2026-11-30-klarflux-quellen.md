@@ -13,15 +13,18 @@ tags: ["klarflux", "quellen", "daten", "jobsuche", "schema-org"]
 
 Wenn eine KI schlecht urteilt, gerät schnell das Modell in Verdacht. Davor lohnt eine einfachere Frage: Stand in den Daten überhaupt, was sie beurteilen sollte?
 
-Bei klarflux, einer Software für die Jobsuche, war die Antwort zunächst nein. Ein Sprachmodell soll dort einschätzen, ob eine Stelle zum Profil des Nutzers passt. Die erste Quelle waren E-Mail-Benachrichtigungen von LinkedIn, und die nennen nur Titel, Arbeitgeber und Ort. Aus „Senior Consultant, Berlin“ lässt sich aber nicht ablesen, was jemand dort den ganzen Tag tut. Das Modell hat also Titel beurteilt und nicht Stellen.
+Bei klarflux, einer Software für die Jobsuche, war die Antwort zunächst nein. Ein Sprachmodell soll dort einschätzen, ob eine Stelle zum Profil des Nutzers passt. Die erste Quelle waren E-Mail-Benachrichtigungen von LinkedIn, und die nennen nur Titel, Arbeitgeber und Ort. Aus einer erfundenen Angabe wie „Projektleitung, Musterstadt“ lässt sich aber nicht ablesen, was jemand dort den ganzen Tag tut. Das Modell hat also Titel beurteilt und nicht Stellen.
 
 ## Vorgehen
 
-Wir haben deshalb nicht das Modell getauscht, sondern [die Quellen verglichen](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0023-first-full-text-source.md): Liefern sie den ganzen Text der Anzeige, und ist das automatische Lesen erlaubt?
+Wir haben deshalb nicht das Modell getauscht, sondern [die Quellen verglichen](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0023-first-full-text-source.md): Liefern sie den ganzen Text der Anzeige, und war das automatische Lesen nach ihren Regeln damals erlaubt?
 
 Es ist wie bei Zeugen eines Unfalls. Der eine hat nur den Knall gehört, der andere stand daneben. Den ersten länger zu befragen bringt wenig.
 
-Benachrichtigungen per E-Mail enthalten nur die Eckdaten, und die Seiten von Portalen wie LinkedIn liest klarflux nicht automatisch, weil deren Nutzungsbedingungen das verbieten. Mehr wissen die Arbeitgeber selbst. Manche Karriereseiten bieten ein Verzeichnis ihrer offenen Stellen an, das für Programme gedacht ist, und dort steht der ganze Text, oft in einem einheitlichen, maschinenlesbaren Format (schema.org). Auch mehrere Systeme, mit denen Firmen ihre Bewerbungen verwalten, haben dafür offene Schnittstellen.
+Benachrichtigungen per E-Mail enthalten nur die Eckdaten, und die Seiten von Portalen wie LinkedIn liest klarflux nicht automatisch. Bei unserer Prüfung im November schlossen deren Nutzungsbedingungen das aus. Mehr wissen die Arbeitgeber selbst, und dafür gibt es zwei Wege:
+
+- **Karriereseite:** Manche bieten eine Sitemap an, also eine Liste mit den Adressen ihrer offenen Stellen, die für Programme gedacht ist. Der ganze Text steht erst auf der Seite der einzelnen Stelle, manchmal zusätzlich in einem einheitlichen, maschinenlesbaren Format (JobPosting von schema.org).
+- **Offizielle Schnittstelle:** Mehrere Systeme, mit denen Firmen ihre Bewerbungen verwalten, geben den ganzen Text direkt an Programme heraus.
 
 Das passt zu einer Regel, die schon vorher feststand ([ADR-0019](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): Ein Portal gibt den Hinweis auf eine Stelle, maßgeblich ist das Original beim Arbeitgeber.
 
