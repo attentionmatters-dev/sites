@@ -34,7 +34,7 @@ experience:
   - "Heute entwickle und betreibe ich eigene KI-Anwendungen auf meiner Cloud-Plattform. In der Zusammenarbeit mit KI-Agenten verantworte ich die Architektur, die Spezifikation und die Qualität der Ergebnisse."
 ---
 
-{{< questions title="Fragen aus der Praxis" >}}
+{{< questions title="KI in der Praxis" >}}
 Wie entwickeln wir mit KI gute Software? Wie stellen wir sicher, dass sie zuverlässig funktioniert und sicher betrieben werden kann? Hier teile ich meine Erfahrungen und zeige, wie ich diese Fragen beantworte.
 {{< /questions >}}
 
