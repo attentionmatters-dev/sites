@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["Attention Matters"]
 tags: ["qualität", "lieferkette", "ci", "adr", "agentic-engineering"]
-sourceHash: "953d186a55d7a9b0"
+sourceHash: "53e678c391237a43"
 machineTranslated: true
 ---
 
@@ -30,7 +30,7 @@ An example from WuffChat, my chatbot for dog owners. Measure and threshold come 
 
 The last row is intentional. A goal without an automated check explicitly counts as a gap and so stays visible.
 
-Every project sets goals of its own. For the platform fruehlux, security comes first, for klarflux what counts is that nothing suitable gets lost. What they share is a basic set of checks, for example for known vulnerabilities in third-party software we include. A ready-made template for all projects would have been cleaner, but the rules still change too often for that.
+Every project sets goals of its own. For the platform fruehlux, security comes first, for klarflux what counts is that nothing suitable gets lost. In addition, the decision requires the same basic set of checks for all three, for example for known vulnerabilities in third-party software we include. It is not built in everywhere yet. A ready-made template for all projects would have been cleaner, but the rules still change too often for that.
 
 ## Result
 

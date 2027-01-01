@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "setup", "ci", "software-factory"]
-sourceHash: "2278faf095ec51e8"
+sourceHash: "6c85e1515b7d4c35"
 machineTranslated: true
 ---
 
@@ -34,6 +34,6 @@ Much of this comes from klarflux, my second project, where this way of working w
 
 Every new session now starts with the same rules. That does not yet tell it the state of the work. This has to be written down too, in the task or the roadmap, otherwise the explaining starts all over again.
 
-One gap showed right at the start. Locally the check is meant to start by itself before every commit, and in my cloud sessions from the smartphone that usually did not happen. That makes it all the more important that the check in CI is binding.
+One gap showed right at the start. Locally the check is meant to start by itself before every commit, but in cloud sessions that usually does not happen. That makes it all the more important that the check in CI is binding.
 
 **What I take away from this:** Working rules for AI agents belong in the repository under version control (docs as code) and not in the chat, and every handover includes the current state in writing. A rule that can be checked automatically becomes a check in CI, because an instruction alone can be overlooked.

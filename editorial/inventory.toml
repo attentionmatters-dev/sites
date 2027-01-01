@@ -112,7 +112,7 @@ question = "Wie arbeiten KI-Sessions dauerhaft nach denselben Regeln?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "e5bc798513e3"
+text = "8c5b9296d390"
 
 [journal."2026-12-04-architektenrolle"]
 date = "2026-12-04"
@@ -161,8 +161,9 @@ text = "606030663358"
 date = "2026-12-07"
 projects = ["klarflux"]
 sources = [
-  "klarflux#243",
-  "klarflux:docs/operations/postmortems/0002-must-have-check-effort-and-overview.md",
+  "klarflux#220",
+  "klarflux#222",
+  "klarflux:docs/product/principles.md",
 ]
 state = "reviewed"
 question = "Warum bauen KI-Agenten technische Schulden nicht von selbst ab?"
@@ -185,7 +186,7 @@ question = "Wie mache ich Qualität für KI-Agenten überprüfbar?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "9414c0dcf08e"
+text = "a03344a51812"
 
 [journal."2026-12-08-wuffchat-kurswechsel"]
 date = "2026-12-08"

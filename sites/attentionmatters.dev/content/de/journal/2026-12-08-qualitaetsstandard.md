@@ -28,7 +28,7 @@ Ein Beispiel aus WuffChat, meinem Chatbot für Hundehalter. Messgröße und Schw
 
 Die letzte Zeile ist Absicht. Ein Ziel ohne automatische Prüfung gilt ausdrücklich als Lücke und bleibt so sichtbar.
 
-Jedes Projekt setzt eigene Ziele. Bei der Plattform fruehlux steht Sicherheit an erster Stelle, bei klarflux zählt, dass nichts Passendes verloren geht. Gemeinsam ist ihnen ein Grundstock an Prüfungen, zum Beispiel auf bekannte Schwachstellen in fremder Software, die wir einbinden. Eine fertige Vorlage für alle Projekte wäre sauberer gewesen, aber dafür ändern sich die Regeln noch zu oft.
+Jedes Projekt setzt eigene Ziele. Bei der Plattform fruehlux steht Sicherheit an erster Stelle, bei klarflux zählt, dass nichts Passendes verloren geht. Für alle drei verlangt die Entscheidung außerdem denselben Grundstock an Prüfungen, zum Beispiel auf bekannte Schwachstellen in fremder Software, die wir einbinden. Eingebaut ist er noch nicht überall. Eine fertige Vorlage für alle Projekte wäre sauberer gewesen, aber dafür ändern sich die Regeln noch zu oft.
 
 ## Ergebnis
 

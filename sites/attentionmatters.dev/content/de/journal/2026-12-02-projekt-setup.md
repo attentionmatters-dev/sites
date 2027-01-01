@@ -32,6 +32,6 @@ Vieles davon stammt aus klarflux, meinem zweiten Projekt, in dem diese Arbeitswe
 
 Jede neue Session beginnt jetzt mit denselben Regeln. Den Stand der Arbeit kennt sie damit noch nicht. Der gehört ebenfalls aufgeschrieben, in die Aufgabe oder die Roadmap, sonst beginnt das Erklären doch wieder von vorn.
 
-Eine Lücke zeigte sich gleich am Anfang. Lokal soll die Prüfung vor jedem Commit von selbst starten, in meinen Cloud-Sessions vom Smartphone aus passierte das in der Regel nicht. Umso wichtiger ist, dass die Prüfung in der CI verbindlich ist.
+Eine Lücke zeigte sich gleich am Anfang. Lokal soll die Prüfung vor jedem Commit von selbst starten, in Cloud-Sessions passiert das in der Regel nicht. Umso wichtiger ist, dass die Prüfung in der CI verbindlich ist.
 
 **Was ich daraus mitnehme:** Arbeitsregeln für KI-Agenten gehören versioniert ins Repository (Docs as Code) und nicht in den Chat, und zu jeder Übergabe gehört der aktuelle Stand in schriftlicher Form. Eine Regel, die sich automatisch prüfen lässt, wird zu einem Check in der CI, weil eine Anweisung allein übersehen werden kann.
