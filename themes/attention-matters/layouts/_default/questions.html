@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- /* Questions from practice: rows as a table of contents, then one section per question. */ -}}
+{{- /* The questions page: rows as a table of contents, then one section per question. */ -}}
 <article class="questions-page">
   {{ partial "head.html" (dict "back" site.Home "title" .Title "indi" "doubting") }}
   {{ partial "question-rows.html" . }}

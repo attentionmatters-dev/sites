@@ -1,6 +1,6 @@
 ---
-title: "Fragen aus der Praxis"
-seoTitle: "Wann passt KI? Fragen aus der Praxis"
+title: "KI in der Praxis"
+seoTitle: "KI in der Praxis: Wann passt sie?"
 description: "Vom Kundenproblem zur betriebenen Software: wann KI passt, wie man Qualität misst, Sicherheit und Verantwortung regelt und Software im Unternehmen einführt."
 layout: "questions"
 area: "home"

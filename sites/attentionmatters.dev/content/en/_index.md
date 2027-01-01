@@ -32,11 +32,11 @@ experienceLabel: "What I bring"
 experience:
   - "I have won major international customers for software vendors, been responsible for worldwide SaaS rollouts and localised an American ERP platform for the German market. In the regulated financial sector I assessed the technological opportunities and risks in company acquisitions (M&A) and so prepared the decisions to buy."
   - "Today I develop and operate my own AI applications on my cloud platform. In working with AI agents I am responsible for the architecture, the specification and the quality of the results."
-sourceHash: "b46cdcf89406685f"
+sourceHash: "1ef26be01027284a"
 machineTranslated: true
 ---
 
-{{< questions title="Questions from practice" >}}
+{{< questions title="AI in practice" >}}
 How do we develop good software with AI? How do we make sure that it works reliably and can be operated securely? Here I share my experience and show how I answer these questions.
 {{< /questions >}}
 
