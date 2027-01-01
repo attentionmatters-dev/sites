@@ -1,13 +1,22 @@
 ---
 title: "Groundedness"
-description: "What is groundedness in AI answers? The measure of how far each statement in an answer is supported by a given source of knowledge."
+seoTitle: "What is groundedness in AI answers?"
+description: "Groundedness shows whether the statements in an AI answer are supported by a given source. How the check works and what it does not prove."
 match: ["Groundedness"]
-sourceHash: "7bc34511367f29cf"
+sourceHash: "2e0114349548dcb5"
 machineTranslated: true
 ---
 
-Groundedness measures whether the claims in an AI answer are anchored in a given source, such as a knowledge base. A review cites each recommendation and classifies it: supported, general, or in conflict with the source.
+Groundedness shows how far the statements in an AI answer are supported by a given source. This source can be a document or a knowledge base, that is, a curated collection of texts from which the AI is meant to answer.
 
-A food inspector does not just ask whether something has gone off, but where each ingredient comes from. An ingredient without proof of origin stands out, even if it looks fresh.
+One example is WuffChat, a chatbot for dog owners. For a dog that does not come when called outside, its knowledge base recommends a long line. The chatbot is meant to pass on this selected knowledge and not tips from the internet. That is why every recommendation and every explanation in its answer is compared individually with the knowledge base:
 
-Groundedness matters when a system is deliberately not meant to reproduce general internet knowledge, but rather a specific doctrine. It is best measured with an evaluator who knows the whole source, and with traps in which the internet recommends something different.
+- **Supported:** “Use a long line.” That is exactly what the source says.
+- **General:** “Practise recall with treats.” That is a common tip, but it is not in the source.
+- **Contradictory:** “Just let him run free until he comes back on his own.” That goes against the recommendation in the source.
+
+It is a bit like a food inspector asking for proof of origin for every ingredient. If it is missing, the ingredient stands out, even if it looks fresh.
+
+However, the check only shows where a statement comes from, not whether it is true. If the source contains an error, a wrong answer can still be well supported. Conversely, a general tip can be right even if it is not in the source.
+
+How we checked this with WuffChat is explained in the [post about the bait scenarios]({{< relref "/journal/2026-12-10-wuffchat-koeder" >}}).

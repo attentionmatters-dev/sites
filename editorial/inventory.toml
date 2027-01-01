@@ -309,10 +309,10 @@ projects = ["WuffChat"]
 sources = ["dogbot#58", "dogbot#60"]
 state = "reviewed"
 question = "Kann ich einer KI vertrauen, die eine andere KI bewertet?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "7549b7962aa5"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "f399de517cc1"
 
 [journal."2026-12-09-wuffchat-testset-und-prompt"]
 date = "2026-12-09"
@@ -792,10 +792,11 @@ sources = [
 ]
 state = "reviewed"
 question = "Was ist Groundedness bei KI-Antworten?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "c05b3a3ae00c"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "c085136b571a"
+note = "The application page has no passage on this, so the entry links the journal post."
 
 [glossary."human-in-the-loop"]
 sources = [
@@ -828,10 +829,11 @@ sources = [
 ]
 state = "reviewed"
 question = "Was ist LLM-as-a-Judge?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "613ad40640a2"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "adf245eeada5"
+note = "The application page has no passage on this, so the entry links the journal post."
 
 [glossary."mock"]
 sources = [
@@ -984,10 +986,11 @@ sources = [
 ]
 state = "reviewed"
 question = "Was ist Sycophancy bei Sprachmodellen?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "8336d8a2d5d3"
+recipe = 2
+reviewed = "2026-12-31"
+result = "rewritten"
+text = "74ab1d3adb6e"
+note = "The application page has no passage on this, so the entry links the journal post."
 
 [glossary."terraform"]
 sources = [

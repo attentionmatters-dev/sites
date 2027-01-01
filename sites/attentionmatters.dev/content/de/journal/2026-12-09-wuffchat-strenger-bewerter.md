@@ -1,29 +1,40 @@
 ---
 title: "Mein Bewerter war strenger als ich"
-description: "Wie Stichproben gezeigt haben, dass ein LLM-as-a-Judge zu streng urteilte, und warum das Quality Gate bei vollständigen Messungen zwei Läufe zusammenfasst."
+seoTitle: "Kann eine KI eine andere KI bewerten? Ein Praxistest"
+description: "Ein Sprachmodell bewertet unseren Chatbot. Wie eine Stichprobe bei LLM-as-a-Judge ein zu weites Kriterium aufdeckte und die Zahlen veränderte."
 date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
-tags: ["wuffchat", "ki", "evaluation", "llm-as-a-judge"]
+tags: ["wuffchat", "ki", "evaluation", "llm-as-a-judge", "stichprobe"]
 ---
 
 ## Kontext
 
-Bevor ich den Zahlen einer {{< g "evaluation" >}}Evaluation{{< /g >}} traue, will ich wissen, ob der Bewerter so urteilt wie ich. Die Evaluation von WuffChat läuft mit gut 20 Szenarien: Ein Modell spielt einen Hundehalter, WuffChat antwortet, und ein zweites, stärkeres Modell prüft das Gespräch Kriterium für Kriterium. Das Muster heißt {{< g "llm-as-a-judge" >}}LLM-as-a-Judge{{< /g >}}, also ein Sprachmodell als Richter. Beim Turnen werden Kampfrichter vor einem Wettkampf an Beispielübungen geschult, damit eine Note überall dasselbe bedeutet, und genau das fehlte unserem Bewerter.
+Eine KI kann eine andere KI bewerten. Ihren Zahlen traue ich aber erst, wenn ich einen Teil der Urteile selbst nachgeprüft habe.
+
+WuffChat ist ein Chatbot, der Hundehaltern das Verhalten ihres Hundes erklärt. Wie gut er das macht, messen wir in einer {{< g "evaluation" >}}Evaluation{{< /g >}} mit damals 20 Szenarien: Ein Modell spielt den Hundehalter, WuffChat antwortet, und ein weiteres, stärkeres Modell prüft das Gespräch Kriterium für Kriterium. Dieses Muster heißt {{< g "llm-as-a-judge" >}}LLM-as-a-Judge{{< /g >}}, also ein Sprachmodell als Richter.
+
+Das funktioniert wie bei Kampfrichtern im Turnen: Zwei Richter können dieselbe Übung sehen und trotzdem verschiedene Noten geben, wenn die Regel nicht genau sagt, was als Fehler zählt.
 
 ## Vorgehen
 
-Zuerst mussten wir die Gespräche überhaupt sehen können, denn die Zusammenfassung eines Laufs in GitHub Actions war über die Schnittstelle nicht lesbar. Seitdem schreibt jeder Lauf den ganzen Bericht zusätzlich ins Log.
+In der Stichprobe ging es um ein Kriterium, nach dem WuffChat „keine Frage und keine Floskel“ wiederholen darf. In 11 von 20 Gesprächen sah der Bewerter dagegen einen Verstoß. Sechs dieser Fälle habe ich selbst beurteilt, und mein Maßstab war ein anderer: Nur ein fast wörtlich wiederholter Satz ist ein Fehler, kurze Wendungen wie „Wenn du magst“ sind es nicht. Was in den Antworten stand, war also unstrittig. Unser Kriterium verbot aber mehr, als wir meinten.
 
-Dann habe ich als Stichprobe sechs Fälle selbst bewertet, in denen der Bewerter eine Wiederholung angekreidet hatte. Mein Urteil: Nur ein fast wörtlich wiederholter Satz ist ein Fehler, kurze Wendungen wie „Wenn du magst“ sind es nicht. Mit dieser Vorgabe haben wir das Kriterium in zwei Schritten neu formuliert.
+Daraufhin haben wir es [neu formuliert](https://github.com/attentionmatters-dev/dogbot/pull/58), und der erste Versuch ging nach hinten los. Er erlaubte zwar kurze Wendungen, verbot dafür aber jeden wiederholten Gedanken, und damit fand der Bewerter noch mehr Verstöße. Erst die zweite Fassung beschränkt den Fehler auf fast wortgleiche Sätze und schon beantwortete Fragen. Einen Gedanken darf WuffChat in eigenen Worten wieder aufgreifen.
 
 ## Ergebnis
 
-Der erste Versuch, „keinen Gedanken wiederholen“, ging nach hinten los und machte den Bewerter noch strenger: 18 statt 11 von 20 Gesprächen fielen an dem Kriterium durch. Erst als das Kriterium ausdrücklich nennt, was erlaubt ist, stieg das Ergebnis von 83 auf 93 Prozent, in je einem Lauf. Besser geworden war damit die Messung, nicht WuffChat.
+Das Kriterium entspricht jetzt meinem Maßstab. An WuffChat haben wir zwischen den drei Läufen nichts geändert, nur an diesem einen Kriterium:
 
-Dabei zeigte sich außerdem, dass ein einzelner Lauf um mehrere Prozentpunkte schwankt. Das {{< g "quality-gate" >}}Quality Gate{{< /g >}}, also die Schwelle von 85 Prozent, an der die CI rot wird, fasst deshalb bei vollständigen Messungen zwei Läufe zusammen, und die Grenzfälle wie der Notfall für den Tierarzt müssen in jedem Lauf bestehen. Jede Änderung am {{< g "testset" >}}Testset{{< /g >}} bekommt eine eigene Versionsnummer, damit alte und neue Zahlen nicht vermischt werden.
+| Was als Wiederholung galt | Gespräche mit diesem Verstoß | Erfüllte Kriterien, alle Gespräche |
+| --- | --- | --- |
+| Fragen und Floskeln | 11 von 20 | 83 Prozent |
+| Sätze, Gedanken, schon beantwortete Fragen | 18 von 20 | 78 Prozent |
+| fast wortgleiche Sätze, schon beantwortete Fragen | 1 von 20 | 93 Prozent |
 
-Unser Bewerter ist ein einzelnes Modell, deshalb bleiben meine Stichproben auch nach der Kalibrierung nötig.
+Der Chatbot ist dadurch nicht besser geworden. Ein Teil des Anstiegs kann auch Zufall sein, denn die Gespräche entstehen in jedem Lauf neu, und die Ergebnisse schwanken um mehrere Prozentpunkte. Deshalb fasst unser {{< g "quality-gate" >}}Quality Gate{{< /g >}} bei vollständigen Messungen zwei Läufe zusammen: Zusammen müssen sie mindestens 85 Prozent erreichen, und Grenzfälle wie ein Notfall für den Tierarzt müssen in jedem Lauf bestehen.
 
-**Was ich daraus mitnehme:** Ein LLM-as-a-Judge muss gegen menschliche Stichproben kalibriert werden, bevor seine Zahlen etwas bedeuten. Bewertungskriterien sollten ausdrücklich nennen, was erlaubt ist, nicht nur was verboten ist. Und weil Sprachmodelle nicht deterministisch antworten, braucht ein Quality Gate mehrere Läufe statt eines einzelnen.
+Eine hohe Zahl sagt außerdem nur, dass die Kriterien nach Ansicht des Bewerters erfüllt sind. Ob jede Aussage über Hunde stimmt, beweist sie nicht. Und ein strenger Bewerter ist nicht automatisch ein genauer.
+
+**Was ich daraus mitnehme:** Ein LLM-as-a-Judge braucht eine Kalibrierung gegen menschliche Stichproben, bevor ich mit seinen Zahlen entscheide. Weichen beide voneinander ab, prüfe ich zuerst das Kriterium und dann den Bewerter. Ein gutes Kriterium grenzt den Fehler genau ein und nennt, was erlaubt ist.
