@@ -1,13 +1,22 @@
 ---
 title: "Post-Mortem"
-description: "What is a post-mortem? A review after an incident that clarifies, without looking for blame, why the process allowed the error."
+seoTitle: "What is a post-mortem? Learning from incidents"
+description: "A post-mortem works through an incident: timeline, causes and measures, without asking who is to blame. What belongs in it and when it has an effect."
 match: ["Post-Mortem", "Postmortem"]
-sourceHash: "00bd471264dd3edf"
+sourceHash: "0d8ee3f88accd8de"
 machineTranslated: true
 ---
 
-A post-mortem reviews an incident after the fact: what happened, how it was noticed, what the cause was, and what will change? In the “blameless” form, it does not ask who is to blame, but why the system allowed the error.
+A post-mortem is the written review of an incident, for example an outage. It clarifies what happened, why it could happen and what changes as a result. If it deliberately does not ask who is to blame, it is called a blameless post-mortem.
 
-Aviation has been doing this for decades. After an incident, the pilot is not put on trial; instead, it is clarified which checklist, which instrument, or which coordination failed. That is why pilots also report small errors.
+Aviation has worked this way for a long time. After an incident, people do not first ask who is to blame, but which display, which checklist or which arrangement failed. People who do not have to fear blame are more likely to report mistakes, including small ones.
 
-The result of a post-mortem is concrete measures, for example automation at a point where a person had to copy a value under time pressure.
+Three parts belong together:
+
+- **Timeline:** What happened when, and how was it noticed?
+- **Causes:** What triggered the error, and why did the process not prevent it? Usually, several things come together.
+- **Measures:** What will be changed so that it is unlikely to happen again, and how can you tell that it works? For example, the pipeline takes over a value that someone previously had to copy.
+
+Often, not everything can be established for certain. Then that belongs in it, too, and an assumption is marked as an assumption. And a post-mortem that leads to no measure, or whose measures are left undone, is only a report.
+
+The post [Eight seconds too early](/en/journal/2026-12-12-neuaufbau-und-schluessel/) shows how an outage led to concrete changes.

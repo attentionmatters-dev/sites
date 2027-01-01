@@ -1,13 +1,16 @@
 ---
 title: "Totmannschalter"
-description: "Was ist ein Totmannschalter im Monitoring? Ein regelmäßiges Signal, dessen Ausbleiben Alarm auslöst, wenn die Überwachung selbst ausfällt."
+seoTitle: "Was ist ein Totmannschalter im Monitoring?"
+description: "Ein Totmannschalter (Dead Man’s Switch) schlägt Alarm, wenn ein Lebenszeichen ausbleibt. So fällt auf, wenn die Überwachung selbst nicht mehr läuft."
 match: ["Totmannschalter"]
 ---
 
-Ein Totmannschalter löst Alarm aus, wenn ein regelmäßiges Lebenszeichen ausbleibt. Im Monitoring schickt die Überwachung alle paar Minuten ein Signal an einen externen Dienst. Kommt es nicht, meldet der Dienst den Ausfall.
+Ein Totmannschalter im Monitoring, auf Englisch Dead Man’s Switch, schlägt Alarm, wenn ein regelmäßiges Lebenszeichen ausbleibt. Die Überwachung schickt dieses Zeichen, auch Heartbeat genannt, alle paar Minuten an einen unabhängigen Dienst. Kommt es nicht mehr, schlägt dieser Dienst Alarm.
 
-Der Begriff stammt von der Lokomotive. Der Lokführer muss in kurzen Abständen ein Pedal oder einen Knopf betätigen. Bleibt die Bestätigung aus, bremst der Zug von selbst, weil der Lokführer offenbar nicht mehr handeln kann.
+Der Name kommt von der Lokomotive. Dort bestätigt der Lokführer in kurzen Abständen, dass er noch da ist. Tut er es nicht, bremst der Zug.
 
-Das löst ein Grundproblem jeder Überwachung: Fällt sie selbst aus, schweigt sie, und Schweigen sieht aus wie ein gesundes System. Der Totmannschalter dreht die Logik um und wertet das Schweigen als Alarm.
+Das löst ein Grundproblem der Überwachung: Fällt sie aus, schweigt sie, und Schweigen sieht genauso aus wie ein System ohne Störung. Der Totmannschalter dreht das um und behandelt die Stille als Alarm.
 
-Wichtig ist, dass das Signal aus der Überwachung selbst kommt. Meldet sich nur der Server, kann die Überwachung darauf trotzdem stehen.
+Dafür müssen zwei Dinge stimmen. Der Dienst muss unabhängig von der Überwachung laufen, sonst können beide zusammen ausfallen. Und das Zeichen muss aus der Überwachung selbst kommen. Meldet sich nur der Server, auf dem sie läuft, kann sie trotzdem stillstehen.
+
+Das Lebenszeichen sagt nur, dass die Überwachung arbeitet. Ob die Anwendungen funktionieren, muss sie selbst prüfen. Wie wir es eingerichtet haben, steht im Beitrag [Wer überwacht die Überwachung?](/de/journal/2026-12-20-wer-ueberwacht-die-ueberwachung/)

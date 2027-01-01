@@ -573,19 +573,13 @@ text = "0cb889bdeff2"
 date = "2026-12-20"
 publish_date = "2026-12-22T00:00:00+01:00"
 projects = ["fruehlux"]
-sources = [
-  "fruehlux#133",
-  "fruehlux#138",
-  "fruehlux#142",
-  "fruehlux#153",
-  "fruehlux#156",
-]
+sources = ["fruehlux:monitoring/grafana/provisioning/alerting/policies.yaml"]
 state = "reviewed"
 question = "Wie merke ich, dass mein Monitoring selbst ausgefallen ist?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "88cc08538f52"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "609c1e8cd2e0"
 
 [journal."2026-12-21-architekt-agent"]
 date = "2026-12-21"
@@ -611,23 +605,13 @@ text = "cafd0b056585"
 date = "2026-12-21"
 publish_date = "2026-12-24T00:00:00+01:00"
 projects = ["Attention Matters"]
-sources = [
-  "fruehlux#124",
-  "fruehlux#159",
-  "fruehlux#161",
-  "dogbot#91",
-  "dogbot#98",
-  "klarflux#326",
-  "klarflux#339",
-  "sites#42",
-  "sites#46",
-]
+sources = ["fruehlux#159"]
 state = "reviewed"
 question = "Welche wenigen Kennzahlen zeigen, ob eine Anwendung gut läuft?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "7ab3f47114be"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "7e29e925ab29"
 
 [journal."2026-12-21-wuffchat-ki-hinweis"]
 date = "2026-12-21"
@@ -825,15 +809,16 @@ text = "03ca48a0c9c7"
 
 [glossary."post-mortem"]
 sources = [
-  "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
-  "klarflux:docs/operations/postmortems/0001-local-checks-not-running.md",
+  "fruehlux:tools/check_sops_recipients.py",
+  "halokline:docs/operations/postmortems/template.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Post-Mortem?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "d110895e2c3b"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "ba6dc255724d"
 
 [glossary."precision-und-recall"]
 sources = [
@@ -896,15 +881,15 @@ text = "bd90b089756c"
 
 [glossary."runbook"]
 sources = [
-  "fruehlux:docs/runbooks/gitops.md",
-  "klarflux:docs/operations/runbook.md",
+  "fruehlux:docs/roadmap.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Runbook?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "b5487bddd6a7"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "80a7b55e4589"
 
 [glossary."shadow-mode"]
 sources = [
@@ -993,12 +978,11 @@ result = "rewritten"
 text = "3af118c37add"
 
 [glossary."totmannschalter"]
-sources = [
-  "fruehlux:docs/architecture.md",
-]
+sources = ["fruehlux:monitoring/grafana/provisioning/alerting/policies.yaml"]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Totmannschalter im Monitoring?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "020984ee7d9a"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "a40ce7aa7631"

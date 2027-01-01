@@ -1,34 +1,40 @@
 ---
 title: "Which metrics belong on a project page?"
-description: "How we separated public and internal metrics: outcome KPIs such as availability, Lead Time for Changes with DORA levels, and answer quality on the website; everything else stays in internal monitoring."
+seoTitle: "Software KPIs: a few metrics that tell you something"
+description: "Out of dozens of readings, choose the few that show whether an application runs well: which decision depends on them, and for which period?"
 date: 2026-12-21
 publishDate: 2026-12-24T00:00:00+01:00
 draft: false
 textLang: "de"
 projects: ["Attention Matters"]
 tags: ["kpi", "outcome", "dora", "lead-time", "verfuegbarkeit", "monitoring", "evaluation"]
-sourceHash: "78b5622859b3ac4b"
+sourceHash: "571739049325e1c0"
 machineTranslated: true
 ---
 
 ## Context
 
-Since monitoring has been running, there are dozens of metrics for each project: memory, response times, deployments, error rates, costs. The question was which of them belong on the project pages. If you show all of them, nobody can make sense of them any more, and if you show the wrong ones, they describe technology rather than impact.
+Since the monitoring has been running, there have been dozens of readings for my projects: memory, response times, error rates, deliveries. Only a few of them were to go on the project pages of this website, as KPIs, that is, metrics by which you measure success. If you show all of them, nobody gets anything out of them any more.
 
-Cars have solved the same problem for decades. On the dashboard you see speed, fuel level and a warning light; that is all you need for driving. The hundreds of values from the control unit are read out by the garage with its diagnostic tool.
+A car solves the same problem. The dashboard shows speed, fuel level and a few warning lights. The many other values from the control unit are read by the garage.
 
 ## Approach
 
-For each project, I decided what belongs on the dashboard. The rule for this was: a few outcome KPIs, that is, numbers that show what reaches the user, each with a target or comparison value.
+A number only goes up front if it says something about what reaches the user and if it can trigger a decision. It always comes with the period it covers and something to compare it with.
 
-For fruehlux, these are availability over 30 days and Lead Time for Changes, that is, the time from a change in the code until it goes live. We classify this number according to the stages of the DORA report, an annual study of software team performance. For WuffChat, it is the answer quality from the weekly {{< g "evaluation" >}}evaluation{{< /g >}}, plus three checks: Balu stays in character, gives no risky advice, and the AI notice is visible. Deployment frequency, error rate, recovery time, utilisation and costs stay in the garage, that is, in internal monitoring.
+For fruehlux, my cloud platform, there are two:
 
-It was also important to us how the numbers get onto the website. A workflow reads a fixed list of values from monitoring once a day and writes them to the website repository as a file via pull request. The site is then static; there is no script and no connection from the website into monitoring. So when someone visits the site, they see numbers, not an interface.
+- **Availability:** the share of checks in the last 30 days in which the sites answered. Measuring only began on 20 December. The target is 99 per cent. If the value is below that, we need to find out what is disturbing operation.
+- **Time to live** (lead time for changes): how long it takes on average until a change that has been checked and accepted is delivered. For comparison, there are the levels from the DORA report, an annual study on the performance of software teams. If the number grows noticeably, delivery is the first place to look.
+
+For WuffChat, it is the quality of the answers: the share of criteria met in a weekly {{< g "evaluation" >}}evaluation{{< /g >}}. The target is 85 per cent, and below that there is to be an alert. Then there are checks with a yes or no, for example that the chatbot gives no risky advice.
+
+[Everything else stays in the garage](https://github.com/attentionmatters-dev/fruehlux/pull/159), for example utilisation and error rates. These values are not unimportant, but they help with finding a cause and not with judging from the outside.
 
 ## Result
 
-Each project page now has the *Performance* and *Architecture* tabs. Under *Performance* are status, metrics and quality goals; under *Architecture* are the building blocks, the most important decisions and security measures, each linked to {{< g "adr" >}}ADRs{{< /g >}} or documents. For halokline, the content is still to come. For fruehlux, the first run against the real history came out at an average of around 79 minutes from change to live: according to DORA, that is the Elite level.
+The project pages now have a *Performance* section where these numbers are to appear as soon as they have been measured. A first analysis for fruehlux showed an average of around 79 minutes until a change was delivered, calculated over 30 days. According to the DORA report 2024, that is the highest level for this one metric, for which less than a day is enough.
 
-Our numbers arrive once a day. That is enough for a project page, because anyone reading it wants to see the trend, not the last second.
+You should not read too much into it. Here, one person works with AI on small applications, and that can only be compared with a software team to a limited extent. Also, the measurement only starts once a change has been accepted, and it ends when the delivery has been approved. The time before that and the last few minutes until the new version answers are missing. And the numbers are updated only once a day, which is enough for a trend.
 
-**What I take from this:** Public metrics are outcome KPIs with a target and benchmark, such as DORA levels, and not everything that monitoring provides. A daily static export with an allowlist of values shows them without making monitoring reachable from the outside.
+**What I take away from this:** A public metric needs a decision that depends on it, a reference period and a value to compare it with. Outcome KPIs such as availability, lead time for changes or answer quality belong up front, technical metrics belong in the monitoring. And next to a benchmark belongs a note on what the comparison is good for and what it is not.

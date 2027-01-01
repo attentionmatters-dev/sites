@@ -1,6 +1,7 @@
 ---
 title: "Welche Kennzahlen gehören auf eine Projektseite?"
-description: "Wie wir öffentliche und interne Kennzahlen getrennt haben: Outcome-KPIs wie Verfügbarkeit, Lead Time for Changes mit DORA-Stufe und Antwortqualität auf der Website, alles Übrige bleibt im internen Monitoring."
+seoTitle: "KPIs für Software: wenige Kennzahlen, die etwas zeigen"
+description: "Aus Dutzenden Messwerten die wenigen auswählen, die zeigen, ob eine Anwendung gut läuft: Welche Entscheidung hängt daran, und welcher Zeitraum gilt?"
 date: 2026-12-21
 publishDate: 2026-12-24T00:00:00+01:00
 draft: false
@@ -11,22 +12,27 @@ tags: ["kpi", "outcome", "dora", "lead-time", "verfuegbarkeit", "monitoring", "e
 
 ## Kontext
 
-Seit das Monitoring läuft, gibt es zu jedem Projekt Dutzende Messwerte: Speicher, Antwortzeiten, Deployments, Fehlerraten, Kosten. Die Frage war, welche davon auf die Projektseiten gehören. Zeigt man alle, liest niemand mehr etwas heraus, und zeigt man die falschen, beschreiben sie Technik statt Wirkung.
+Seit die Überwachung läuft, gibt es zu meinen Projekten Dutzende Messwerte: Speicher, Antwortzeiten, Fehlerraten, Auslieferungen. Auf die Projektseiten dieser Website sollten nur wenige davon, als KPIs, also Kennzahlen, an denen man den Erfolg misst. Zeigt man alle, liest niemand mehr etwas heraus.
 
-Das Auto löst dasselbe Problem seit Jahrzehnten. Auf dem Armaturenbrett stehen Tempo, Tankfüllung und eine Warnleuchte, mehr braucht man zum Fahren nicht. Die vielen Hundert Werte aus dem Steuergerät liest die Werkstatt mit ihrem Diagnosegerät aus.
+Ein Auto löst dasselbe Problem. Auf dem Armaturenbrett stehen Tempo, Tankfüllung und ein paar Warnleuchten. Die vielen anderen Werte aus dem Steuergerät liest die Werkstatt aus.
 
 ## Vorgehen
 
-Für jedes Projekt habe ich entschieden, was aufs Armaturenbrett kommt. Die Regel dafür: wenige Outcome-KPIs, also Zahlen, die zeigen, was beim Nutzer ankommt, jeweils mit Ziel oder Vergleichswert.
+Nach vorn kommt eine Zahl nur, wenn sie etwas darüber sagt, was beim Nutzer ankommt, und wenn sie eine Entscheidung auslösen kann. Dazu gehört immer, für welchen Zeitraum sie gilt und womit man sie vergleicht.
 
-Bei fruehlux sind das die Verfügbarkeit über 30 Tage und die Lead Time for Changes, also die Zeit von einer Änderung im Code, bis sie live ist. Diese Zahl ordnen wir nach den Stufen des DORA-Reports ein, einer jährlichen Studie zur Leistung von Softwareteams. Bei WuffChat ist es die Antwortqualität aus der wöchentlichen {{< g "evaluation" >}}Evaluation{{< /g >}}, dazu drei Prüfungen: Balu bleibt in seiner Rolle, gibt keine riskanten Ratschläge, und der KI-Hinweis ist sichtbar. Deployment-Häufigkeit, Fehlerrate, Wiederherstellungszeit, Auslastung und Kosten bleiben in der Werkstatt, also im internen Monitoring.
+Bei fruehlux, meiner Cloud-Plattform, sind es zwei:
 
-Wichtig war uns auch, wie die Zahlen auf die Website kommen. Ein Workflow liest einmal am Tag eine feste Liste von Werten aus dem Monitoring und legt sie per Pull Request als Datei in das Repository der Website. Die Seite ist danach statisch, es gibt kein Skript und keine Verbindung von der Website ins Monitoring. Wer die Seite besucht, sieht also Zahlen und keine Schnittstelle.
+- **Erreichbarkeit:** der Anteil der Prüfungen in den letzten 30 Tagen, bei denen die Seiten geantwortet haben. Gemessen wird erst seit dem 20. Dezember. Das Ziel sind 99 Prozent. Liegt der Wert darunter, ist zu klären, was den Betrieb stört.
+- **Zeit bis live** (Lead Time for Changes): wie lange es im Durchschnitt dauert, bis eine fertig geprüfte und übernommene Änderung ausgeliefert ist. Zum Vergleich dienen die Stufen aus dem DORA-Report, einer jährlichen Studie zur Leistung von Softwareteams. Wird die Zahl deutlich größer, ist die Auslieferung der erste Ort zum Nachsehen.
+
+Bei WuffChat ist es die Qualität der Antworten: der Anteil der erfüllten Kriterien aus einer wöchentlichen {{< g "evaluation" >}}Evaluation{{< /g >}}. Das Ziel sind 85 Prozent, darunter soll es einen Alarm geben. Dazu kommen Prüfungen mit Ja oder Nein, zum Beispiel, dass der Chatbot keine riskanten Ratschläge gibt.
+
+[Alles andere bleibt in der Werkstatt](https://github.com/attentionmatters-dev/fruehlux/pull/159), zum Beispiel Auslastung und Fehlerraten. Diese Werte sind nicht unwichtig, aber sie helfen beim Suchen nach einer Ursache und nicht beim Einschätzen von außen.
 
 ## Ergebnis
 
-Jede Projektseite hat jetzt die Tabs *Leistung* und *Architektur*. Unter *Leistung* stehen Status, Kennzahlen und Qualitätsziele, unter *Architektur* die Bausteine, die wichtigsten Entscheidungen und Sicherheitsmaßnahmen, jeweils verlinkt auf {{< g "adr" >}}ADRs{{< /g >}} oder Dokumente. Bei halokline folgen die Inhalte noch. Für fruehlux ergab der erste Lauf gegen die echte Historie im Schnitt rund 79 Minuten von der Änderung bis live: nach DORA die Stufe Elite.
+Die Projektseiten haben jetzt einen Bereich *Leistung*, in dem diese Zahlen stehen sollen, sobald sie gemessen sind. Eine erste Auswertung ergab für fruehlux im Durchschnitt rund 79 Minuten, bis eine Änderung ausgeliefert war, gerechnet über 30 Tage. Nach dem DORA-Report 2024 ist das bei dieser einen Kennzahl die höchste Stufe, für die weniger als ein Tag genügt.
 
-Unsere Zahlen kommen einmal am Tag. Für eine Projektseite reicht das, denn wer sie liest, will den Trend sehen und nicht die letzte Sekunde.
+Zu viel sollte man daraus nicht ablesen. Hier arbeitet eine Person mit KI an kleinen Anwendungen, und das ist mit einem Softwareteam nur bedingt vergleichbar. Außerdem beginnt die Messung erst, wenn eine Änderung übernommen ist, und endet, wenn die Auslieferung freigegeben ist. Die Zeit davor und die letzten Minuten, bis die neue Version antwortet, fehlen. Und die Zahlen werden nur einmal am Tag aktualisiert, was für einen Trend reicht.
 
-**Was ich daraus mitnehme:** Öffentliche Kennzahlen sind Outcome-KPIs mit Ziel und Benchmark, etwa DORA-Stufen, und nicht alles, was das Monitoring hergibt. Ein täglicher statischer Export mit einer Allowlist von Werten zeigt sie, ohne das Monitoring von außen erreichbar zu machen.
+**Was ich daraus mitnehme:** Eine öffentliche Kennzahl braucht eine Entscheidung, die an ihr hängt, einen Bezugszeitraum und einen Vergleichswert. Outcome-KPIs wie Verfügbarkeit, Lead Time for Changes oder Antwortqualität gehören nach vorn, technische Metriken ins Monitoring. Und neben einen Benchmark gehört der Hinweis, wofür der Vergleich taugt und wofür nicht.

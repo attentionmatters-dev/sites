@@ -1,13 +1,23 @@
 ---
 title: "Runbook"
-description: "What is a runbook? A step-by-step guide to what to do for a specific alert or incident."
+seoTitle: "What is a runbook? Definition and structure"
+description: "When an alert comes in, a runbook says step by step what to do: signs, check, action, and a look at whether it helped."
 match: ["Runbook", "Runbooks"]
-sourceHash: "359f4c05c6d40ca9"
+sourceHash: "9f16ddd59a13fd19"
 machineTranslated: true
 ---
 
-A runbook describes what to do for a specific alert: how to check the situation, which causes are common, and which steps will restore the system. It is written for the moment when someone has to act under pressure, perhaps at night.
+A runbook is a set of instructions for a specific alert or a specific task in operations. It is written for the moment when someone has to act under pressure and has no time to get into the subject first.
 
-In an aircraft, the emergency checklist is there for this purpose. If an engine fails, no one improvises; they work through the list, written in calm conditions and practised in the simulator.
+On an aircraft, the emergency checklist is at hand for this. When something goes wrong, nobody improvises, they work through what was written and practised calmly beforehand.
 
-A runbook is only as good as its last drill. That is why stable operations include an emergency exercise, in which someone deliberately triggers an error and resolves it using the runbook.
+A good entry leads through four steps:
+
+- **Signs:** What can you see? For example: a website does not answer.
+- **Check:** What is the reason? If the other sites still answer, probably only this one application is affected.
+- **Action:** What helps? If the application was changed shortly before, for example undoing that change.
+- **Follow-up:** Did it help? The site answers again, and the alert has cleared by itself. If not, the runbook says what to do next or whom to call in.
+
+Any change to the system can make a runbook outdated. The best way to find out whether it is still right is an announced exercise in which someone triggers a fault in a controlled way and fixes it by following the runbook. And it only covers what someone has thought of.
+
+Which criteria belong to stable operation besides runbooks is described in the post [When is a platform stable?](/en/journal/2026-12-12-wann-ist-eine-plattform-stabil/)
