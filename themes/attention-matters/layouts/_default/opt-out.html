@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- /* Settings of the page counter. static/js/count.js fills the status and shows the button;
+       without JavaScript the first text stays, because then nothing is counted.
+       No attribute data-on…: Hugo takes it for an event handler and adds quotes. */ -}}
+<article>
+  {{ partial "head.html" (dict "back" site.Home "title" .Title) }}
+  <div class="card opt-out" data-counting
+    data-counted="{{ T "countingOn" }}" data-stopped="{{ T "countingOff" }}"
+    data-signal="{{ T "countingSignal" }}" data-failed="{{ T "countingFailed" }}"
+    data-turn-off="{{ T "countingTurnOff" }}" data-turn-on="{{ T "countingTurnOn" }}">
+    <p role="status">{{ T "countingNoScript" }}</p>
+    <button class="cta" type="button" hidden></button>
+  </div>
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}

@@ -247,3 +247,8 @@ footer a:hover { text-decoration: underline; }
   .indi { filter: drop-shadow(0 0 1px var(--am-mist)) drop-shadow(0 0 1px var(--am-mist)); }
 }
 @media (prefers-reduced-motion: reduce) { .questions summary .chev, .rest [aria-hidden] { transition: none; } }
+
+/* Settings of the page counter */
+.opt-out { max-width: 44rem; margin-bottom: var(--space-8); }
+.opt-out [role="status"] { font-size: 1.25rem; font-weight: 600; }
+.opt-out [hidden] { display: none; }
