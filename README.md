@@ -1,5 +1,7 @@
 # sites
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/attentionmatters-dev/sites/badge)](https://scorecard.dev/viewer/?uri=github.com/attentionmatters-dev/sites)
+
 Landing pages of the Attention Matters brand family, built with [Hugo](https://gohugo.io/) and served from one small container image on [fruehlux](https://github.com/attentionmatters-dev/fruehlux) (ADR-0020 there).
 
 | Address | Source | State |

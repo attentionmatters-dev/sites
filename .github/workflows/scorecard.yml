@@ -1,0 +1,37 @@
+name: Scorecard
+
+# Rates the security practices of this repository once a week with the OpenSSF
+# Scorecard and publishes the result, which the badge in the README shows.
+# Publishing requires that the job has no "run" steps and that the workflow sets
+# no environment variables or write permissions at the top level.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/scorecard.yml
+      - SECURITY.md
+  schedule:
+    - cron: "52 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    name: Rate the repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # signs the published result
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.json
+          results_format: json
+          publish_results: true
+          fail_on_publish_error: true # otherwise the badge goes stale unnoticed
