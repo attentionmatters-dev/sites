@@ -1,6 +1,7 @@
 ---
 title: "Ein Qualitätsstandard für alle Projekte"
-description: "Wie ADR-0016 Qualitätsziele, Supply Chain Security und Grenzen gegen Code-Erosion als gemeinsame Basis in alle Repositories brachte."
+seoTitle: "Qualitätsziele, die man bei KI-Agenten prüfen kann"
+description: "„Gute Qualität“ kann ein KI-Agent nicht treffen und niemand prüfen. Wie aus einem Ziel ein Szenario, eine Messgröße und ein Schwellenwert werden."
 date: 2026-12-08
 draft: false
 textLang: "de"
@@ -10,18 +11,29 @@ tags: ["qualität", "lieferkette", "ci", "adr", "agentic-engineering"]
 
 ## Kontext
 
-Ein Agent kann kein Ziel treffen, das nirgends steht. Bei fruehlux, WuffChat und klarflux setze ich Ziel und Rahmen, Claude schreibt den Code, und die CI ist die verbindliche Kontrolle. Das trägt aber nur so weit wie der Rahmen. Beim Bauen gibt es dafür die Bauordnung: Sie schreibt nicht vor, wie ein Haus aussieht, aber was es tragen muss und wie das geprüft wird. Ein Review der drei Repositories Anfang Dezember zeigte einen recht ausgereiften Prozess mit vier Lücken: Qualitätsziele wie Performance standen nirgends, Abhängigkeiten wurden nicht überall auf Schwachstellen geprüft und fremde GitHub Actions hingen an umbiegbaren Versionsbezeichnungen, Warnsignale für wuchernden Code waren nur Anweisung statt Prüfung, und Regeln für kleine, günstige Agenten-Sessions galten nur in klarflux.
+Ein Agent kann kein Ziel treffen, das nirgends steht. In meinen Projekten fruehlux, WuffChat und klarflux schreibt Claude den Code, und automatische Prüfungen kontrollieren jede Änderung. Ein Blick auf alle drei zeigte aber: Welche Eigenschaften am wichtigsten sind, stand in keinem der drei Projekte, und woran man sie erkennt, nur vereinzelt.
 
 ## Vorgehen
 
-In ADR-0016 haben wir drei Wege verglichen: Jedes Projekt schließt seine Lücken selbst, ein Template-Repository als Software Factory oder eine gemeinsame Basis in fruehlux. Ein Template wäre sauberer gewesen, aber dafür ändern sich die Konventionen noch zu oft, also wurde es die gemeinsame Basis.
+Ein Qualitätsziel braucht eine Messgröße und eine Stelle, an der sie geprüft wird. Beim Bauen heißt es auch nicht „die Treppe soll sicher sein“. Die Bauordnung nennt eine Last, die sie tragen muss, und jemand prüft das nach. So haben wir die Qualitätsziele aufgeschrieben ([ADR-0016](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0016-quality-baseline-across-projects.md)). Jedes besteht aus vier Teilen: einer Situation, einer Messgröße, einem Schwellenwert und der Stelle, an der geprüft wird.
 
-Jedes Projekt schreibt drei bis fünf priorisierte Qualitätsziele, jedes mit Szenario, Messgröße, Schwellenwert und Prüfstelle. Ein Ziel ohne automatische Prüfung gilt ausdrücklich als Lücke. Die Ziele unterscheiden sich bewusst: bei der Plattform Sicherheit, Reproduzierbarkeit und Kosten, bei WuffChat Antwortqualität und Robustheit, bei klarflux, dass nichts Relevantes verloren geht. Für die Lieferkette prüft Trivy die Abhängigkeiten, fremde Actions sind auf den Commit-Hash festgelegt, und Dependabot hält sie aktuell. Die CI meldet Dateien über 300 Zeilen, Sessions sollen klein bleiben, mit einer Übergabe im Issue, und Evaluationen bei Prompt-Änderungen nur als Smoke-Set laufen.
+Ein Beispiel aus WuffChat, meinem Chatbot für Hundehalter. Messgröße und Schwelle stammen aus [ADR-005](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md):
 
-Die Lieferkette bekommt in jedem Projekt sofort eine eigene Story, weil sie ein Sicherheitsrisiko ist. Alles andere kommt mit, sobald eine Story die betroffenen Dateien ohnehin anfasst.
+| Teil | Antwortqualität |
+| --- | --- |
+| Situation | Ein Halter beschreibt ein Verhalten, der Chatbot erklärt es aus Sicht des Hundes |
+| Messgröße | Anteil der erfüllten Kriterien in einem {{< g "testset" >}}Testset{{< /g >}} |
+| Schwelle | mindestens 85 %, und festgelegte Grenzfälle müssen ohne Ausnahme bestehen |
+| Prüfung | Auswertung durch ein Sprachmodell mit Stichproben von mir, zu diesem Zeitpunkt noch nicht gebaut |
+
+Die letzte Zeile ist Absicht. Ein Ziel ohne automatische Prüfung gilt ausdrücklich als Lücke und bleibt so sichtbar.
+
+Jedes Projekt setzt eigene Ziele. Bei der Plattform fruehlux steht Sicherheit an erster Stelle, bei klarflux zählt, dass nichts Passendes verloren geht. Gemeinsam ist ihnen ein Grundstock an Prüfungen, zum Beispiel auf bekannte Schwachstellen in fremder Software, die wir einbinden. Eine fertige Vorlage für alle Projekte wäre sauberer gewesen, aber dafür ändern sich die Regeln noch zu oft.
 
 ## Ergebnis
 
-WuffChat hat die Basis noch am selben Tag weitgehend übernommen, klarflux folgt als Nächstes. Ich messe Ergebnisse jetzt an aufgeschriebenen Zielen statt an meinem Eindruck, und die Agenten bekommen ihr Feedback von Prüfungen statt von einem Code-Review. Der Preis steht im {{< g "adr" >}}ADR{{< /g >}}: mehr Dokumente zu pflegen, schwerer lesbare Pipelines und mehr Update-Pull-Requests, die wir wöchentlich bündeln.
+fruehlux und WuffChat haben ihre Ziele noch am selben Tag bekommen, klarflux soll folgen. Mehrere davon sind noch als Lücke markiert, und einige Schwellenwerte sind Vorschläge, die ich erst bestätigen muss. Der Preis sind mehr Dokumente, die aktuell bleiben müssen.
 
-**Was ich daraus mitnehme:** Qualitätsziele als Quality Attribute Scenarios mit Messgröße und Schwellenwert machen Qualität für KI-Agenten überprüfbar. Pinning auf Commit-Hashes und Dependency Scanning sind Pflicht, sobald Agenten bei grüner CI selbst mergen.
+Auch wenn alle Werte erreicht sind, ist das keine Garantie für gute Software. Gemessen wird nur, was jemand vorher für wichtig gehalten hat.
+
+**Was ich daraus mitnehme:** Aus einem Qualitätsziel wird erst mit Szenario, Messgröße und Schwellenwert etwas, woran sich KI-Agenten und Menschen gleichermaßen messen lassen (Quality Attribute Scenario). Dazu gehört die Stelle, an der geprüft wird, und wo sie fehlt, steht das offen dabei.

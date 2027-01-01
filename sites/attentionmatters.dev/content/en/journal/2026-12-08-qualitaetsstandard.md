@@ -1,29 +1,41 @@
 ---
 title: "A quality standard for all projects"
-description: "How ADR-0016 brought quality goals, supply chain security and limits against code erosion into all repositories as a shared baseline."
+seoTitle: "Quality goals you can check with AI agents"
+description: "An AI agent cannot hit “good quality”, and nobody can check it. How a goal becomes a scenario, a measure and a threshold."
 date: 2026-12-08
 draft: false
 textLang: "de"
 projects: ["Attention Matters"]
 tags: ["qualität", "lieferkette", "ci", "adr", "agentic-engineering"]
-sourceHash: "b8273e3e98bcdd9f"
+sourceHash: "953d186a55d7a9b0"
 machineTranslated: true
 ---
 
 ## Context
 
-An agent cannot hit a target that is not written down anywhere. In fruehlux, WuffChat and klarflux, I set the goal and the framework, Claude writes the code, and the CI is the binding check. But that only works as far as the framework goes. In construction, that is what building regulations are for: they do not prescribe what a house looks like, but what it must bear and how that is checked. A review of the three repositories in early December showed a fairly mature process with four gaps: quality goals such as performance were nowhere documented, dependencies were not checked for vulnerabilities everywhere, and third-party GitHub Actions depended on mutable version tags, warning signs for code sprawl were only instructions rather than checks, and rules for small, cheap agent sessions applied only in klarflux.
+An agent cannot hit a target that is not written down anywhere. In my projects fruehlux, WuffChat and klarflux, Claude writes the code, and automated checks control every change. But a look at all three showed: none of the projects said which properties matter most, and only here and there how to recognise them.
 
 ## Approach
 
-In ADR-0016, we compared three paths: each project closes its own gaps, a template repository as a software factory, or a shared baseline in fruehlux. A template would have been cleaner, but the conventions still change too often for that, so we chose the shared baseline.
+A quality goal needs a measure and a place where it is checked. In construction nobody says “the stairs should be safe” either. The building regulations name a load they have to bear, and someone verifies it. That is how we wrote down the quality goals ([ADR-0016](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0016-quality-baseline-across-projects.md)). Each consists of four parts: a situation, a measure, a threshold and the place where it is checked.
 
-Each project writes three to five prioritised quality goals, each with a scenario, metric, threshold and check point. A goal without an automated check is explicitly treated as a gap. The goals deliberately differ: for the platform, security, reproducibility and cost; for WuffChat, answer quality and robustness; for klarflux, that nothing relevant gets lost. For the supply chain, Trivy checks the dependencies, third-party actions are pinned to the commit hash, and Dependabot keeps them up to date. The CI flags files over 300 lines, sessions should stay small, with a handover in the issue, and evaluations for prompt changes run only as a smoke set.
+An example from WuffChat, my chatbot for dog owners. Measure and threshold come from [ADR-005](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md):
 
-The supply chain gets its own story in every project straight away, because it is a security risk. Everything else comes along as soon as a story touches the affected files anyway.
+| Part | Answer quality |
+| --- | --- |
+| Situation | An owner describes a behaviour, the chatbot explains it from the dog’s point of view |
+| Measure | Share of criteria met in a {{< g "testset" >}}test set{{< /g >}} |
+| Threshold | at least 85%, and defined edge cases must pass without exception |
+| Check | graded by a language model with spot checks by me, not built yet at this point |
+
+The last row is intentional. A goal without an automated check explicitly counts as a gap and so stays visible.
+
+Every project sets goals of its own. For the platform fruehlux, security comes first, for klarflux what counts is that nothing suitable gets lost. What they share is a basic set of checks, for example for known vulnerabilities in third-party software we include. A ready-made template for all projects would have been cleaner, but the rules still change too often for that.
 
 ## Result
 
-WuffChat adopted most of the baseline on the same day, and klarflux is next. I now measure results against written goals rather than my impression, and the agents get their feedback from checks instead of a code review. The price is in the {{< g "adr" >}}ADR{{< /g >}}: more documents to maintain, less readable pipelines, and more update pull requests, which we bundle weekly.
+fruehlux and WuffChat got their goals on the same day, klarflux is to follow. Several of them are still marked as gaps, and some thresholds are proposals that I have yet to confirm. The price is more documents that have to be kept up to date.
 
-**What I take from this:** quality goals as quality attribute scenarios with metric and threshold make quality verifiable for AI agents. Pinning to commit hashes and dependency scanning are mandatory as soon as agents are allowed to merge on green CI.
+Even when all values are reached, that is no guarantee of good software. Only what someone considered important beforehand is measured.
+
+**What I take away from this:** Only a scenario, a measure and a threshold turn a quality goal into something AI agents and people can be measured against alike (quality attribute scenario). It also needs the place where it is checked, and where that is missing, the goal says so openly.

@@ -1,27 +1,34 @@
 ---
 title: "Who tidies up after the agents?"
-description: "How an architect agent finds leftovers, contradictions and missing tests that CI does not notice, and why a human decides on every finding."
+seoTitle: "What CI does not find: an architect agent takes a look"
+description: "Automated checks only find what there is a rule for. What an architect agent found on top of that and why a person decides."
 date: 2026-12-21
 publishDate: 2026-12-29
 projects: ["Attention Matters"]
-sourceHash: "425a8a90ce08630e"
+sourceHash: "2a7ff9ffeb991dc1"
 machineTranslated: true
 ---
 
 ## Context
 
-When agents build quickly, things get left behind just as quickly. In my projects, Claude writes most of the code, and CI checks every change. But it only finds what there is a rule for. It does not notice that the code of an experiment is still in the repository after the decision, or that a README describes an outdated state. Taken on their own, these things are harmless. Together, they make a repository unreliable, because the next agent reads them too and takes them to be correct.
+In my projects Claude writes most of the code, and CI, a series of automated checks, controls every change. But it only finds what there is a rule for. It does not notice that the code of an experiment is still in the repository after the decision, or that a README describes an outdated state. Taken one by one, this is harmless. When it piles up, it becomes a problem, because the next agent reads it too and may take it to be correct.
 
 ## Approach
 
-In a company, internal audit handles cases like this. It does not check every single transaction. It looks at the whole from a distance, writes a report and leaves the decision to management. In our projects, an architect agent takes on this role: it looks for leftovers, contradictions and gaps, and I decide what gets tidied up.
+For such leftovers we have an architect agent. Its model is internal audit in a company: it does not check every single transaction, but looks at the whole from a distance, writes a report and leaves the decision to management.
+
+CI compares every change with fixed rules. The agent is meant to look at the state of the repositories regularly and independently of single changes, and to search for leftovers, contradictions and gaps. That takes judgement, and judgement can be wrong. So I decide on every finding.
 
 ## Result
 
-The very first report found real leftovers. In fruehlux, six architecture decisions were still marked as proposals, although they had already been accepted and implemented. In WuffChat, the code of a finished spike, a short experiment, was still there. We removed it, around 500 lines. The README of this website announced a link to the chat that already existed.
+The very first report found real leftovers:
 
-Another finding shows particularly well why a second look is worthwhile. One fixed rule of this website is that its pages load nothing from third-party servers. A script checks this with every change, but there was no test for the script itself. If it had broken, CI would have stayed green. Now tests deliberately build faulty pages and make sure that the check rejects them.
+- In fruehlux, my cloud platform, six architecture decisions were still marked as proposals, although they had already been accepted and implemented.
+- In WuffChat, my chatbot for dog owners, [the code of a finished experiment was still there](https://github.com/attentionmatters-dev/dogbot/pull/105).
+- The README of this website [announced a link to the chat](https://github.com/attentionmatters-dev/sites/pull/62) that already existed.
 
-One of the corrections already came out of such a report as a pull request, after I had approved the finding. A fixed check rejects changes to rules, workflows, prompts and dependencies, and a pull request like this does not merge itself. A language model that checks others can be wrong too, so the decision stays with me.
+Another finding shows how the two kinds of check complement each other. The pages of this website are not supposed to load anything from third-party servers, and a script checks this on every change. But there was no test for the script itself. If it had broken, CI would have stayed green. Now [tests deliberately build faulty pages](https://github.com/attentionmatters-dev/sites/pull/66) and establish whether the check rejects them. So a finding by the agent became a fixed test.
 
-**What I take away from this:** A quality agent does not replace CI, it complements it, just as internal audit complements the day-to-day controls. Anything with a clear rule belongs in a deterministic check, and that check needs a test of its own. For everything that takes judgement, such as outdated documentation or dead code, an agent is a good fit if it reports findings and leaves the decision to a human ({{< g "human-in-the-loop" >}}human in the loop{{< /g >}}).
+After my approval, the agent proposed one correction itself as a pull request. A fixed check rejects changes to rules, workflows, prompts and dependencies in that case, and such a proposal is not merged by itself. What the agent has overlooked, however, its report does not show.
+
+**What I take away from this:** A quality agent does not replace CI, it complements it. What can be put as a clear rule belongs in a deterministic check on every change, and that check needs a test itself. For outdated documentation or dead code, a regular architecture review by an agent is a good fit, one that reports findings and leaves the decision to a person ({{< g "human-in-the-loop" >}}human in the loop{{< /g >}}).
