@@ -2,31 +2,31 @@
 title: "klarflux"
 seoTitle: "klarflux: job search with AI"
 seoDescription: "klarflux finds the few matching roles among a great many job adverts. The AI compares them with my skills profile, the decision is mine."
-outcome: "Finds the few suitable jobs among very many job adverts."
-outcomeAccent: "the few suitable jobs among very many job adverts."
+outcome: "Finds the few matching roles among a great many job adverts."
+outcomeAccent: "the few matching roles"
 story:
   - label: "Starting point"
     text: "I want to be in the right place with the right people at the right time."
   - label: "Problem"
-    text: "Too many job offers, too few relevant matches, and a lot of manual effort in searching, assessing and applying."
+    text: "Too many job adverts, too few relevant matches, and a lot of manual effort in searching, assessing and applying."
   - label: "Approach"
-    text: "An AI-supported workflow that systematically collects job offers, compares them with my skills profile, evaluates them, and supports the creation of tailored applications."
+    text: "An AI-supported workflow that systematically captures job adverts, compares them with my skills profile, evaluates them, and supports the creation of individual applications."
   - label: "Outcome"
-    text: "klarflux helps me spot suitable roles and prepare applications. I am still working out the actual time saved."
+    text: "klarflux helps me to recognise suitable roles and prepare applications. I am still determining the actual time saved."
 example:
   id: "shadow-mode"
-  title: "Example: When the filter was allowed to sort things out"
+  title: "Example: when the filter was allowed to exclude jobs"
   text:
-    - "klarflux compares what a job advert requires as essential with my exclusion criteria, for example on travel. At first, this filter ran only in shadow mode: it recorded which jobs it would sort out and why. It did not change my selection."
-    - "We then compared its judgements with my earlier decisions. It agreed with some of the jobs I had rejected and would have sorted them out too. But whether I switched it on depended on the other question: would it also have sorted out a job I had kept?"
-    - "In two test runs there were none, and only then did I switch it on. Two test runs do not guarantee anything, though. The sorted-out jobs are therefore listed separately with the reason in each case. That way, I can still check later whether I missed a suitable job. The filter never sorts out anything I explicitly want to keep."
+    - "klarflux compares what a job advert strictly requires with my exclusion criteria, such as the share of travel. At first, this filter only ran in shadow mode: it recorded which jobs it would exclude and why. It didn’t change my shortlist."
+    - "We then compared its decisions with the ones I had already made. Some of the jobs I had rejected would have been excluded by the filter too. Whether to switch it on depended on the opposite question, though: would it also have excluded a job I had kept?"
+    - "In two test runs there wasn’t a single one, and only then did I switch it on. Two test runs don’t guarantee anything, though, so the excluded jobs are kept in a separate list with the reason for each one. That way, I can still check later whether I’ve missed a suitable job. The filter never excludes anything I explicitly want to keep."
   links:
-    - { label: "Decision on the filter", adr: "ADR-0032", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
-    - { label: "Switch-over after the test runs", url: "https://github.com/attentionmatters-dev/klarflux/pull/258" }
+    - { label: "Decision about the filter", adr: "ADR-0032", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
+    - { label: "Change after the test runs", url: "https://github.com/attentionmatters-dev/klarflux/pull/258" }
 layout: "project-page"
 mark: "klarflux"
 project: "klarflux"
-description: "AI-supported job search with a system."
+description: "AI-supported job searching, systematically."
 favicon: "/favicons/klarflux.svg"
 repo:
   url: "https://github.com/attentionmatters-dev/klarflux"
@@ -48,10 +48,10 @@ architecture:
     - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
 performance:
   hypotheses:
-    - { state: "confirmed", text: "If you know what drives you, you discover suitable roles you would not have looked for." }
-    - { state: "confirmed", text: "An application takes far less time: at most an hour instead of half a day.", note: "Own experience, not measured." }
-    - { state: "refuted", text: "Job adverts from job emails can also be found on employers' career pages." }
-  source: "Precision: share of decided jobs from the last 20 shortlists that I selected for application."
+    - { state: "confirmed", text: "If you know what drives you, you discover fitting roles you would not have looked for." }
+    - { state: "confirmed", text: "An application takes much less time: an hour at most instead of half a day.", note: "My own experience, not measured." }
+    - { state: "refuted", text: "Roles from job alert e-mails can also be found on the employers' career pages." }
+  source: "Precision: share of the decided roles from the last 20 shortlists that I selected for an application."
 sourceHash: "f5953c5f8c13a114"
 machineTranslated: true
 ---
