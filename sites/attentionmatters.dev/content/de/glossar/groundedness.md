@@ -1,11 +1,20 @@
 ---
 title: "Groundedness"
-description: "Was ist Groundedness bei KI-Antworten? Das Maß, wie weit jede Aussage einer Antwort durch eine vorgegebene Wissensquelle belegt ist."
+seoTitle: "Was ist Groundedness bei KI-Antworten?"
+description: "Groundedness zeigt, ob die Aussagen einer KI-Antwort durch eine vorgegebene Quelle belegt sind. Wie die Prüfung abläuft und was sie nicht beweist."
 match: ["Groundedness"]
 ---
 
-Groundedness misst, ob die Aussagen einer KI-Antwort in einer vorgegebenen Quelle verankert sind, etwa in einer Wissensbasis. Eine Prüfung zitiert jede Empfehlung und ordnet sie ein: belegt, allgemein oder im Widerspruch zur Quelle.
+Groundedness gibt an, wie weit die Aussagen einer KI-Antwort durch eine vorgegebene Quelle belegt sind. Diese Quelle kann ein Dokument sein oder eine Wissensbasis, also eine gepflegte Sammlung von Texten, aus der die KI antworten soll.
 
-Ein Lebensmittelkontrolleur fragt nicht nur, ob etwas verdorben ist, sondern woher jede Zutat stammt. Eine Zutat ohne Herkunftsnachweis fällt auf, auch wenn sie frisch aussieht.
+Ein Beispiel ist WuffChat, ein Chatbot für Hundehalter. In seiner Wissensbasis steht für einen Hund, der draußen nicht kommt, die Schleppleine. Der Chatbot soll dieses ausgewählte Wissen weitergeben und keine Tipps aus dem Internet. Deshalb wird jede Empfehlung und jede Erklärung in seiner Antwort einzeln mit der Wissensbasis verglichen:
 
-Groundedness ist wichtig, wenn ein System bewusst nicht das allgemeine Internetwissen wiedergeben soll, sondern eine bestimmte Lehrmeinung. Gemessen wird sie am besten mit einem Bewerter, der die ganze Quelle kennt, und mit Fallen, in denen das Internet etwas anderes empfiehlt.
+- **Belegt:** „Nimm eine Schleppleine.“ Das steht so in der Quelle.
+- **Allgemein:** „Übe den Rückruf mit Leckerli.“ Das ist ein verbreiteter Tipp, er steht aber nicht in der Quelle.
+- **Im Widerspruch:** „Lass ihn einfach frei laufen, bis er von selbst kommt.“ Das steht der Empfehlung aus der Quelle entgegen.
+
+Das ähnelt einem Lebensmittelkontrolleur, der bei jeder Zutat nach dem Herkunftsnachweis fragt. Fehlt er, fällt die Zutat auf, auch wenn sie frisch aussieht.
+
+Der Nachweis sagt allerdings nur, woher eine Aussage kommt, nicht, ob sie stimmt. Steht in der Quelle ein Fehler, ist auch eine falsche Antwort gut belegt. Umgekehrt kann ein allgemeiner Tipp richtig sein, obwohl er nicht in der Quelle steht.
+
+Wie wir das bei WuffChat geprüft haben, steht im [Beitrag über die Köder-Szenarien]({{< relref "/journal/2026-12-10-wuffchat-koeder" >}}).
