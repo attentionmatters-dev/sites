@@ -1,33 +1,34 @@
 ---
 title: "Measuring what klarflux does not show"
-description: "How klarflux will in future evaluate its AI steps in two layers: offline evaluation as a quality gate, field evaluation every 14 days against real decisions, and a recall probe that assigns a cause to every missed role."
+seoTitle: "Measuring recall: how do you find what an AI has missed?"
+description: "If you only check what an AI selected, you do not see its gaps. How an independent sample helps to check recall and shows where gaps arise."
 date: 2026-12-16
 draft: false
 textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "evaluation", "recall", "llm", "quality-gate"]
-sourceHash: "8e9cc7a7cae35277"
+tags: ["klarflux", "evaluation", "recall", "llm", "stichprobe"]
+sourceHash: "bf6644099e3251ff"
 machineTranslated: true
 ---
 
 ## Context
 
-A net only shows the fish it catches. It is the same with klarflux: a role that gets filtered out never appears to me, so I cannot miss it either.
+If you only check what an AI has selected, you learn nothing about what it has missed. This side of quality is called {{< g "precision-und-recall" >}}recall{{< /g >}}: the share of suitable results that were actually found. In klarflux, a piece of software that collects and pre-sorts job adverts, the user sees the selection and can say whether it fits. An advert that was wrongly filtered out or never found stays invisible, so the user cannot miss it either.
 
-AI is involved in seven steps of klarflux, from the search behind the LinkedIn alerts through role fit to the application documents. So far, they have been checked in two ways. The offline evaluation on synthetic test sets runs with every change to the prompt, model or test set as a {{< g "quality-gate" >}}quality gate{{< /g >}} and protects against regressions, but says nothing about real job ads. Individual analyses answer a specific concern, each with its own measures, and after that no one looks again.
+It is like a fishing net: the catch shows what got stuck in the net. What slipped through the mesh or swam past it is only known to those who also look somewhere else.
+
+Our tests do not help here. With every change to a prompt or model, the AI steps run against [invented adverts](https://github.com/attentionmatters-dev/klarflux/blob/main/CONTRIBUTING.md#evaluation) whose correct assessment is known. That protects against regressions, but says nothing about what is missing from the real job market.
 
 ## Approach
 
-On 14 December, we therefore set up the {{< g "evaluation" >}}evaluation{{< /g >}} in a new {{< g "adr" >}}ADR{{< /g >}}, as a reference for all AI steps in the project. The offline evaluation remains the gate. In addition, there is to be a field evaluation on real data, running every 14 days and only giving a signal, so it never blocks a merge or a run. My own decisions serve as ground truth: a role is relevant if I keep it or if I want to apply for it. Each AI step gets a fixed set of metrics, and a rate from fewer than 20 rated roles appears as “too few” rather than as a number, so no one draws conclusions from noise.
+That is why we built a [recall probe](https://github.com/attentionmatters-dev/klarflux/pull/286). It needs a comparison that does not come from klarflux itself: in a session of its own, Claude looks for open adverts that would be suitable, on set job boards and with set searches. The user approves which ones these are, and the list only changes with their consent, so that the probes can be compared.
 
-That leaves the net from the beginning. For that there is the {{< g "precision-und-recall" >}}recall{{< /g >}} probe, which we built on 16 December as the first part. Every 14 days, a Claude session looks in fixed places I have approved for open roles that would fit, and places them in an inbox. Code does the rest: it compares each role with the existing set and assigns it exactly one cause, for example filtered out by the title rule, the role fit, a must-have or the location, or never delivered by the source. Finding is judgement, counting is procedure, and that keeps the causes traceable.
-
-The results go into their own table, one row per metric with period, AI step and sample size. The names are chosen so that later they can be used unchanged as OpenMetrics values in monitoring with Prometheus and Grafana.
-
-The first real run admittedly failed because of the Google Sheets API read quota, as the new step read twelve worksheets even though the inbox was empty. Since then, it only reads when there is something to check, and it repeats reads with backoff. It deliberately does not repeat writes, so that no row is created twice.
+Code then does the matching. It checks whether klarflux knows the advert, and records for each gap where it arose. Either one of klarflux’s own steps filtered it out, for example the title rule or the location check, or it never reached klarflux. What to do next depends on this: in the first case we check the filter, in the second the source. Is the source missing altogether, or did it just not deliver?
 
 ## Result
 
-The first part is in place: the recall probe has a fixed rhythm and assigns a cause to every missed role. Whether a change to the alerts has done harm should in future be answered by the latest evaluation. The metrics for the other AI steps and the comparison with a second model in {{< g "shadow-mode" >}}shadow mode{{< /g >}} will follow as separate stories.
+This step puts the set-up in place, not yet a measurement. For each gap, we can see whether klarflux filtered the advert out or whether it never arrived. In the second case, we still have to find out why it is missing. This does not tell us how high the recall of klarflux is, because the probe counts finds and does not calculate a share.
 
-**What I take from this:** I can check for myself whether a selection contains good results (precision). To find results that were missed (recall), I need an independent sample. From that I can work out which part of the selection process has to be improved.
+The probe is not complete either. It only finds what is listed on the set pages and what Claude recognises as suitable.
+
+**What I take from this:** precision can be checked on the selection itself. Recall needs an independent reference, a sample that has not passed through the same filter. It becomes useful when it is also clear for each gap where it arose.
