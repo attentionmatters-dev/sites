@@ -35,17 +35,15 @@ date = "2026-11-25"
 projects = ["klarflux"]
 sources = [
   "klarflux#53",
-  "klarflux#54",
   "klarflux#56",
   "klarflux#57",
-  "klarflux:docs/operations/setup-google.md",
 ]
 state = "reviewed"
 question = "Wie greift eine Pipeline auf Google Cloud zu, ohne dass irgendwo ein Schlüssel liegt?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "d91eb349ada7"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "7cc54282db50"
 
 [journal."2026-11-27-klarflux-quote-429"]
 date = "2026-11-27"
@@ -457,18 +455,17 @@ date = "2026-12-12"
 projects = ["fruehlux"]
 sources = [
   "fruehlux#102",
-  "fruehlux#106",
-  "fruehlux#107",
   "fruehlux#109",
   "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
   "fruehlux:docs/architecture/adr/0028-platform-sops-key-installed-by-pipeline.md",
+  "fruehlux:tools/check_sops_recipients.py",
 ]
 state = "reviewed"
 question = "Was lerne ich aus einem Ausfall, statt nur den Fehler zu beheben?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "0e784fe95570"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "62b240e4ab4b"
 
 [journal."2026-12-12-wann-ist-eine-plattform-stabil"]
 date = "2026-12-12"
@@ -550,20 +547,18 @@ date = "2026-12-18"
 projects = ["fruehlux"]
 sources = [
   "fruehlux#102",
-  "fruehlux#106",
-  "fruehlux#107",
   "fruehlux#109",
   "fruehlux#120",
-  "fruehlux:docs/architecture/adr/0030-platform-sops-key-sealed-with-aws-kms.md",
   "fruehlux:docs/architecture/adr/0031-aws-bootstrap-through-oidc-with-owner-approval.md",
   "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
+  "fruehlux:tools/check_sops_recipients.py",
 ]
 state = "reviewed"
 question = "Wie automatisiere ich den Umgang mit Schlüsseln beim Neuaufbau?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "7cb292ea11c4"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "e97bd9a4abfa"
 
 [journal."2026-12-19-klarflux-titel-triage"]
 date = "2026-12-19"
@@ -843,11 +838,12 @@ sources = [
   "fruehlux:docs/architecture/adr/0031-aws-bootstrap-through-oidc-with-owner-approval.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist OIDC in CI-Pipelines?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "1aa840d3cd9f"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "1cd198122bcd"
 
 [glossary."post-mortem"]
 sources = [
@@ -950,14 +946,15 @@ text = "95d54e01648a"
 [glossary."sops"]
 sources = [
   "fruehlux:docs/architecture/adr/0017-gitops-with-flux-and-sops.md",
-  "fruehlux:docs/architecture/adr/0030-platform-sops-key-sealed-with-aws-kms.md",
+  "fruehlux:tools/check_sops_recipients.py",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist SOPS?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "3247537d13b6"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "b043633eba9a"
 
 [glossary."spike"]
 sources = [

@@ -1,31 +1,36 @@
 ---
 title: "Eight seconds too early"
-description: "A post-mortem on SOPS secrets in GitOps operations: why one manual step stopped every application and how the pipeline will take over in future."
+seoTitle: "Post-mortem example: learning from an outage"
+description: "After an outage, the error is quickly fixed. A post-mortem asks why the process allowed it. An example from the rebuild of a server."
 date: 2026-12-12
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "post-mortem", "sops", "gitops", "aws-kms", "oidc"]
-sourceHash: "783d694d61ff81b9"
+tags: ["fruehlux", "post-mortem", "sops"]
+sourceHash: "363726c2c0bc8421"
 machineTranslated: true
 ---
 
-On 11 December, I rebuilt my {{< g "kubernetes" >}}Kubernetes{{< /g >}} cluster as planned, and after that all websites and WuffChat were not properly reachable for around 30 minutes. Nothing broke, but the outage revealed a weakness in our process.
+On 11 December, I rebuilt the server of fruehlux, my cloud platform, as planned. Once the new server was ready, all websites and WuffChat were still not properly reachable for around 30 minutes. No data was lost, but the outage showed a weakness in our process.
 
 ## Context
 
-Secrets such as WuffChat's API key are stored encrypted in Git on my side, with {{< g "sops" >}}SOPS{{< /g >}}, and only the cluster can decrypt them. So far, every new server has created its own key pair for this. I had to transfer the public part manually: read it out over SSH, add it as a variable on GitHub, and start a workflow that re-encrypts the secrets.
+In fruehlux, passwords and other secrets are stored encrypted in Git, with {{< g "sops" >}}SOPS{{< /g >}}, and the server decrypts them. Until now, every new server created a key pair of its own for this. After every rebuild, I had to enter the public part in GitHub by hand and then start a run that encrypts everything again.
 
-That is like fitting a new door lock after every move and posting the key to all the flatmates. That is exactly where things went wrong. The workflow started eight seconds after I reported the variable as set. Presumably it had not been saved yet, because the run still encrypted for the old server. The new cluster could not read the secret, so {{< g "flux" >}}Flux{{< /g >}} stopped delivering all applications, and without applications there were no certificates either. I only noticed it through a certificate warning in the browser.
+It is as if a recipient kept moving house, and someone had to give the sender the new address every time. If it arrives too late, the post still goes to the old one. That is what happened this time. The run started eight seconds after I had reported the new value as entered, and it still encrypted for the old server. Presumably the value had not been saved yet, but that cannot be proven. The new server could not decrypt one single secret, and that held up all applications, even those that do not need any.
 
 ## Approach
 
-The repair was quick, because the workflow log named the key that had been used and a second run was enough. After that, we wrote a {{< g "post-mortem" >}}Post-Mortem{{< /g >}}, meaning a review without blame that clarifies why the process allowed the error. The answer was clear: three manual steps on a phone and under time pressure will go wrong sooner or later, and nothing checked whether the key matched the running cluster.
+The error was quickly fixed, a second run with the right value was enough. But that would only have dealt with this one outage. So in the {{< g "post-mortem" >}}post-mortem{{< /g >}} ([available here](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/postmortems/2026-12-11-sops-key-mismatch.md)), we asked why the process had allowed the error, and not who had made it.
 
-That led to three {{< g "adr" >}}ADRs{{< /g >}}. In future there will be only one fixed key for the platform, which the pipeline will install itself after every rebuild. It is to be stored in Git, sealed with AWS KMS, and then only the pipeline may use it. A new check no longer lets through any file encrypted for a different key, and the rebuild should only count as successful once Flux reports all applications as ready again.
+Two answers were decisive: a person had to copy a value, and nothing checked whether it matched the running server. This led to three changes:
+
+- **The manual step goes away.** The platform gets a fixed key that the pipeline installs itself after every rebuild.
+- **A wrong key is noticed earlier.** A new check [no longer lets through any file that is encrypted for a different key](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_sops_recipients.py).
+- **The rebuild only reports success once the applications are ready again.** Until now, a person noticed that in the browser.
 
 ## Result
 
-Once the key is sealed, a rebuild consists of two workflow runs without a single copied value, and it only turns green when the applications are running again. Whether that holds up will be shown by the next rebuild. One open item is still an alert if a delivery fails.
+The changes are built, but so far only the check of the files is in effect. The other two take hold as soon as the fixed key is in place. Whether they work, I will only know when another rebuild goes through without a value copied by hand. Until then, the problem is not solved, only worked on. What is also still missing is an alert that speaks up when a delivery fails.
 
-**What I take from this:** Manual steps in secrets management are an operational risk, even when they are well documented. In a {{< g "gitops" >}}GitOps{{< /g >}} setup with SOPS, the pipeline should provide the key itself, check encrypted files against the active key, and use a health check of the applications as the success criterion. A blameless post-mortem makes these process gaps visible, instead of only fixing the individual mistake.
+**What I take away from this:** A blameless post-mortem, that is, a review that does not look for someone to blame, separates the trigger from the cause in the process. The cause leads to measures, and each of them needs evidence, which for a failed rebuild means a successful one. Manual steps in handling secrets are an operational risk, even when they are well documented.
