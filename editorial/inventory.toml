@@ -402,10 +402,10 @@ projects = ["WuffChat"]
 sources = ["dogbot#76", "dogbot#77", "dogbot:docs/adr/ADR-010-lean-chat-ui.md"]
 state = "reviewed"
 question = "Wie viel Technik braucht eine Chat-Oberfläche?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "41c63a44aed6"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "d706bc971f22"
 
 [journal."2026-12-11-websites-aus-einem-repository"]
 date = "2026-12-11"
@@ -430,8 +430,7 @@ text = "828c00949361"
 [journal."2026-12-11-wuffchat-probegespraeche"]
 date = "2026-12-11"
 projects = ["WuffChat"]
-sources = [
-  "dogbot#80",
+sources = ["fruehlux:docs/architecture/adr/0019-platform-login-with-github.md", "dogbot#80",
   "dogbot#83",
   "fruehlux#86",
   "fruehlux#96",
@@ -440,10 +439,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wie öffne ich einen KI-Chat für alle, ohne dass die Kosten davonlaufen?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "c868fc99ace3"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "0423f4ec9acf"
 
 [journal."2026-12-12-klarflux-release-candidate"]
 date = "2026-12-12"
@@ -507,10 +506,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wann ist ein KI-Chat reif für die Öffentlichkeit?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "1f5ee1d7a1fd"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "e24393432ddc"
 
 [journal."2026-12-13-klarflux-fahrzeit"]
 date = "2026-12-13"
@@ -675,10 +674,10 @@ projects = ["WuffChat"]
 sources = ["dogbot#100", "fruehlux#165", "fruehlux#171"]
 state = "reviewed"
 question = "Wie stelle ich sicher, dass der KI-Hinweis nach dem EU AI Act immer sichtbar ist?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "f7ffdac98abe"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "916f179a835e"
 
 [journal."2026-12-21-wuffchat-woechentliche-pruefung"]
 date = "2026-12-21"
@@ -913,11 +912,12 @@ sources = [
   "dogbot:docs/deployment/requirements.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist Rate Limiting?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "892812acbb1e"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "d091f55d8229"
 
 [glossary."release-candidate"]
 sources = [

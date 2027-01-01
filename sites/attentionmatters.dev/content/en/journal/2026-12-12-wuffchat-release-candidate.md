@@ -1,31 +1,36 @@
 ---
 title: "WuffChat is public"
-description: "What is live in the first release candidate of WuffChat, where the evaluation stands, and which edge case is still open."
+seoTitle: "When is an AI chat ready for the public?"
+description: "When may an AI chat go public? Three prerequisites for the release candidate of WuffChat, and what was still open afterwards."
 date: 2026-12-12
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "fruehlux", "ki", "openai", "release"]
-sourceHash: "1600ff483df95759"
+sourceHash: "c5e5411be5c041bd"
 machineTranslated: true
 ---
 
 ## Context
 
-Since 11 December, anyone can speak to WuffChat on [app.wuffchat.de](https://app.wuffchat.de), without signing in and on my own fruehlux cluster. That makes WuffChat V3 a {{< g "release-candidate" >}}release candidate{{< /g >}}, something like a dress rehearsal: the play is ready, the audience is there, and from here on it is about quality and operations.
-
-A person describes in the chat what their dog is doing, and WuffChat explains it from the dog’s point of view through four instincts: hunting, territory, pack and sexuality. The model runs the conversation, not the code, and all the knowledge of around 55,000 tokens sits in the context, without a vector database.
+For an AI chat, public and finished are two different things. WuffChat, my chatbot for dog owners, has been available at [app.wuffchat.de](https://app.wuffchat.de) without a login since 11 December. I call this state a {{< g "release-candidate" >}}release candidate{{< /g >}}, because it is like a dress rehearsal in front of an audience: the play stands, and that is exactly why you notice what does not work yet.
 
 ## Approach
 
-Originally I wanted to put the chat behind a login. I decided against it because curious people should be able to try WuffChat straight away. Because every answer calls a language model, the application now protects itself: two trial conversations per visitor, limits per minute and hour, an origin check and a fixed daily budget. The last line of defence is the limit in the OpenAI project. An answer takes 2.4 seconds at the median.
+Three questions had to be answered before the opening:
 
-Measurement continues on the {{< g "testset" >}}test set{{< /g >}} with 21 scenarios and 163 criteria, as described in the [post about the test set](/en/journal/2026-12-09-wuffchat-testset-und-prompt/). After the new first aid texts, we had to adjust one scenario, because it still expected the old advice about being left alone and marked the correct answer as an error.
+- **Are its answers good enough?** There is a {{< g "testset" >}}test set{{< /g >}} with 21 scenarios and 163 criteria for this. At least 85 percent of the criteria should be met ([ADR-005](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md)), and three edge cases, among them an emergency with the dog, should always pass. On 10 December both were fulfilled.
+- **What can abuse do?** Because every answer costs money, the chat was given [limits of its own](/en/journal/2026-12-11-wuffchat-probegespraeche/) before the login was dropped.
+- **Can it be switched off again?** Delivery runs through {{< g "gitops" >}}GitOps{{< /g >}}, so start and stop are a change in the repository.
 
 ## Result
 
-The last full run comes to 86.8 per cent across two runs, and the target is 85 per cent. The {{< g "quality-gate" >}}quality gate{{< /g >}} is not passed all the same: in the vet emergency, WuffChat in one run did not address the person with the informal German “du”. The advice itself was right, namely to go to the vet immediately, but the edge cases must pass without exception. That point is still open before the release.
+Like any dress rehearsal, this one showed what is still missing.
 
-The deployment also had a brief outage shortly before release. After a planned rebuild of the cluster, the application's secret was encrypted once again for the old cluster, and for about half an hour WuffChat and all pages were unavailable. I noticed it in the browser, not through an alert. Next up are therefore a stable fruehlux with alerting, the recurring weaknesses in the test set, and a comparison of two to three OpenAI models.
+On the day of the opening the test set ran once more, with one criterion that we had adapted to new first aid texts. 86.8 percent of the criteria were met, counted over two passes. The {{< g "quality-gate" >}}quality gate{{< /g >}} was not passed all the same: in the emergency, in one of the two passes, WuffChat did not address the human with the informal German "du". The advice itself was right, namely to go to the vet immediately. That sounds like a small thing, but there should be no exception for the edge cases ([result in the pull request](https://github.com/attentionmatters-dev/dogbot/pull/86)). The point is open.
 
-**What I take from this:** The step to a public release candidate was small, because {{< g "evaluation" >}}evaluation{{< /g >}}, {{< g "rate-limiting" >}}rate limiting{{< /g >}} and {{< g "gitops" >}}GitOps{{< /g >}} delivery were already in place. The decision against the login was the real work, because it requires an application that limits its own costs. What is still missing cannot be measured without real users: how people who are not me talk to WuffChat.
+Operations had a gap as well. Shortly before the opening, after a planned rebuild of the server, all sites were not properly reachable for about half an hour, because a secret was still encrypted for the old server. I noticed it in the browser, because there was no alert for it.
+
+WuffChat is public all the same, as a free preview. For a service that others rely on, both points would have to be judged differently. What the test set cannot show either: how people who did not build WuffChat talk to it.
+
+**What I take away from this:** Before the public release candidate there were an {{< g "evaluation" >}}evaluation{{< /g >}} with a threshold set beforehand, limits against abuse and a prepared way to switch it off. What is still missing afterwards should be named openly, here an edge case in the test set and the alerting. Whether that is enough for the opening depends on what a mistake means for the users.

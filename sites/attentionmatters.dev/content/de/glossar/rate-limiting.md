@@ -1,11 +1,16 @@
 ---
 title: "Rate Limiting"
-description: "Was ist Rate Limiting? Eine Begrenzung, wie viele Anfragen ein Nutzer oder eine Adresse in einem Zeitraum stellen darf."
+seoTitle: "Was ist Rate Limiting? Einfach erklärt"
+description: "Rate Limiting begrenzt, wie viele Anfragen in einem Zeitraum erlaubt sind. Was am Limit passiert und warum es allein die Kosten einer KI nicht deckelt."
 match: ["Rate Limiting"]
 ---
 
-Rate Limiting begrenzt, wie oft jemand eine Schnittstelle in einem Zeitraum aufrufen darf, etwa zehn Nachrichten pro Minute. Es schützt vor Überlastung, vor Missbrauch und bei KI-Anwendungen vor allem vor unkontrollierten Kosten, weil jede Anfrage ein Sprachmodell aufruft.
+Rate Limiting begrenzt, wie viele Anfragen jemand in einem bestimmten Zeitraum stellen darf, zum Beispiel hundert pro Stunde. Gezählt wird etwa nach Nutzerkonto, Sitzung oder Internetadresse.
 
-Ein Freibad macht das mit dem Drehkreuz: Es lässt Menschen nur im Takt hinein, und wer zu schnell nachdrängt, wartet draußen.
+Ein Freibad macht das mit dem Drehkreuz: Es lässt Menschen nur im Takt hinein, und wer zu schnell nachdrängt, wird abgewiesen und muss es später noch einmal versuchen.
 
-Typisch sind mehrere Grenzen nebeneinander, pro Minute, pro Stunde und pro Tag, gezählt nach Sitzung oder Adresse. Ein hartes Tagesbudget darunter fängt ab, was durch die Zählung rutscht.
+Ist das Limit erreicht, lehnt der Dienst weitere Anfragen ab, bis wieder welche erlaubt sind. Im Web gibt es dafür den Statuscode 429 („Too Many Requests“), und die Antwort kann mit `Retry-After` sagen, wann ein neuer Versuch lohnt. Für Menschen gehört ein verständlicher Hinweis dazu, sonst sieht die Grenze aus wie ein Fehler.
+
+Bei WuffChat, einem Chatbot für Hundehalter, gilt ein Limit pro Internetadresse, damit ein einzelner Absender nicht beliebig viele Antworten des Sprachmodells auslöst.
+
+Die Gesamtkosten deckelt das allein nicht. Viele Absender bleiben jeder für sich unter dem Limit und verbrauchen zusammen trotzdem viel. Deshalb liegt bei WuffChat zusätzlich ein Budget über allen Anfragen. Wie beides zusammenspielt, steht im [Beitrag zur Öffnung des Chats](/de/journal/2026-12-11-wuffchat-probegespraeche/).
