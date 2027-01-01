@@ -1,6 +1,7 @@
 ---
 title: "Zwei Kurswechsel an einem Tag"
-description: "Wie zwei neue ADRs Hosting und Sprachmodell von WuffChat geändert haben, ohne die alten Entscheidungen zu überschreiben."
+seoTitle: "Architekturentscheidung ändern, ohne die alte zu verlieren"
+description: "Eine Architekturentscheidung ändert sich, und die alte Begründung soll erhalten bleiben. Wie ein neuer ADR den alten ablöst, an zwei Beispielen."
 date: 2026-12-08
 draft: false
 textLang: "de"
@@ -10,18 +11,24 @@ tags: ["wuffchat", "adr", "fruehlux", "openai", "hosting"]
 
 ## Kontext
 
-Ein Kurswechsel ist am billigsten, bevor es Code gibt, so wie man die Route eines Schiffs am leichtesten ändert, bevor es ablegt. Im November hatten wir als Architekturentscheidung ({{< g "adr" >}}ADR{{< /g >}}) festgehalten, dass WuffChat wie V2 auf Scalingo läuft und ein Modell von Anthropic nutzt. Bis zum 8. Dezember hatte sich das Ziel aber geändert: Meine Anwendungen sollen auf fruehlux laufen, meiner eigenen {{< g "kubernetes" >}}Kubernetes{{< /g >}}-Plattform bei Hetzner. Anwendungscode, API-Konto und Schlüssel gab es zu diesem Zeitpunkt noch nicht.
+Wenn sich eine Architekturentscheidung ändert, liegt es nahe, das alte Dokument einfach anzupassen. Dann weiß aber später niemand mehr, warum es einmal anders war.
+
+Bei WuffChat, meinem Chatbot für Hundehalter, standen am 8. Dezember gleich zwei solche Änderungen an. Im November hatten wir festgehalten, dass er beim Anbieter Scalingo laufen und ein Sprachmodell von Anthropic nutzen soll. Inzwischen wollte ich meine Anwendungen auf meiner eigenen Plattform fruehlux betreiben, und beim Sprachmodell habe ich mich für OpenAI entschieden.
 
 ## Vorgehen
 
-Wir haben die alten Entscheidungen nicht geändert, sondern durch neue abgelöst, sodass beide mit ihrer Begründung stehen bleiben.
+Wir führen solche Entscheidungen als {{< g "adr" >}}ADR{{< /g >}}, und dafür gilt eine Regel wie in einem Logbuch: Ein alter Eintrag wird nicht überschrieben. Wer den Kurs ändert, schreibt einen neuen dazu.
 
-[ADR-007](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) verlegt das Hosting auf fruehlux, mit einer klaren Aufteilung: dogbot baut und testet ein Container-Image, und fruehlux soll es per {{< g "gitops" >}}GitOps{{< /g >}} ausliefern: Git beschreibt den gewünschten Zustand, und der Cluster gleicht sich daran an, ohne Deployment von Hand. Starten und Stoppen ist damit eine Änderung in Git. Für Absprachen zwischen den Projekten haben wir einen Ordner im dogbot-Repository angelegt, in dem fruehlux Fragen stellt und dogbot sie per Pull Request beantwortet.
+Für das Hosting heißt das: [ADR-007](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) löst ADR-004 ab. Im neuen Dokument steht, was sich am Ziel geändert hat, welche drei Möglichkeiten es gab und was die Wahl kostet. WuffChat hängt damit davon ab, dass fruehlux rechtzeitig so weit ist, und an diesem Tag fehlte dort noch der Weg, eine Anwendung aus einem anderen Repository auszuliefern.
 
-[ADR-008](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) legt am selben Abend fest, dass WuffChat und der Bewerter der {{< g "evaluation" >}}Evaluation{{< /g >}} über die OpenAI-API laufen, mit einem Konto, einem Schlüssel und einem Ausgabenlimit.
+Für das Sprachmodell gilt dieselbe Regel: [ADR-008](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) löst [ADR-006](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-006-runtime-model-anthropic-claude.md) ab. Der neue Eintrag ist hier kürzer und nennt vor allem die Folgen, zum Beispiel dass Entwicklung und Betrieb nun an zwei verschiedenen KI-Anbietern hängen. Am alten ADR ändert sich nur der Status. Dort steht jetzt „abgelöst durch ADR-008“, Begründung und Folgen von damals bleiben lesbar.
+
+Mit dem neuen ADR allein ist es nicht getan. Beim Sprachmodell nannten auch die Arbeitsregeln für die KI und die Anforderungen an den Betrieb noch die alte Wahl. Beides haben wir im selben Zug angepasst.
 
 ## Ergebnis
 
-Beide Wechsel kosteten keine Nacharbeit am Code, weil sie vor der ersten Zeile Anwendungscode kamen. Der Preis steht in den ADRs: Der MVP von WuffChat hängt seitdem an den Stories von fruehlux, und Entwicklung und Betrieb laufen über zwei Anbieter mit getrennten Rechnungen. Dafür wird WuffChat zum ersten echten Testfall für fruehlux.
+Beide Wechsel brauchten keine Nacharbeit am Code, denn Anwendungscode gab es noch nicht. Später wäre das wohl anders gewesen. Umso wichtiger ist dann, dass jemand nachlesen kann, welche Gründe einmal galten und welche davon weggefallen sind.
 
-**Was ich daraus mitnehme:** Eine geänderte Architekturentscheidung bekommt einen neuen ADR, der den alten ablöst (superseded), statt ihn zu überschreiben. So bleibt die Historie lesbar, und die Konsequenzen der neuen Entscheidung stehen offen da, auch die unbequemen.
+Damit ist nicht gesagt, dass die neuen Entscheidungen besser sind. Die ADRs halten nur fest, was bekannt war, als ich entschieden habe.
+
+**Was ich daraus mitnehme:** Eine geänderte Architekturentscheidung bekommt einen neuen ADR, der den alten ablöst (superseded) und auf ihn verweist. Er sollte den Anlass, die Alternativen und auch die unbequemen Folgen nennen. Im selben Pull Request, also im selben Änderungspaket, werden die Stellen angepasst, an denen die alte Entscheidung noch als Regel steht.
