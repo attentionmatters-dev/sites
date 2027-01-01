@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "terraform"]
-sourceHash: "05dc518011d9210f"
+sourceHash: "c1b60bb31312f96b"
 machineTranslated: true
 ---
 
@@ -20,12 +20,12 @@ Until 10 December, visitors could not reach the cluster of fruehlux, my cloud pl
 A permanent house number also needs a door. We needed three things:
 
 - **A fixed address:** It no longer belongs to the server but is managed separately. A new server takes it over, and it is protected against accidental deletion.
-- **An entrance (ingress):** Traefik receives all requests and passes them on depending on the domain. It is [already included](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_traefik_values.py) in our {{< g "kubernetes" >}}Kubernetes{{< /g >}} variant, and ingress-nginx, long the usual choice, is no longer maintained. Anyone who arrives without encryption is redirected to HTTPS.
+- **An entrance (ingress):** Traefik receives the requests of web visitors and passes them on depending on the domain. It is [already included](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_traefik_values.py) in our {{< g "kubernetes" >}}Kubernetes{{< /g >}} variant, and ingress-nginx, long the usual choice, is no longer maintained. Anyone who arrives without encryption is redirected to HTTPS.
 - **Certificates for HTTPS (TLS):** cert-manager fetches them automatically from Let’s Encrypt. Every new domain starts with a test certificate, so that a mistake does not use up the limited number of real ones.
 
 Managing the cluster does not go through this door.
 
-It became tricky when the running server was to get its fixed address. {{< g "terraform" >}}Terraform{{< /g >}} shows a plan before every change, and this one looked harmless: a small adjustment to the server, no rebuild. Only the code of the provider, that is, the component Terraform uses to control our hosting provider, showed what would have happened. It would have switched the server off, taken its address away and tried to delete it. There was protection against the deletion, but not against the switching off.
+It became tricky when the running server was to get its fixed address. {{< g "terraform" >}}Terraform{{< /g >}} shows a plan in our process before a change is accepted, and this one looked harmless: a small adjustment to the server, no rebuild. Only the code of the provider, that is, the component Terraform uses to control our hosting provider, showed what would have happened. It would have switched the server off, taken its address away and tried to delete it. There was protection against the deletion, but not against the switching off.
 
 The change was not even necessary, because the server already had the addresses. So we told Terraform to skip this field. For this pull request, we also agreed: if the plan still shows any change to the server, it is not accepted.
 

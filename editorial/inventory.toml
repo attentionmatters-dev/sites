@@ -137,7 +137,7 @@ question = "Wie sichere ich die Werkzeuge ab, die meine Software prüfen?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "d626fd5c333b"
+text = "b05adaff5cab"
 
 [journal."2026-12-06-klarflux-zwei-rollen"]
 date = "2026-12-06"
@@ -365,7 +365,7 @@ question = "Wie bekommt ein Cluster eine sichere öffentliche Adresse?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "f4f638823528"
+text = "99b6fbe543cb"
 
 [journal."2026-12-10-wuffchat-koeder"]
 date = "2026-12-10"
@@ -465,7 +465,7 @@ question = "Woran erkenne ich, dass eine Plattform bereit für den Betrieb ist?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "e93256c63d93"
+text = "4bbd55d33342"
 
 [journal."2026-12-12-wuffchat-release-candidate"]
 date = "2026-12-12"
@@ -896,7 +896,7 @@ question = "Was ist ein Release Candidate?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "6611c32180af"
+text = "547cd04a2eaf"
 
 [glossary."runbook"]
 sources = [

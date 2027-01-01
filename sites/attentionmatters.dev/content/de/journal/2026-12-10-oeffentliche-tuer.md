@@ -18,12 +18,12 @@ Bis zum 10. Dezember war der Cluster von fruehlux, meiner Cloud-Plattform, für 
 Zur festen Hausnummer gehört auch eine Tür. Wir brauchten drei Dinge:
 
 - **Eine feste Adresse:** Sie gehört jetzt nicht mehr zum Server, sondern wird einzeln verwaltet. Ein neuer Server übernimmt sie, und gegen versehentliches Löschen ist sie geschützt.
-- **Einen Eingang (Ingress):** Traefik nimmt alle Anfragen an und leitet sie je nach Domain weiter. Es ist bei unserer {{< g "kubernetes" >}}Kubernetes{{< /g >}}-Variante [schon dabei](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_traefik_values.py), und das lange übliche ingress-nginx wird nicht mehr gepflegt. Wer ohne Verschlüsselung kommt, wird auf HTTPS umgeleitet.
+- **Einen Eingang (Ingress):** Traefik nimmt die Anfragen von Besuchern aus dem Web an und leitet sie je nach Domain weiter. Es ist bei unserer {{< g "kubernetes" >}}Kubernetes{{< /g >}}-Variante [schon dabei](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_traefik_values.py), und das lange übliche ingress-nginx wird nicht mehr gepflegt. Wer ohne Verschlüsselung kommt, wird auf HTTPS umgeleitet.
 - **Zertifikate für HTTPS (TLS):** cert-manager holt sie automatisch bei Let's Encrypt. Jede neue Domain beginnt mit einem Testzertifikat, damit ein Fehler nicht die begrenzte Zahl echter Zertifikate aufbraucht.
 
 Die Verwaltung des Clusters läuft nicht durch diese Tür.
 
-Heikel wurde es, als der laufende Server seine feste Adresse bekommen sollte. {{< g "terraform" >}}Terraform{{< /g >}} zeigt vor jeder Änderung einen Plan, und der sah harmlos aus: eine kleine Anpassung am Server, kein Neubau. Erst im Code des Providers, also des Bausteins, mit dem Terraform unseren Hoster steuert, stand, was dafür geschehen wäre. Er hätte den Server ausgeschaltet, ihm die Adresse abgenommen und versucht, sie zu löschen. Gegen das Löschen gab es einen Schutz, gegen das Ausschalten nicht.
+Heikel wurde es, als der laufende Server seine feste Adresse bekommen sollte. {{< g "terraform" >}}Terraform{{< /g >}} zeigt in unserem Ablauf vor der Übernahme einen Plan, und der sah harmlos aus: eine kleine Anpassung am Server, kein Neubau. Erst im Code des Providers, also des Bausteins, mit dem Terraform unseren Hoster steuert, stand, was dafür geschehen wäre. Er hätte den Server ausgeschaltet, ihm die Adresse abgenommen und versucht, sie zu löschen. Gegen das Löschen gab es einen Schutz, gegen das Ausschalten nicht.
 
 Die Änderung war gar nicht nötig, denn der Server hatte die Adressen bereits. Wir haben Terraform deshalb angewiesen, dieses Feld zu übergehen. Für diesen Pull Request galt außerdem: Zeigt der Plan noch irgendeine Änderung am Server, wird er nicht übernommen.
 

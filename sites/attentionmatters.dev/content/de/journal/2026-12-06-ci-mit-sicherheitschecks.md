@@ -23,14 +23,14 @@ Wir nutzen Trivy trotzdem. Es sucht im Repository nach Passwörtern und nach bek
 - **Prüfsumme:** Bei {{< g "terraform" >}}Terraform{{< /g >}} und Trivy vergleicht [ein Skript](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/install_tools.sh) nach dem Herunterladen den digitalen Fingerabdruck der Datei. Weicht der Fingerabdruck ab, bricht die Installation ab.
 - **Kein stilles Überspringen:** Fehlt in der CI ein Werkzeug, schlägt die Prüfung fehl. Ohne diese Regel sähe ein Lauf ohne Scanner genauso grün aus wie einer ohne Funde.
 
-Nicht jede Regel von Checkov passt zu einer kleinen Plattform. Beim ersten Durchlauf prüfte Checkov den Code für unseren Cloud-Speicher und dessen Zugriffsrechte. Von 27 Regeln waren 21 erfüllt, sechs habe ich bewusst ausgenommen. Eine davon verlangt eine zweite Kopie in einer anderen Region, obwohl ältere Stände schon gegen Verlust schützen. Jede Ausnahme steht mit Begründung direkt neben der Stelle im Code.
+Nicht jede Regel von Checkov passt zu einer kleinen Plattform. Beim ersten Durchlauf prüfte Checkov den Code für unseren Cloud-Speicher und dessen Zugriffsrechte. Von 27 Regeln waren 21 erfüllt, sechs habe ich bewusst ausgenommen. Jede Ausnahme steht mit Begründung direkt neben der Stelle im Code.
 
 ## Ergebnis
 
-Ob die Prüfung anschlägt, haben wir mit einem absichtlich eingebauten AWS-Schlüssel getestet. Trivy fand ihn, und die Prüfung schlug fehl.
+Ob die Prüfung anschlägt, haben wir damals mit einem absichtlich eingebauten Testschlüssel im Format von AWS ausprobiert. Trivy fand ihn, und die Prüfung schlug fehl.
 
 Ein Beweis für die Sicherheit der Werkzeuge ist das nicht. Die Prüfsumme zeigt nur, dass wir genau die Datei bekommen, die wir eingetragen haben. War diese schon beim Hersteller verändert, hilft sie nicht. Und feste Versionen veralten, wenn sich niemand um Updates kümmert.
 
-Die Prüfung kann auch rot werden, obwohl sich am Code nichts geändert hat. Dann ist seit dem letzten Lauf eine Lücke in einer Abhängigkeit bekannt geworden, und genau das soll sie melden.
+Die Prüfung kann auch rot werden, obwohl sich am Code nichts geändert hat. Manchmal ist nur ein Werkzeug oder ein Dienst gestört. Es kann aber auch seit dem letzten Lauf eine Lücke in einer Abhängigkeit bekannt geworden sein, und genau das soll sie melden.
 
 **Was ich daraus mitnehme:** Supply Chain Security gilt auch für die Sicherheitswerkzeuge in der CI: feste Versionen (Version Pinning), geprüfte Prüfsummen und ein Abbruch, wenn ein Werkzeug fehlt. Ausnahmen von automatisch geprüften Regeln (Policy as Code) gehören mit Begründung neben die Ressource, damit aus einer Ausnahme keine Gewohnheit wird.
