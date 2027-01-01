@@ -1,4 +1,4 @@
-"""The glossary template with and without its optional front matter (see README)."""
+"""The templates of glossary and journal with and without optional front matter (see README)."""
 
 from __future__ import annotations
 
@@ -31,6 +31,18 @@ Plain is a term without additions, next to {{< g "probe" >}}Probe{{< /g >}}.
 """
 
 
+PATHS = ("glossar/probe", "glossar/plain", "journal/post-plain", "journal/post-figure")
+POST = """---
+title: "Post"
+description: "A post for the test of its figure."
+date: 2026-12-01
+projects: ["klarflux"]
+%s---
+
+The text.
+"""
+
+
 @pytest.fixture(scope="module")
 def pages(tmp_path_factory: pytest.TempPathFactory) -> dict[str, str]:
     hugo = shutil.which("hugo")
@@ -42,11 +54,14 @@ def pages(tmp_path_factory: pytest.TempPathFactory) -> dict[str, str]:
     glossary = work / "sites/example/content/de/glossar"
     (glossary / "probe.md").write_text(RICH, "utf-8")
     (glossary / "plain.md").write_text(PLAIN, "utf-8")
+    journal = work / "sites/example/content/de/journal"
+    (journal / "post-plain.md").write_text(POST % "", "utf-8")
+    (journal / "post-figure.md").write_text(POST % 'figure: "skeptical"\n', "utf-8")
     command = [hugo, "--quiet", "--panicOnWarning", "--destination", str(work / "out")]
     subprocess.run(command, cwd=work / "sites/example", check=True)  # noqa: S603
     return {
-        name: (work / f"out/de/glossar/{name}/index.html").read_text("utf-8")
-        for name in ("probe", "plain")
+        path.rsplit("/", 1)[-1]: (work / "out/de" / path / "index.html").read_text("utf-8")
+        for path in PATHS
     }
 
 
@@ -70,7 +85,7 @@ def test_a_plain_entry_stays_whole(pages: dict[str, str]) -> None:
     html = pages["plain"]
     assert re.search(r'<h1[^>]* itemprop="name">Plain</h1>', html)
     assert "Plain is a term without additions," in html
-    assert 'src="/images/indi/explaining.webp"' in html
+    assert 'src="/images/indi/puzzling.webp"' in html
     for extra in ("<mark>", 'class="card"'):
         assert extra not in html
 
@@ -79,3 +94,8 @@ def test_references_stand_in_the_side_card(pages: dict[str, str]) -> None:
     side = pages["probe"].split('<div class="side">', 1)[1]
     assert "Kommt vor in" in side
     assert '<a class="row" href="/de/glossar/plain/">' in side
+
+
+def test_a_post_can_choose_its_figure(pages: dict[str, str]) -> None:
+    assert 'src="/images/indi/experimenting.webp"' in pages["post-plain"]
+    assert 'src="/images/indi/skeptical.webp"' in pages["post-figure"]

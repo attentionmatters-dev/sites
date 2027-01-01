@@ -13,7 +13,7 @@
     {{ with $p.question }}<h1 class="ptitle big">{{ partial "accent.html" (dict "text" . "accent" $p.questionAccent) }}</h1>
     {{- else }}<h1 class="ptitle big" itemprop="name">{{ .Title }}</h1>{{ end }}
     {{ with $p.short }}<p class="psub short" itemprop="description">{{ replace (htmlEscape .) (htmlEscape $.Title) (printf "<mark>%s</mark>" (htmlEscape $.Title)) 1 | safeHTML }}</p>{{ end }}
-    {{ partial "indi.html" ($p.figure | default "explaining") }}
+    {{ partial "indi.html" ($p.figure | default "puzzling") }}
   </header>
   {{ partial "wave.html" . }}
   {{ if not $p.short }}<meta itemprop="description" content="{{ .Description }}">{{ end }}

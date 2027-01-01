@@ -49,7 +49,7 @@ The pages follow the light or dark mode of the device. Five areas lead through t
 
 The look is called "Magazin und Welle"; its rules and drawings live in the design system. Every page starts with a warm field closed by one band of four parallel strands in the project colours (`partials/wave.html`, from the design system). Below, a reading column stands beside one coloured card (`.cols`, `.card`), on phones the card follows the text. Lists are rows with lines. Playfair Display (bold italic) stresses a few words only: `titleAccent` on the home page and `outcomeAccent` on a project page name words of the title or outcome (`partials/accent.html`), and the headings of the side cards use it.
 
-The figure Indi stands once in the head of a page (`partials/indi.html`): friendly where visitors arrive (home, applications, journal), explaining on glossary pages and posts, skeptical on the questions page. Pages with a project mark or the portrait in that place, and the legal pages, go without.
+The figure Indi stands once in the head of a page (`partials/indi.html`), with one pose per kind of page: waving (home), exploring with binoculars (applications), doubting (questions), reading (glossary), puzzling (glossary entry), experimenting (post) and friendly (journal). An entry or a post can name another pose from `themes/attention-matters/assets/images/indi/` in its front matter as `figure`; explaining and skeptical are kept for that. A name without a file fails the build. Pages with a project mark or the portrait in that place, and the legal pages, go without.
 
 A glossary term links to the worked example of an application that carries its key (`example.id` in the application's front matter), the example links to the posts that use it, the card beside it back to the term, and every post links to its application (`partials/practice-card.html`). A term's side column also lists every post and entry that links to it, newest first.
 
@@ -59,7 +59,7 @@ A glossary entry can carry more, all of it optional and written in the editorial
 | --- | --- |
 | `question`, `questionAccent` | Heading in the reader's words and the words of it in italics; the term moves to the line above |
 | `short` | Definition below the heading, with the term marked; take it out of the text, so that it stands on the page once |
-| `figure` | Pose of Indi beside the term, `themes/attention-matters/assets/images/indi/<figure>.webp`; `explaining` without it |
+| `figure` | Pose of Indi beside the term, `themes/attention-matters/assets/images/indi/<figure>.webp`; `puzzling` without it |
 
 Without them the term is the heading and the text stays whole; `tools/test_glossary_page.py` builds both forms.
 
