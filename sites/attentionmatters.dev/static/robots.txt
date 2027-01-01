@@ -1,8 +1,13 @@
 # attentionmatters.dev is open to search engines and to AI assistants that
 # search and cite pages. Crawlers that collect training data are kept out for
 # now (owner, 2026-12-12); the legal pages carry their own noindex.
+# /opt-out/ is for internal use and closed to all crawlers and assistants
+# (owner, 2027-01-01); a group of its own needs the lines again.
 
 User-agent: *
+Disallow: /opt-out/
+Disallow: /de/opt-out/
+Disallow: /en/opt-out/
 Allow: /
 
 # Search and retrieval for AI assistants (allowed, listed for clarity)
@@ -12,6 +17,9 @@ User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
+Disallow: /opt-out/
+Disallow: /de/opt-out/
+Disallow: /en/opt-out/
 Allow: /
 
 # Model training
