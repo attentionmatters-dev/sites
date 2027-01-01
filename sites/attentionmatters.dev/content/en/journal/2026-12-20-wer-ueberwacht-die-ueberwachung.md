@@ -1,34 +1,39 @@
 ---
 title: "Who watches the watchers?"
-description: "How I separated fruehlux monitoring from the cluster: Prometheus, Grafana and Loki on separate infrastructure, metrics pushed over Tailscale, and a Dead Man's Switch at healthchecks.io."
+seoTitle: "Monitoring down? How to notice in time"
+description: "If the monitoring itself fails, it goes quiet, and that looks like a healthy system. A dead man’s switch turns the silence into an alarm."
 date: 2026-12-20
 publishDate: 2026-12-22T00:00:00+01:00
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "monitoring", "observability", "prometheus", "grafana", "alerting", "dead-mans-switch"]
-sourceHash: "26a7fa6c7a87fa02"
+sourceHash: "0e90f0cc207e95e6"
 machineTranslated: true
 ---
 
 ## Context
 
-Monitoring that runs on the server it is watching goes down with it. It is like an alarm system on the same circuit as the house: if the power fails, the siren falls silent too.
+Monitoring that runs on the server it watches goes down with it. That is like a burglar alarm on the same circuit as the house: if the power fails, the siren stays silent, too.
 
-That is exactly how fruehlux was planned at first: Prometheus, Grafana and Loki, the usual tools for metrics, dashboards and logs, were supposed to run in the cluster, alongside the apps. So I decided to run the monitoring on separate infrastructure (ADR-0034). It is now the control room, where the alarm system is connected.
+That was the first plan for fruehlux, my cloud platform. I decided against it, and the monitoring now runs separately from the platform. But that only moved the question: who notices when the monitoring itself fails? Nobody misses an alert that is never sent.
 
 ## Approach
 
-A control room outside still needs to know what is happening in the house. If a security guard drives past regularly and checks, the house needs a door that is open for them. If, on the other hand, the system in the house reports to the control room of its own accord, all the doors can stay shut. In monitoring, that means pull or push, and we chose push. Grafana Alloy, a small agent in the cluster, collects metrics and logs and sends them via Remote Write over Tailscale, a private network between the machines, to the monitoring infrastructure. That means no new port is open on the server, and after rebuilding the cluster, nothing needs to be changed on the monitoring side. If the other end is briefly unavailable, Alloy buffers the data and sends it later.
+The answer is a sign of life, a so-called heartbeat, that has to arrive regularly. Train drivers know this from the {{< g "totmannschalter" >}}dead man’s switch{{< /g >}}, and monitoring uses the same name: if they do not confirm at short intervals that they are there, the train brakes. It is not the signal that triggers something, but its absence.
 
-But that only shifted the original question: who notices if the control room itself fails? An alarm that is never sent is noticed by nobody. The answer comes from the railways: it is the train driver’s {{< g "totmannschalter" >}}dead man’s switch{{< /g >}}, and monitoring uses the same name. It is not an alarm that triggers the message, but a missing sign of life. Every five minutes, Grafana sends a heartbeat to healthchecks.io, a service outside my infrastructure. If it goes missing for more than a quarter of an hour because the monitoring server, its internet connection, Prometheus or Grafana fail, healthchecks.io raises the alarm itself.
+Our chain has three links:
 
-When an alarm fires is defined in advance, as code in the repository.
+1. **The platform** sends its readings to the monitoring of its own accord (push). If nothing arrives for ten minutes, the monitoring raises the alarm.
+2. **The monitoring** sends [a sign of life every five minutes](https://github.com/attentionmatters-dev/fruehlux/blob/main/monitoring/grafana/provisioning/alerting/policies.yaml) to an external service that has nothing to do with my infrastructure. It only goes out as long as Prometheus, which collects the readings, and Grafana, which triggers the alerts, are working.
+3. **The external service** waits for this signal. If it fails to arrive for around a quarter of an hour, the service sends me a message.
 
 ## Result
 
-Since 20 December, monitoring has been running separately from the cluster. If the server fails, monitoring carries on and reports it by push notification to my phone. If monitoring fails, the dead man’s switch reports it.
+The chain has been in operation since 20 December. Beforehand, we tried it out on a test system, still without the external service: the first sign of life arrived about a minute after the start. That shows that the signal is sent. It does not yet play through an outage up to the message to me.
 
-It is not free, of course: a second infrastructure needs maintenance too.
+However, the sign of life only says that the path on which it is sent works, and not that every rule and every notification does. Whether the applications are well has to be checked by other rules, for example whether a website answers. Nor does it notice a rule that is set up wrongly.
 
-**What I take from this:** monitoring belongs on separate infrastructure, otherwise it fails together with what it is watching. Push instead of pull keeps the server’s attack surface small, and a Dead Man's Switch at an external service answers the question of who watches the watchers.
+And the chain ends somewhere. If the external service fails at the same time as the monitoring, or if the route by which both notify me is disrupted, I learn nothing. This gap remains, because someone would have to watch a third system, too. And even the separate monitoring needs looking after.
+
+**What I take away from this:** If you want to notice that a server has failed, you need monitoring on separate infrastructure and a dead man’s switch at an independent service. The heartbeat must come from the alerting chain itself and not just from the server it runs on. It only shows that this one path works, and not that the whole monitoring is working or that the applications are healthy.
