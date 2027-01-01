@@ -1,11 +1,20 @@
 ---
 title: "Release Candidate"
-description: "Was ist ein Release Candidate? Eine Version, die als auslieferbar gilt und ab der nur noch Fehler behoben werden."
+seoTitle: "Was ist ein Release Candidate (RC)?"
+description: "Ein Release Candidate ist eine Version, die als fertig gilt und sich noch bewähren muss. Was vor der endgültigen Freigabe geprüft wird."
 match: ["Release Candidate", "Release Candidates"]
 ---
 
-Ein Release Candidate ist eine Version, die das Team für fertig hält. Ab diesem Punkt kommen keine neuen Funktionen mehr hinzu, nur noch Fehlerbehebungen. Bewährt sich der Stand für eine festgelegte Zeit, wird er zur stabilen Version.
+Ein Release Candidate, kurz RC, ist eine Version, die das Team für fertig hält, die aber noch nicht freigegeben ist. Ab diesem Punkt kommen keine neuen Funktionen mehr dazu, nur noch Fehlerbehebungen.
 
-Im Theater heißt das Generalprobe. Das Stück steht, Kostüme und Licht sind fertig, und jetzt zeigt sich, ob alles unter echten Bedingungen hält. Neue Szenen schreibt in dieser Phase niemand mehr.
+Im Theater ist das die Generalprobe. Das Stück steht, Licht und Kostüme sind fertig, aber vor der Premiere muss sich zeigen, ob alles zusammen funktioniert.
 
-In der Versionierung steht der Kandidat im Namen, etwa `1.0.0-rc.1`. Jeder schwerwiegende Fehler führt zu einem neuen Kandidaten, bis einer die Bewährungszeit übersteht.
+Was vor der Freigabe geprüft wird, legt das Team vorher fest. Manche Teams verlangen einen Teil davon schon, bevor eine Version Kandidat wird. Typisch sind:
+
+- **Prüfungen:** Alle Tests laufen durch, und bekannte schwere Fehler sind behoben.
+- **Betrieb:** Ausfälle werden bemerkt, und eine Wiederherstellung ist erprobt.
+- **Bewährungszeit:** Die Version läuft eine festgelegte Zeit ohne schweren Vorfall.
+
+Findet sich ein schwerer Fehler, wird er behoben, und es gibt einen neuen Kandidaten, zum Beispiel `1.0.0-rc.2` nach `1.0.0-rc.1`. Die Zahl am Ende zählt die Kandidaten. Bewährt sich einer, wird genau dieser Stand zur endgültigen Version. Ein Kandidat ist also noch keine Freigabe, und wer sie wann erteilt, sollte ebenfalls vorher feststehen.
+
+Welche Kriterien ich für meine eigene Plattform festgelegt habe, steht im Beitrag [Wann ist eine Plattform stabil?](/de/journal/2026-12-12-wann-ist-eine-plattform-stabil/)

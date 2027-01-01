@@ -1,29 +1,38 @@
 ---
 title: "Even the watchdog needs a watchdog"
-description: "How the fruehlux CI checks every change with Checkov and Trivy, and why the security tools themselves must be protected (Supply Chain Security)."
+seoTitle: "Supply chain security: protecting the tools in your CI"
+description: "A security scanner can itself become the way in. How fixed versions and checksums protect the tools that check a piece of software."
 date: 2026-12-06
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "ci", "sicherheit", "terraform", "checkov", "trivy", "supply-chain"]
-sourceHash: "dd00920a51e48568"
+sourceHash: "99ccf694b29d72a2"
 machineTranslated: true
 ---
 
 ## Context
 
-A security scanner sees everything, and that is exactly what makes it dangerous. Story 3 of fruehlux was the first one I led as an architect: I set the goal and the framework, the agents built it, and the CI checked it. The aim was for no change to reach `main` without passing through a security gate.
+A security scanner sees everything, and that is exactly what makes it dangerous. In fruehlux, my cloud platform, no change should be accepted before checking tools have looked at it. These tools run in the CI, that is, in the automatic checks on GitHub, and read all of the code there.
+
+In March 2026, the official extension that many projects use to include the scanner Trivy in GitHub was hijacked. Anyone who included it through one of the manipulated version tags let foreign code run in their own checks. The watchdog itself had then let the burglar in.
 
 ## Approach
 
-We put three tools into the CI. {{< g "terraform" >}}Terraform{{< /g >}} checks format and validity, Checkov checks the infrastructure code against security rules, and Trivy scans the repository for secrets and known vulnerabilities. On top of that, a lock in the Terraform state prevents two runs from changing the infrastructure at the same time. The same script runs locally and in GitHub, and if a tool is missing in the CI, it stops rather than silently skipping the check.
+We use Trivy all the same. It searches the repository for passwords and for known vulnerabilities. Then there is Checkov, which checks the code for the infrastructure against security rules. But we do without the extension and download the program ourselves. Three rules apply:
 
-Checkov also reports best practices that do not suit a small platform. I deliberately accepted six of 27 checks, for example the replication of the state bucket to a second region, because versioning already protects against loss and a second region would create more operational work than benefit for a small platform. Every exception is documented with a reason in the code, and I track their number in the weekly report.
+- **Fixed version:** Exactly the version we have entered runs, and not automatically the latest one.
+- **Checksum:** For {{< g "terraform" >}}Terraform{{< /g >}} and Trivy, [a script](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/install_tools.sh) compares the digital fingerprint of the file after the download. If the fingerprint differs, the installation stops.
+- **No silent skipping:** If a tool is missing in the CI, the check fails. Without this rule, a run without a scanner would look just as green as one without findings.
 
-The most important decision concerned the tools themselves. In March 2026, the official GitHub Action for Trivy was compromised and stole credentials from CI runs. A compromised scanner is a master key, so all our security tools run in fixed versions, and for Terraform and Trivy the checksum is verified before installation. If it does not match, the installation stops.
+Not every Checkov rule suits a small platform. In the first run, Checkov checked the code for our cloud storage and its access rights. Of 27 rules, 21 were met, and I deliberately exempted six. One of them demands a second copy in another region, although older versions already protect against loss. Every exception is explained right next to the place in the code.
 
 ## Result
 
-We tested the protection: when I deliberately added an AWS key, Trivy flagged it, and with a finding like that no change reaches `main`. Two situations have stayed with me. If the CI is red in the morning on a pull request, even though the change itself is not the cause, a vulnerability in a dependency has become known overnight, and that is exactly what we want. If Terraform reports "state locked", I first check whether another run is actually active, and only then unlock it.
+We tested whether the check raises the alarm with an AWS key that we had put there on purpose. Trivy found it, and the check failed.
 
-**What I take away:** Supply Chain Security also applies to the security tools in the CI: fixed versions, checksums, and stopping instead of silently skipping. Exceptions to policy-as-code rules (Checkov) belong next to the resource with a reason and in a metric, so that an exception does not become a habit.
+That does not prove that the tools are safe. The checksum only shows that we get exactly the file we have entered. If it had already been altered at the manufacturer’s end, the checksum does not help. And fixed versions become outdated if nobody takes care of updates.
+
+The check can also turn red although nothing in the code has changed. Then a vulnerability in a dependency has become known since the last run, and that is exactly what it is supposed to report.
+
+**What I take away from this:** Supply chain security also applies to the security tools in the CI: fixed versions (version pinning), verified checksums and a hard stop if a tool is missing. Exceptions to automatically checked rules (policy as code) belong next to the resource, with a reason, so that an exception does not become a habit.

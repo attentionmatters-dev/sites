@@ -128,16 +128,16 @@ text = "c5159f858189"
 date = "2026-12-06"
 projects = ["fruehlux"]
 sources = [
-  "fruehlux#5",
   "fruehlux#8",
+  "fruehlux:.github/workflows/ci.yml",
   "fruehlux:tools/install_tools.sh",
 ]
 state = "reviewed"
 question = "Wie sichere ich die Werkzeuge ab, die meine Software prüfen?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "5a700892fbfa"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "d626fd5c333b"
 
 [journal."2026-12-06-klarflux-zwei-rollen"]
 date = "2026-12-06"
@@ -358,22 +358,14 @@ text = "8e108b176d67"
 date = "2026-12-10"
 projects = ["fruehlux"]
 sources = [
-  "fruehlux#56",
-  "fruehlux#57",
-  "fruehlux#58",
-  "fruehlux#59",
-  "fruehlux#65",
-  "fruehlux#69",
-  "fruehlux:docs/architecture/adr/0018-ingress-and-tls.md",
-  "fruehlux:docs/architecture/adr/0019-platform-login-with-github.md",
-  "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
+  "fruehlux:tools/check_traefik_values.py",
 ]
 state = "reviewed"
 question = "Wie bekommt ein Cluster eine sichere öffentliche Adresse?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "49f11a65dc5a"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "f4f638823528"
 
 [journal."2026-12-10-wuffchat-koeder"]
 date = "2026-12-10"
@@ -466,15 +458,14 @@ text = "088889e8c6dc"
 date = "2026-12-12"
 projects = ["fruehlux"]
 sources = [
-  "fruehlux#106",
-  "fruehlux:docs/architecture/adr/0029-release-candidate-1-criteria.md",
+  "fruehlux:docs/roadmap.md",
 ]
 state = "reviewed"
 question = "Woran erkenne ich, dass eine Plattform bereit für den Betrieb ist?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "847c32e0e3d4"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "e93256c63d93"
 
 [journal."2026-12-12-wuffchat-release-candidate"]
 date = "2026-12-12"
@@ -897,14 +888,15 @@ text = "d091f55d8229"
 
 [glossary."release-candidate"]
 sources = [
-  "fruehlux:docs/architecture/adr/0029-release-candidate-1-criteria.md",
+  "fruehlux:docs/roadmap.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Release Candidate?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "bd90b089756c"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "6611c32180af"
 
 [glossary."runbook"]
 sources = [

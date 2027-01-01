@@ -1,29 +1,37 @@
 ---
 title: "When is a platform stable?"
-description: "How ADR-0029 sets testable criteria for a release candidate for fruehlux, with a Production Readiness Review and an SLO of 99 per cent."
+seoTitle: "Production readiness: when is a platform ready?"
+description: "“Stable” is a feeling as long as nobody writes down what it means. Which testable criteria show that a platform is ready for operation."
 date: 2026-12-12
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "release", "slo", "betrieb", "adr"]
-sourceHash: "bb9c41ee23e88348"
+sourceHash: "1a8e8f0df1025580"
 machineTranslated: true
 ---
 
 ## Context
 
-“Stable” is a feeling as long as no one writes down what it means. On fruehlux, my websites and WuffChat are now running, so the applications are further along than the operations beneath them. Of the nine MVP stories, six were finished and the seventh was almost done; what was still open were monitoring, {{< g "runbook" >}}runbook{{< /g >}} and an emergency drill. But my goal goes beyond the MVP: the platform should run without daily care and recover itself to the desired state after disruptions.
+“Stable” is a feeling as long as nobody writes down what it means. My websites and the chatbot WuffChat now run on fruehlux, my cloud platform. From the outside, that looks finished. But when all sites went down on 11 December after a planned rebuild, no alert warned me. I only noticed it from a certificate warning in the browser.
 
 ## Approach
 
-We first looked at how the industry handles this. A {{< g "release-candidate" >}}release candidate{{< /g >}} is a version that is considered fit for delivery, and from that point on only bug fixes are added. In operations, there is the Production Readiness Review, a checklist covering monitoring, alerts, runbooks, recovery and security.
+Whether a platform is ready can be checked with a list. When a house is built, that is the final inspection: nobody asks whether the house feels finished, you go through it together point by point. In software operations, such a list is called a production readiness review.
 
-Three paths were up for discussion: simply call the current state stable, define a release candidate with criteria and a probation period, or first build a complete enterprise base with signed images and a second environment. The first path was ruled out because the outage on 11 December was noticed in the browser, not by an alert. The third would have cost around four days and more memory on a server with 4 GB. So we went with the middle path.
+There were three options. We could simply have called the current state stable, but the unnoticed outage spoke against that. We could also have built a second environment and further safeguards first, which would have been too much at once for a small platform. I decided on the way in between: a {{< g "release-candidate" >}}release candidate{{< /g >}} with criteria that can be verified. The most important ones describe what must then be true:
 
-In house building, this is the final inspection: a list of points is ticked off, and then the warranty period begins, during which it becomes clear whether the house holds up. The criteria in ADR-0029 cover usage, operations, security and costs. For usage, every website must respond with a valid certificate, and a new version must reach the cluster within 30 minutes without any manual step. In operations, I am informed of an outage within 15 minutes on my phone, a rebuild brings all sites back within an hour, every alert has a runbook, and a drill with a deliberately introduced fault has been completed. The Service Level Objective is 99 per cent availability per month, measured from the outside. That works out at a little over seven hours of downtime, which sounds generous, but with a single server promising more would not be credible.
+- **Reachable:** Every address answers with a valid certificate, 99 per cent of the time, measured from the outside.
+- **Noticed:** I learn of an outage within 15 minutes.
+- **Recoverable:** A rebuild from scratch brings all sites back within an hour, without values copied by hand.
+- **Rehearsed:** There must be instructions for every alert, a {{< g "runbook" >}}runbook{{< /g >}}, and at least one exercise with a deliberately introduced fault must have taken place.
+
+99 per cent sounds like a lot, but it allows for a good seven hours of downtime a month. With a single server, I cannot seriously promise more. It is a target and not a guarantee, in technical terms a service level objective, or SLO for short.
 
 ## Result
 
-If all criteria are met, a pull request ticks them off with evidence, and my merge is the acceptance. The state then gets the version `v1.0.0-rc.1`, and if the platform remains free of a blocking incident for 14 days, that exact state becomes `v1.0.0`. The fruehlux roadmap therefore has a clear end, and the next things on the list are monitoring and the emergency drill.
+The list is in place, but it has not been met yet. [Our roadmap](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/roadmap.md#release-candidate-1) describes the way there. Above all, monitoring with alerts, the emergency exercise and a rebuild without manual steps are missing.
 
-**What I take from this:** release criteria in the style of a Production Readiness Review turn “stable” into a testable statement. An SLO has to match the architecture, and a probation period for the release candidate shows whether the criteria hold up in operations.
+Once there is evidence for every point, I sign off the state, and it becomes the release candidate. After that, only bug fixes go into the platform for 14 days, new versions of the applications are exempt. If it goes through this time without a serious incident, it becomes version 1.0. If one happens, there is a new candidate after the fix, and the period starts again.
+
+**What I take away from this:** A production readiness review turns “stable” into a statement that can be tested, and recovery belongs in it just as much as availability. A service level objective must suit the architecture, and only a trial period shows whether the criteria hold up in operation.

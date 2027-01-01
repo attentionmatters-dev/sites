@@ -1,6 +1,7 @@
 ---
 title: "Wann ist eine Plattform stabil?"
-description: "Wie ADR-0029 für fruehlux prüfbare Kriterien für einen Release Candidate festlegt, mit Production Readiness Review und einem SLO von 99 Prozent."
+seoTitle: "Production Readiness: Wann ist eine Plattform bereit?"
+description: "„Stabil“ ist ein Gefühl, solange niemand aufschreibt, was es heißt. Welche prüfbaren Kriterien zeigen, dass eine Plattform bereit für den Betrieb ist."
 date: 2026-12-12
 draft: false
 textLang: "de"
@@ -10,18 +11,25 @@ tags: ["fruehlux", "release", "slo", "betrieb", "adr"]
 
 ## Kontext
 
-„Stabil“ ist ein Gefühl, solange niemand aufschreibt, was es heißt. Auf fruehlux laufen inzwischen meine Websites und WuffChat, die Anwendungen sind also weiter als der Betrieb darunter. Von neun MVP-Stories waren sechs fertig und die siebte so gut wie, offen waren noch Überwachung, {{< g "runbook" >}}Runbook{{< /g >}} und Notfallübung. Mein Ziel geht aber über das MVP hinaus: Die Plattform soll ohne tägliche Pflege laufen und sich nach Störungen selbst wieder in den gewollten Zustand bringen.
+„Stabil“ ist ein Gefühl, solange niemand aufschreibt, was es heißt. Auf fruehlux, meiner Cloud-Plattform, laufen inzwischen meine Websites und der Chatbot WuffChat. Von außen sieht das fertig aus. Als am 11. Dezember nach einem geplanten Neuaufbau alle Seiten ausfielen, hat mich aber kein Alarm gewarnt. Bemerkt habe ich es erst an einer Zertifikatswarnung im Browser.
 
 ## Vorgehen
 
-Wir haben uns zuerst angesehen, wie die Branche das handhabt. Ein {{< g "release-candidate" >}}Release Candidate{{< /g >}} ist eine Version, die man für auslieferbar hält und ab der nur noch Fehlerbehebungen dazukommen. Im Betrieb gibt es dazu den Production Readiness Review, eine Checkliste aus Überwachung, Alarmen, Runbooks, Wiederherstellung und Sicherheit.
+Ob eine Plattform bereit ist, lässt sich mit einer Liste prüfen. Beim Hausbau ist das die Bauabnahme: Niemand fragt, ob sich das Haus fertig anfühlt, sondern man geht gemeinsam Punkt für Punkt durch. Im Betrieb von Software heißt so eine Liste Production Readiness Review.
 
-Drei Wege standen zur Wahl: den heutigen Stand einfach stabil nennen, einen Release Candidate mit Kriterien und Bewährungszeit oder vorher eine komplette Enterprise-Basis mit signierten Images und zweiter Umgebung. Der erste Weg schied aus, weil der Ausfall vom 11. Dezember im Browser aufgefallen war und nicht durch einen Alarm. Der dritte hätte rund vier Tage und mehr Speicher auf einem Server mit 4 GB gekostet. Also wurde es der mittlere Weg.
+Drei Wege standen zur Wahl. Wir hätten den heutigen Stand einfach stabil nennen können, aber dagegen sprach der unbemerkte Ausfall. Wir hätten auch erst eine zweite Umgebung und weitere Absicherungen bauen können, das wäre für eine kleine Plattform zu viel auf einmal gewesen. Entschieden habe ich mich für den Weg dazwischen: einen {{< g "release-candidate" >}}Release Candidate{{< /g >}} mit Kriterien, die sich nachprüfen lassen. Die wichtigsten beschreiben, was dann gelten muss:
 
-Beim Hausbau ist das die Bauabnahme: Eine Liste von Punkten wird abgehakt, und danach beginnt die Gewährleistung, in der sich zeigt, ob das Haus hält. Die Kriterien in ADR-0029 decken Nutzung, Betrieb sowie Sicherheit und Kosten ab. Bei der Nutzung antwortet jede Website mit gültigem Zertifikat, und eine neue Version ist binnen 30 Minuten ohne Handgriff auf dem Cluster. Im Betrieb erfahre ich einen Ausfall innerhalb von 15 Minuten auf dem Handy, ein Neuaufbau bringt alle Seiten binnen einer Stunde zurück, jeder Alarm hat ein Runbook, und eine Übung mit einem absichtlich eingebauten Fehler ist gelaufen. Als Service Level Objective gelten 99 Prozent Verfügbarkeit im Monat, von außen gemessen. Das sind gut sieben Stunden Ausfall, was großzügig klingt, aber mit einem einzelnen Server ist mehr nicht seriös zu versprechen.
+- **Erreichbar:** Jede Adresse antwortet mit gültigem Zertifikat, und das in 99 Prozent der Zeit, von außen gemessen.
+- **Bemerkt:** Von einem Ausfall erfahre ich innerhalb von 15 Minuten.
+- **Wiederherstellbar:** Ein Neuaufbau von null bringt alle Seiten innerhalb einer Stunde zurück, ohne von Hand kopierte Werte.
+- **Geübt:** Zu jedem Alarm muss es eine Anleitung geben, ein {{< g "runbook" >}}Runbook{{< /g >}}, und mindestens eine Übung mit einem absichtlich eingebauten Fehler muss gelaufen sein.
+
+99 Prozent klingt nach viel, erlaubt aber gut sieben Stunden Ausfall im Monat. Mehr kann ich mit einem einzelnen Server nicht seriös versprechen. Es ist ein Ziel und keine Garantie, in der Fachsprache ein Service Level Objective, kurz SLO.
 
 ## Ergebnis
 
-Sind alle Kriterien erfüllt, hakt ein Pull Request sie mit Nachweisen ab, und mein Merge ist die Abnahme. Der Stand bekommt dann die Version `v1.0.0-rc.1`, und bleibt die Plattform 14 Tage ohne blockierenden Vorfall, wird genau dieser Stand zu `v1.0.0`. Die Roadmap von fruehlux hat damit ein klares Ende, und als Nächstes stehen Überwachung und Notfallübung an.
+Die Liste steht, erfüllt ist sie noch nicht. Den Weg dorthin beschreibt [unsere Roadmap](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/roadmap.md#release-candidate-1). Es fehlen vor allem die Überwachung mit Alarmen, die Notfallübung und der Neuaufbau ohne Handgriffe.
 
-**Was ich daraus mitnehme:** Release-Kriterien nach dem Muster eines Production Readiness Review machen aus „stabil“ eine prüfbare Aussage. Ein SLO muss zur Architektur passen, und eine Bewährungszeit für den Release Candidate zeigt, ob die Kriterien im Betrieb halten.
+Sind alle Punkte belegt, nehme ich den Stand ab, und er wird zum Release Candidate. Danach kommen 14 Tage lang nur noch Fehlerbehebungen in die Plattform, neue Versionen der Anwendungen sind davon ausgenommen. Bleibt sie in dieser Zeit ohne schweren Vorfall, wird daraus Version 1.0. Passiert einer, gibt es nach der Behebung einen neuen Kandidaten, und die Frist beginnt von vorn.
+
+**Was ich daraus mitnehme:** Ein Production Readiness Review macht aus „stabil“ eine prüfbare Aussage, und die Wiederherstellung gehört genauso hinein wie die Erreichbarkeit. Ein Service Level Objective muss zur Architektur passen, und erst eine Bewährungszeit zeigt, ob die Kriterien im Betrieb halten.

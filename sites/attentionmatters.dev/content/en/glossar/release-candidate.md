@@ -1,13 +1,22 @@
 ---
 title: "Release Candidate"
-description: "What is a release candidate? A version that is considered ready to ship, after which only bugs are fixed."
+seoTitle: "What is a release candidate (RC)?"
+description: "A release candidate is a version that is considered finished and still has to prove itself. What is checked before the final release."
 match: ["Release Candidate", "Release Candidates"]
-sourceHash: "cb6a274a75a4e0ad"
+sourceHash: "499df437e4df565b"
 machineTranslated: true
 ---
 
-A release candidate is a version that the team considers finished. From this point on, no new features are added, only bug fixes. If the state proves itself over a set period of time, it becomes the stable version.
+A release candidate, or RC for short, is a version that the team considers finished but that has not been released yet. From this point on, no new features are added, only bug fixes.
 
-In theatre, this is called a dress rehearsal. The play is set, costumes and lighting are ready, and now it shows whether everything holds up under real conditions. No one writes any new scenes at this stage.
+In the theatre, this is the dress rehearsal. The play is ready, lighting and costumes are finished, but before the opening night it has to become clear whether everything works together.
 
-In versioning, the candidate appears in the name, for example `1.0.0-rc.1`. Every serious bug leads to a new candidate until one survives the trial period.
+The team decides in advance what is checked before the release. Some teams require part of it even before a version becomes a candidate. Typical points are:
+
+- **Checks:** All tests pass, and known serious bugs are fixed.
+- **Operation:** Outages are noticed, and a recovery has been rehearsed.
+- **Trial period:** The version runs for a set time without a serious incident.
+
+If a serious bug turns up, it is fixed and there is a new candidate, for example `1.0.0-rc.2` after `1.0.0-rc.1`. The number at the end counts the candidates. If one proves itself, exactly this state becomes the final version. So a candidate is not a release yet, and who grants it and when should also be settled in advance.
+
+The criteria I have set for my own platform are in the post [When is a platform stable?](/en/journal/2026-12-12-wann-ist-eine-plattform-stabil/)
