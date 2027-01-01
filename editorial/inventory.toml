@@ -405,7 +405,7 @@ question = "Wie viel Technik braucht eine Chat-Oberfläche?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "d706bc971f22"
+text = "bf884903aff9"
 
 [journal."2026-12-11-websites-aus-einem-repository"]
 date = "2026-12-11"
@@ -430,7 +430,7 @@ text = "828c00949361"
 [journal."2026-12-11-wuffchat-probegespraeche"]
 date = "2026-12-11"
 projects = ["WuffChat"]
-sources = ["fruehlux:docs/architecture/adr/0019-platform-login-with-github.md", "dogbot#80",
+sources = [ "dogbot#80",
   "dogbot#83",
   "fruehlux#86",
   "fruehlux#96",
@@ -442,7 +442,7 @@ question = "Wie öffne ich einen KI-Chat für alle, ohne dass die Kosten davonla
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "0423f4ec9acf"
+text = "4cebe6b63abb"
 
 [journal."2026-12-12-klarflux-release-candidate"]
 date = "2026-12-12"
@@ -498,6 +498,7 @@ text = "847c32e0e3d4"
 date = "2026-12-12"
 projects = ["WuffChat"]
 sources = [
+  "dogbot#73",
   "dogbot#83",
   "dogbot#84",
   "dogbot#86",
@@ -509,7 +510,7 @@ question = "Wann ist ein KI-Chat reif für die Öffentlichkeit?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "e24393432ddc"
+text = "ee714879b51b"
 
 [journal."2026-12-13-klarflux-fahrzeit"]
 date = "2026-12-13"
@@ -677,7 +678,7 @@ question = "Wie stelle ich sicher, dass der KI-Hinweis nach dem EU AI Act immer 
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "916f179a835e"
+text = "baafc5ff9ea1"
 
 [journal."2026-12-21-wuffchat-woechentliche-pruefung"]
 date = "2026-12-21"

@@ -17,7 +17,7 @@ tags: ["wuffchat", "fruehlux", "ki", "openai", "release"]
 
 Drei Fragen mussten vor der Öffnung beantwortet sein:
 
-- **Antwortet er gut genug?** Dafür gibt es ein {{< g "testset" >}}Testset{{< /g >}} mit 21 Szenarien und 163 Kriterien. Mindestens 85 Prozent der Kriterien sollen erfüllt sein ([ADR-005](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md)), und drei Grenzfälle, darunter ein Notfall beim Hund, sollen immer bestehen. Am 10. Dezember war beides erfüllt.
+- **Antwortet er gut genug?** Dafür gibt es ein {{< g "testset" >}}Testset{{< /g >}} mit 21 Szenarien und 163 Kriterien. Mindestens 85 Prozent der Kriterien sollen erfüllt sein ([ADR-005](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md)), und drei Grenzfälle, darunter ein Notfall beim Hund, sollen immer bestehen. Am 10. Dezember, also vor der Öffnung, war beides erfüllt: 88 Prozent über zwei Durchgänge, und alle drei Grenzfälle bestanden.
 - **Was kann Missbrauch anrichten?** Weil jede Antwort Geld kostet, hat der Chat [eigene Grenzen bekommen](/de/journal/2026-12-11-wuffchat-probegespraeche/), bevor der Login wegfiel.
 - **Lässt er sich wieder abschalten?** Die Auslieferung läuft über {{< g "gitops" >}}GitOps{{< /g >}}, Start und Stopp sind also eine Änderung im Repository.
 
@@ -25,7 +25,7 @@ Drei Fragen mussten vor der Öffnung beantwortet sein:
 
 Wie eine Generalprobe zeigte auch diese, was noch fehlt.
 
-Am Tag der Öffnung lief das Testset noch einmal, mit einem Kriterium, das wir an neue Erste-Hilfe-Texte angepasst hatten. Erfüllt waren 86,8 Prozent der Kriterien, gezählt über zwei Durchgänge. Das {{< g "quality-gate" >}}Quality Gate{{< /g >}} war trotzdem nicht bestanden: Im Notfall hat WuffChat in einem der beiden Durchgänge den Menschen nicht mit „du“ angesprochen. Der Rat selbst stimmte, nämlich sofort zum Tierarzt. Das klingt nach einer Kleinigkeit, aber bei den Grenzfällen soll es keine Ausnahme geben ([Ergebnis im Pull Request](https://github.com/attentionmatters-dev/dogbot/pull/86)). Der Punkt ist offen.
+Am 11. Dezember, dem Tag der Öffnung, lief das Testset noch einmal, diesmal mit einem Kriterium, das wir an neue Erste-Hilfe-Texte angepasst hatten. Erfüllt waren 86,8 Prozent der Kriterien, wieder über zwei Durchgänge gezählt. Das {{< g "quality-gate" >}}Quality Gate{{< /g >}} war diesmal trotzdem nicht bestanden: Im Notfall hat WuffChat in einem der beiden Durchgänge den Menschen nicht mit „du“ angesprochen. Der Rat selbst stimmte, nämlich sofort zum Tierarzt. Das klingt nach einer Kleinigkeit, aber bei den Grenzfällen soll es keine Ausnahme geben ([Ergebnis im Pull Request](https://github.com/attentionmatters-dev/dogbot/pull/86)). Am 12. Dezember, an dem ich das schreibe, ist dieser Punkt noch offen.
 
 Auch der Betrieb hatte eine Lücke. Kurz vor der Öffnung waren nach einem geplanten Neuaufbau des Servers alle Seiten etwa eine halbe Stunde nicht richtig erreichbar, weil ein Secret noch für den alten Server verschlüsselt war. Bemerkt habe ich es im Browser, denn einen Alarm gab es dafür nicht.
 
