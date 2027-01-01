@@ -301,7 +301,7 @@ question = "Wie testet man eine KI, die nicht jedes Mal gleich antwortet?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "359a82a8212b"
+text = "4e1e59b85b36"
 
 [journal."2026-12-09-wuffchat-strenger-bewerter"]
 date = "2026-12-09"
@@ -842,7 +842,7 @@ question = "Was ist ein Mock in Tests?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "1a0be3123701"
+text = "3d06316ab1ed"
 
 [glossary."oidc"]
 sources = [
@@ -904,7 +904,7 @@ question = "Was ist ein Quality Gate?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "4da275e0e553"
+text = "6fe9bb58480a"
 
 [glossary."rate-limiting"]
 sources = [
@@ -1012,7 +1012,7 @@ question = "Was ist ein Testset für ein KI-System?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "e5e3e8a82c8b"
+text = "f037a7bf572b"
 
 [glossary."threat-modeling"]
 sources = [

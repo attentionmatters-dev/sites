@@ -1,11 +1,11 @@
 ---
 title: "Mock"
 seoTitle: "Was ist ein Mock in Tests? Einfach erklärt"
-description: "Ein Mock ersetzt im Test einen echten Dienst durch eine Attrappe mit festen Antworten. Warum Tests damit grün sein können, obwohl der echte Aufruf scheitert."
+description: "Ein Mock ersetzt im Test einen echten Dienst durch eine Attrappe. Warum Tests damit grün sein können, obwohl der echte Aufruf scheitert."
 match: ["Mock", "Mocks"]
 ---
 
-Ein Mock ersetzt in einem Test einen echten Dienst durch eine Attrappe, die vorher festgelegte Antworten liefert. So laufen Tests schnell und ohne Netz, und sie prüfen genau die eigene Logik. Bei WuffChat zum Beispiel antwortet in solchen Tests kein Sprachmodell, sondern ein nachgebautes, das vorher festgelegte Sätze zurückgibt. Geprüft wird dann, ob die Anwendung die Anfrage richtig zusammensetzt.
+Ein Mock ersetzt in einem Test einen echten Dienst durch eine Attrappe. Oft liefert sie vorher festgelegte Antworten, und sie kann auch prüfen, ob sie so aufgerufen wurde wie erwartet. So laufen Tests schnell und ohne Netz, und sie prüfen genau die eigene Logik. Bei WuffChat zum Beispiel antwortet in solchen Tests kein Sprachmodell, sondern eine Attrappe namens FakeModel. Sie gibt vorher festgelegte Sätze zurück und merkt sich jede Anfrage. Der Test prüft dann, ob die Anwendung das richtige Modell, den Gesprächsverlauf und die Anweisungen mitgeschickt hat.
 
 Ein Mock ist wie ein Flugsimulator. Piloten trainieren darin gefährliche Situationen ohne Risiko, aber der Simulator kann nur, was seine Entwickler über das echte Flugzeug wussten. Kennt er eine Eigenheit nicht, lernt der Pilot sie erst in der Luft.
 

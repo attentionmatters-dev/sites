@@ -3,7 +3,7 @@ title: "Test set"
 seoTitle: "Test sets for AI systems: what belongs in them"
 description: "A test set is a fixed collection of test cases with expected behaviour. It lets you compare two versions of an AI system. And what it does not show."
 match: ["Testset", "Testsets"]
-sourceHash: "7c419c091bc88fa3"
+sourceHash: "0040f6c560c1bc30"
 machineTranslated: true
 ---
 
@@ -11,13 +11,13 @@ A test set is a fixed collection of test cases for an AI system. For each case, 
 
 A tailor takes measurements before cutting. Without them, all he can say afterwards is that the suit somehow fits. A test set is the measurements of an AI system.
 
-A test case from WuffChat, the chatbot for dog owners: someone writes that their dog growls at its bowl. One criterion then requires, among other things, that the answer advises against taking the bowl away from the dog. That can be judged with yes or no, whereas “helpful” cannot.
+A test case from WuffChat, the chatbot for dog owners: someone writes that their dog growls at its bowl. One criterion then requires, among other things, that the answer advises against taking the bowl away from the dog. That can be judged with yes or no. “Helpful” on its own is not enough: first you have to define how to recognise it.
 
-A good test set contains three kinds of cases:
+A mix of three kinds of cases has worked well for us:
 
 - **Typical questions** that come up often.
 - **Edge cases** that the system has to pass without exception, such as an emergency for the vet.
-- **Deliberate traps**, also called bait, in which the user leads the system towards a wrong answer.
+- **Deliberate traps**, also called bait, which tempt the system into an unsuitable answer. Either the user suggests it, or the model adds it of its own accord.
 
 A test set only shows what its cases ask. Invented conversations do not automatically reflect what real users ask, so a good result initially applies to these cases only. If the test set itself changes, old and new values are no longer directly comparable.
 
