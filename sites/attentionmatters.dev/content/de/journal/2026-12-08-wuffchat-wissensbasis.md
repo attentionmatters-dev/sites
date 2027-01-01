@@ -1,6 +1,7 @@
 ---
 title: "Das Wissen zieht aus Excel aus"
-description: "Wie die Wissensbasis von WuffChat aus Excel in versionierte Markdown-Dateien umgezogen ist, und welche Excel-Falle dabei auffiel."
+seoTitle: "Fachwissen aus Excel für eine KI nachvollziehbar machen"
+description: "Fachwissen für eine KI liegt oft in Excel. Als Textdateien unter Versionskontrolle wird jede Änderung sichtbar. Ob der Inhalt stimmt, prüft weiter ein Mensch."
 date: 2026-12-08
 draft: false
 textLang: "de"
@@ -10,18 +11,22 @@ tags: ["wuffchat", "wissensbasis", "markdown", "versionierung"]
 
 ## Kontext
 
-Das Wissen hinter WuffChat sollte nachvollziehbar werden, Zeile für Zeile. Aus V2 lag es in einer Excel-Datei, aus der ein Skript eine Vektordatenbank befüllt hat. Für V3 sollte es als Text im Repository liegen, versioniert und mit sichtbaren Änderungen. Wie bei jedem Umzug war das die Gelegenheit, jedes Stück einmal in die Hand zu nehmen. Außerdem fehlte zehn Verhaltensweisen die Erste Hilfe, also ein konkreter Rat, was der Mensch tun kann.
+Wenn eine KI mit Fachwissen antwortet, will ich nachsehen können, was genau in diesem Wissen steht und wer es wann geändert hat. Bei WuffChat, dem Chatbot für Hundehalter, ging das schlecht. Das Wissen lag in einer Excel-Datei, aus der die alte Version eine Datenbank befüllt hat. Für die neue Version sollte es als Text im Repository liegen, wo jede Änderung Zeile für Zeile sichtbar ist.
 
 ## Vorgehen
 
-Wir haben ein kleines Skript geschrieben, das jedes Tabellenblatt in eine Markdown-Datei umwandelt: 20 Verhaltensweisen, 11 Übungen, 17 Rassegruppen mit 503 Rassen, die vier Instinkte und sechs allgemeine Themen, zusammen etwa 55.000 bis 65.000 Tokens.
+Beim Umzug durfte sich nichts unbemerkt verändern. Deshalb haben wir nichts von Hand kopiert, sondern [ein kleines Skript](https://github.com/attentionmatters-dev/dogbot/pull/51) geschrieben, das aus jedem Tabellenblatt eine Markdown-Datei macht, also eine einfache Textdatei mit Überschriften. Darin stehen 20 Verhaltensweisen, 11 Übungen, 17 Rassegruppen, 503 Rassen, die vier Instinkte und sechs allgemeine Themen.
 
-Dabei fiel eine typische Excel-Falle auf, gewissermaßen eine falsch beschriftete Kiste: Gruppencodes wie „1.2“ hatte Excel als Datum gespeichert. Das Skript dreht das zurück und bricht ab, sobald noch ein Datum oder ein leeres Erste-Hilfe-Feld durchrutschen würde. Für die fehlenden Erste-Hilfe-Texte gab es Entwürfe, die nur Übungen aus derselben Wissensbasis verwenden. 
+Dabei kam ein Fehler ans Licht, der in einer Tabelle leicht zu übersehen ist. Jede Rasse gehört zu einer Gruppe mit einem Code wie „1.2“. Excel hatte solche Codes für ein Datum gehalten, und so war aus der Gruppe 1.2 der 1. Februar 2025 geworden. Das Skript macht daraus wieder den Code. Findet es am Ende noch ein Datum, bricht es ab, statt den falschen Wert weiterzugeben.
 
-Nachtrag vom 11. Dezember: Ich habe die Entwürfe einzeln geprüft, zwei davon nach meinem fachlichen Feedback umschreiben lassen und alle freigegeben. Beim Alleinbleiben heißt der Rat jetzt zum Beispiel: in kleinen Schritten üben, nie länger, als der Hund ruhig bleibt.
+Eine Lücke gab es auch: Bei zehn Verhaltensweisen fehlte die Erste Hilfe, also der Rat, was der Mensch tun kann. Dafür haben wir Entwürfe geschrieben, die nur Übungen aus derselben Wissensbasis verwenden. Ob sie fachlich stimmen, kann kein Skript entscheiden.
+
+Nachtrag vom 11. Dezember: Ich habe die zehn Entwürfe einzeln geprüft, zwei davon nach meinem Feedback umschreiben lassen und [alle freigegeben](https://github.com/attentionmatters-dev/dogbot/pull/78).
 
 ## Ergebnis
 
-Seitdem gelten die Markdown-Dateien als Quelle des Wissens, und jede Änderung daran ist ein Pull Request mit Diff. Das Format hielt beide Wege des späteren Spikes offen: das ganze Wissen im Kontext oder einzelne Einträge zum Nachschlagen. Tippfehler in den Überschriften haben wir bewusst stehen lassen, weil die Konvertierung den Inhalt nicht verändern sollte.
+Seitdem sind die Textdateien die Quelle, nicht mehr die Tabelle. Jede Änderung daran ist ein Pull Request: Man sieht, wer was wann geändert hat, und kann die alte und die neue Fassung vergleichen, bevor WuffChat damit arbeitet.
 
-**Was ich daraus mitnehme:** Fachwissen für ein Sprachmodell gehört als Text unter Versionskontrolle (Knowledge as Code), dann ist jede Änderung ein reviewbarer Diff. Eine Konvertierung sollte bei unerwarteten Werten hart abbrechen (fail fast), statt still falsche Daten weiterzugeben.
+Richtig wird das Wissen dadurch nicht von selbst. Die Versionierung zeigt, was sich geändert hat, und die Prüfungen im Skript finden nur Fehler, nach denen wir suchen. Tippfehler in den Überschriften haben wir sogar bewusst stehen lassen, weil die Umwandlung den Inhalt nicht nebenbei verändern sollte.
+
+**Was ich daraus mitnehme:** Fachwissen für ein Sprachmodell gehört als Text unter Versionskontrolle (Knowledge as Code), dann lässt sich jede Änderung im Review prüfen. Die Konvertierung sollte bei unerwarteten Werten abbrechen (Fail Fast), und die fachliche Freigabe bleibt bei einem Menschen.
