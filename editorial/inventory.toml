@@ -298,10 +298,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wie testet man eine KI, die nicht jedes Mal gleich antwortet?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "0d6b003d6c0e"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "359a82a8212b"
 
 [journal."2026-12-09-wuffchat-strenger-bewerter"]
 date = "2026-12-09"
@@ -344,16 +344,10 @@ text = "6b3fab62cd92"
 [journal."2026-12-10-halokline-start"]
 date = "2026-12-10"
 projects = ["halokline"]
-sources = [
-  "halokline#6",
-  "halokline:README.md",
-]
-state = "reviewed"
+sources = []
+state = "blocked"
+note = "The repository was set up anew on 2026-12-26; the sources of this text are no longer public."
 question = "Was muss feststehen, bevor ich Sprachmodelle vergleiche?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "501c512d4cf2"
 
 [journal."2026-12-10-klarflux-koennen"]
 date = "2026-12-10"
@@ -843,11 +837,12 @@ sources = [
   "klarflux#278",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Mock in Tests?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "a5239a985ce4"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "1a0be3123701"
 
 [glossary."oidc"]
 sources = [
@@ -904,11 +899,12 @@ sources = [
   "dogbot:docs/quality.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Quality Gate?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "df7a69e6eca9"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "4da275e0e553"
 
 [glossary."rate-limiting"]
 sources = [
@@ -1011,11 +1007,12 @@ sources = [
   "dogbot:evaluation/README.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Testset für ein KI-System?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "e14f5ca271e5"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "e5e3e8a82c8b"
 
 [glossary."threat-modeling"]
 sources = [
