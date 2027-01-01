@@ -26,7 +26,7 @@
 {{ partial "stylesheet.html" "css/tokens.css" }}
 {{ partial "stylesheet.html" "css/site.css" }}
 {{ partial "stylesheet.html" "css/header.css" }}
-{{- if eq .Layout "project-page" }}
+{{- if in (slice "project-page" "landscape") .Layout }}
 {{ partial "stylesheet.html" "css/project.css" }}
 {{- end }}
 {{- with site.Params.analytics }}

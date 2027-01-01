@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{ partial "head.html" (dict "back" site.Home "title" .Title "lead" .Description "indi" "exploring") }}
 {{ partial "projects.html" . }}
+<div class="prose">{{ with site.GetPage "/architektur" }}<p class="next"><a href="{{ .RelPermalink }}">{{ T "seeWhole" }}</a></p>{{ end }}</div>
 {{ partial "contact-invite.html" . }}
 {{ end }}

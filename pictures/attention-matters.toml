@@ -1,0 +1,168 @@
+name = "attention-matters"
+facts = "landscape"
+title = { de = "Attention Matters im Überblick", en = "Attention Matters at a glance" }
+
+[boundary]
+de = "Attention Matters"
+en = "Attention Matters"
+rows = [1, 3]
+
+[[box]]
+id = "visitor"
+kind = "person"
+row = 0
+col = 0
+span = 6
+name = { de = "Besucher und Nutzer", en = "Visitors and users" }
+
+[[box]]
+id = "wuffchat"
+kind = "container"
+row = 1
+col = 0
+span = 1.5
+middle = true
+name = { de = "WuffChat", en = "WuffChat" }
+text = { de = "Chatbot", en = "chatbot" }
+link = { de = "/de/wuffchat/#architecture", en = "/en/wuffchat/#architecture" }
+covers = ["app:dogbot", "repo:dogbot"]
+
+[[box]]
+id = "site"
+kind = "container"
+row = 1
+col = 1.5
+span = 1.5
+middle = true
+name = { de = "Website", en = "Website" }
+text = { de = "Überblick", en = "overview" }
+covers = ["app:sites", "app:redirects", "repo:sites"]
+
+[[box]]
+id = "halokline"
+kind = "planned"
+row = 1
+col = 3
+span = 1.5
+middle = true
+name = { de = "halokline", en = "halokline" }
+text = { de = "geplant", en = "planned" }
+link = { de = "/de/halokline/", en = "/en/halokline/" }
+covers = ["repo:halokline", "not-deployed:halokline"]
+
+[[box]]
+id = "klarflux"
+kind = "container"
+row = 1
+col = 4.5
+span = 1.5
+middle = true
+name = { de = "klarflux", en = "klarflux" }
+text = { de = "Jobsuche", en = "job search" }
+link = { de = "/de/klarflux/#architecture", en = "/en/klarflux/#architecture" }
+covers = ["app:klarflux", "app:klarflux-demo", "repo:klarflux"]
+
+[[box]]
+id = "fruehlux"
+kind = "container"
+row = 2
+col = 0
+span = 6
+name = { de = "fruehlux", en = "fruehlux" }
+text = { de = "Plattform: betreibt alle Anwendungen", en = "platform: runs all applications" }
+link = { de = "/de/fruehlux/#architecture", en = "/en/fruehlux/#architecture" }
+covers = ["repo:fruehlux"]
+
+[[box]]
+id = "factory"
+kind = "container"
+row = 3
+col = 0
+span = 6
+name = { de = "Software Factory", en = "Software factory" }
+text = { de = "ein Weg für jede Änderung, in allen Projekten", en = "one way for every change, in all projects" }
+parts = [
+  { de = "1 Auftrag", en = "1 Task" },
+  { de = "2 KI setzt um", en = "2 AI builds", ai = true },
+  { de = "3 Automatisch prüfen", en = "3 Check automatically", covers = ["gate:all"] },
+  { de = "4 Ausliefern", en = "4 Deliver" },
+]
+
+[[box]]
+id = "openai"
+kind = "external"
+row = 4
+col = 0
+span = 2
+name = { de = "OpenAI", en = "OpenAI" }
+text = { de = "KI-Modell", en = "AI model" }
+covers = ["ai:api.openai.com"]
+
+[[box]]
+id = "owner"
+kind = "person"
+row = 4
+col = 2
+span = 2
+name = { de = "Philipp", en = "Philipp" }
+text = { de = "entscheidet", en = "decides" }
+
+[[box]]
+id = "claude"
+kind = "external"
+row = 4
+col = 4
+span = 2
+name = { de = "Claude", en = "Claude" }
+text = { de = "KI-Modell", en = "AI model" }
+covers = ["ai:api.anthropic.com"]
+
+[[edge]]
+from = "visitor"
+to = "wuffchat"
+proof = "runs:dogbot"
+[[edge]]
+from = "visitor"
+to = "site"
+proof = "runs:sites"
+[[edge]]
+from = "visitor"
+to = "klarflux"
+proof = "runs:klarflux"
+[[edge]]
+from = "fruehlux"
+to = "wuffchat"
+proof = "runs:dogbot"
+[[edge]]
+from = "fruehlux"
+to = "site"
+proof = "runs:sites"
+[[edge]]
+from = "fruehlux"
+to = "klarflux"
+proof = "runs:klarflux"
+[[edge]]
+from = "factory"
+to = "fruehlux"
+label = { de = "geprüfte Änderungen", en = "checked changes" }
+proof = "gate:fruehlux"
+[[edge]]
+from = "owner"
+to = "factory"
+proof = "gate:all"
+[[edge]]
+from = "claude"
+to = "factory"
+proof = "gate:all"
+[[edge]]
+from = "wuffchat"
+to = "openai"
+via = "left"
+both = true
+proof = "calls:dogbot:api.openai.com"
+[[edge]]
+from = "klarflux"
+to = "claude"
+via = "right"
+both = true
+proof = "calls:klarflux:api.anthropic.com"

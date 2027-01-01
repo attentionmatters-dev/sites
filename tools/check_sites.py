@@ -23,7 +23,7 @@ Checks every site in the given output directory (one folder per domain):
 - every page without ``noindex`` has a title and a description for search
   results that no other page of its language shares;
 - the invitation to get in touch stands exactly once after every journal post,
-  on the applications and on the questions page, once in every tab of an
+  on the applications, questions and architecture page, once in every tab of an
   application and nowhere else, and its mail draft names the page by its canonical
   address, without query or fragment.
 
@@ -41,7 +41,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 INVITED = re.compile(
-    r"(de|en)/(journal/\d{4}-\d\d-\d\d-[^/]+|projekte|projects|fragen|questions)"
+    r"(de|en)/(journal/\d{4}-\d\d-\d\d-[^/]+|projekte|projects|fragen|questions|architektur|architecture)"
     r"/index\.html"
 )
 TABS = ("overview", "performance", "architecture", "journal")

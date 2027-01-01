@@ -1,5 +1,6 @@
-{{- /* Tab "Architektur": six fixed facts, a diagram (partials/diagrams/<mark>.html), three decisions and
-       three security points, each linked to its source in the repository. */ -}}
+{{- /* Tab "Architektur": six fixed facts, the picture (partials/pictures/<mark>.<language>.html,
+       drawn by tools/pictures.py), an optional proof in words, three decisions and three security points,
+       each linked to its source in the repository. */ -}}
 {{- $a := .Params.architecture | default dict -}}
 {{- with $a.facts }}
 <div class="sheet">
@@ -8,9 +9,15 @@
     <div><dt>{{ T (printf "fact_%s" .) }}</dt><dd>{{ index $a.facts . | default "–" }}</dd></div>
     {{- end }}
   </dl>
-  {{- $dg := printf "diagrams/%s.html" $.Params.mark }}
-  {{- if templates.Exists (printf "partials/%s" $dg) }}
-  <div class="diagram">{{ partial $dg $ }}</div>
+  {{- $picture := printf "pictures/%s.%s.html" $.Params.mark $.Language.Lang }}
+  {{- if templates.Exists (printf "partials/%s" $picture) }}
+  <div class="diagram">{{ partial $picture $ }}</div>
+  {{- with $a.proof }}
+  <p class="proof">{{ . }}</p>
+  {{- end }}
+  {{- with site.GetPage "/architektur" }}
+  <p class="proof"><a href="{{ .RelPermalink }}">{{ T "seeWhole" }}</a></p>
+  {{- end }}
   {{- end }}
   {{- with $a.decisions }}
   <h3>{{ T "decisions" }}</h3>

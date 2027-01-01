@@ -16,7 +16,7 @@
     <section id="erfahrung"><h2>{{ $home.Params.experienceLabel }}</h2>{{ range . }}<p>{{ . }}</p>{{ end }}</section>
     {{- end }}
     {{- with $home.Params.story }}
-    <section id="labor"><h2>{{ $home.Params.storyLabel }}</h2>{{ range . }}<p>{{ . }}</p>{{ end }}</section>
+    <section id="labor"><h2>{{ $home.Params.storyLabel }}</h2>{{ range . }}<p>{{ . }}</p>{{ end }}{{ with site.GetPage "/architektur" }}<p class="next"><a href="{{ .RelPermalink }}">{{ T "seeWhole" }}</a></p>{{ end }}</section>
     {{- end }}
   </div>
   <aside class="card" id="contact">

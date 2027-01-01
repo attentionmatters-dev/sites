@@ -1,0 +1,164 @@
+name = "klarflux"
+facts = "klarflux"
+
+[title]
+de = "So ist klarflux gebaut"
+en = "How klarflux is built"
+
+[boundary]
+de = "läuft auf fruehlux"
+en = "runs on fruehlux"
+rows = [1, 3]
+
+# kind: person, container, store, external. row/col/span: place in a grid of six columns.
+[[box]]
+id = "user"
+kind = "person"
+row = 0
+col = 0
+span = 3
+name = { de = "Nutzer", en = "User" }
+text = { de = "entscheidet selbst", en = "makes every decision" }
+
+[[box]]
+id = "visitor"
+kind = "person"
+row = 0
+col = 3
+span = 3
+name = { de = "Besucher", en = "Visitor" }
+text = { de = "ohne Anmeldung", en = "no sign-in needed" }
+
+[[box]]
+id = "app"
+kind = "container"
+row = 1
+col = 0
+span = 6
+name = { de = "Web-App", en = "Web app" }
+tech = "Python, FastAPI"
+parts = [
+  { de = "Shortlist und Profil", en = "Shortlist and profile", covers = ["klarflux/klarflux"] },
+  { de = "Demo, erfundene Daten", en = "Demo, invented data", covers = ["klarflux-demo/klarflux-demo"] },
+]
+
+[[box]]
+id = "db"
+kind = "store"
+row = 2
+col = 0
+span = 6
+name = { de = "Datenbank", en = "Database" }
+tech = "PostgreSQL"
+text = { de = "Stellen, Urteile und Entscheidungen je Nutzer", en = "Postings, verdicts and decisions per user" }
+covers = ["namespace:database"]
+
+[[box]]
+id = "run"
+kind = "container"
+row = 3
+col = 0
+span = 6
+name = { de = "Suchlauf, {runs}-mal täglich", en = "Search run, {runs} times a day" }
+tech = "Python"
+parts = [
+  { de = "1 Stellen sammeln", en = "1 Collect postings", covers = ["step:sitemaps", "step:boards", "step:alert_texts", "module:klarflux.alerts"] },
+  { de = "2 Regeln sortieren aus", en = "2 Rules sort out", covers = ["module:klarflux.rules"] },
+  { de = "3 KI beurteilt", en = "3 AI judges", ai = true, covers = ["step:must_have", "step:role_fit", "step:work_models"] },
+  { de = "4 Shortlist schreiben", en = "4 Write the shortlist", covers = ["step:shortlist", "step:source_status"] },
+]
+covers = ["klarflux/run"]
+
+[[box]]
+id = "mail"
+kind = "external"
+row = 4
+col = 0
+span = 2
+name = { de = "Job-Mails", en = "Job alerts" }
+text = { de = "aus Gmail", en = "from Gmail" }
+covers = ["script:gmail"]
+
+[[box]]
+id = "boards"
+kind = "external"
+row = 4
+col = 2
+span = 2
+name = { de = "Jobbörsen", en = "Job boards" }
+text = { de = "Karriereseiten", en = "career pages" }
+covers = ["host:himalayas.app", "host:api.ashbyhq.com", "host:boards-api.greenhouse.io", "host:api.lever.co", "host:{board}.jobs.personio.de", "host:{board}.recruitee.com"]
+
+[[box]]
+id = "ai"
+kind = "external"
+row = 4
+col = 4
+span = 2
+name = { de = "Claude", en = "Claude" }
+text = { de = "KI-Modell", en = "AI model" }
+covers = ["host:api.anthropic.com"]
+
+[[box]]
+id = "sheet"
+kind = "planned"
+row = 5
+col = 0
+span = 6
+name = { de = "Erste Fassung, läuft parallel", en = "First version, runs in parallel" }
+tech = "GitHub Actions, Google Sheet"
+covers = ["workflow:retrieve-postings.yml", "host:www.googleapis.com", "module:klarflux.sheets"]
+
+# via: left or right = along the edge of the boundary. proof: what the code must contain.
+[[edge]]
+from = "user"
+to = "app"
+proof = "ingress:klarflux/klarflux"
+[[edge]]
+from = "visitor"
+to = "app"
+proof = "ingress:klarflux-demo/klarflux-demo"
+[[edge]]
+from = "app"
+to = "db"
+both = true
+label = { de = "liest und speichert", en = "reads and saves" }
+proof = "uses:klarflux/klarflux:namespace:database"
+[[edge]]
+from = "run"
+to = "db"
+both = true
+label = { de = "liest Profil, speichert Treffer", en = "reads the profile, saves matches" }
+proof = "uses:klarflux/run:namespace:database"
+[[edge]]
+from = "boards"
+to = "run"
+proof = "uses:klarflux/run:host:boards-api.greenhouse.io"
+[[edge]]
+from = "run"
+to = "ai"
+both = true
+proof = "uses:klarflux/run:host:api.anthropic.com"
+[[edge]]
+from = "mail"
+to = "app"
+via = "left"
+proof = "inbound:/inbound/alerts"
+[[edge]]
+from = "app"
+to = "ai"
+via = "right"
+both = true
+proof = "uses:klarflux/klarflux:host:api.anthropic.com"
+[[edge]]
+from = "mail"
+to = "sheet"
+proof = "workflow:retrieve-postings.yml"
+
+# In the code, but deliberately not in the picture.
+[ignore]
+"host:api.heigit.org" = "drive times, a detail of the rules"
+"host:www.arbeitsagentur.de" = "builds links, calls nothing"
+"host:www.linkedin.com" = "builds links, calls nothing"
+"script:drive" = "buffer of the alert export, a detail"
+"script:github" = "starts the first version, a detail"

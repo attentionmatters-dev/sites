@@ -1,0 +1,77 @@
+name: Pictures
+
+# Compares the architecture pictures with the code of the public repositories every
+# day (docs/pictures.md). If they differ, it opens an issue or updates the open one,
+# and closes it once they fit again. Reads public code only, runs none of it, and
+# needs no key and no language model.
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pictures
+
+jobs:
+  compare:
+    name: Compare pictures with the code
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+
+      - name: Get the public repositories
+        run: |
+          mkdir "$RUNNER_TEMP/code"
+          for repo in dogbot fruehlux halokline klarflux sites; do
+            git clone --quiet --depth 1 "https://github.com/attentionmatters-dev/$repo" "$RUNNER_TEMP/code/$repo"
+          done
+
+      # Exit code 1 means a difference; anything else is a fault of the tool.
+      - name: Compare
+        id: compare
+        run: |
+          code=0
+          uv run --locked python tools/pictures.py --code "$RUNNER_TEMP/code" > "$RUNNER_TEMP/result.txt" || code=$?
+          cat "$RUNNER_TEMP/result.txt"
+          if [ "$code" -gt 1 ] || { [ "$code" -eq 1 ] && [ ! -s "$RUNNER_TEMP/result.txt" ]; }; then
+            exit 1
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DIFFERS: ${{ steps.compare.outputs.code }}
+        run: |
+          title="Architecture pictures differ from the code"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ "$DIFFERS" = "0" ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "Pictures and code fit again."
+            fi
+            exit 0
+          fi
+          {
+            echo "The daily comparison found differences. How to update a picture: docs/pictures.md."
+            echo
+            sed 's/^/- /' "$RUNNER_TEMP/result.txt"
+          } > "$RUNNER_TEMP/body.md"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi

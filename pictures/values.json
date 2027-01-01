@@ -1,0 +1,10 @@
+{
+  "attention-matters": {},
+  "fruehlux": {},
+  "klarflux": {
+    "runs": "3"
+  },
+  "wuffchat": {
+    "model": "GPT-5.4 mini"
+  }
+}

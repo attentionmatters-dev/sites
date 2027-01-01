@@ -125,6 +125,7 @@ small { font-size: 0.875rem; }
 
 /* Application cards: colour edge, mark, text, status */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
+.tiles + .prose { margin-top: var(--space-4); }
 .tile { --mark-cutout: var(--card); background: var(--card); border-top: 6px solid var(--t); border-radius: var(--r); }
 .tile-link { height: 100%; display: flex; flex-direction: column; padding: 1.5rem 1.375rem 0.75rem; text-decoration: none; }
 .art svg { width: 5rem; }

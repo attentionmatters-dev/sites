@@ -29,6 +29,9 @@ python3 tools/check_editorial.py
 echo "== English pages (informational; binding for ready pull requests in CI)"
 python3 tools/translate.py --check || true
 
+echo "== Architecture pictures (drawn from the current models)"
+uv run --locked python tools/pictures.py --check
+
 echo "== Tool tests"
 uv run --locked pytest -q --cov --cov-report=xml
 

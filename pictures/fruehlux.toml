@@ -1,0 +1,137 @@
+name = "fruehlux"
+facts = "fruehlux"
+title = { de = "So ist fruehlux gebaut", en = "How fruehlux is built" }
+
+[boundary]
+de = "ein Server mit Kubernetes (k3s)"
+en = "one server with Kubernetes (k3s)"
+rows = [1, 3]
+
+[[box]]
+id = "git"
+kind = "external"
+row = 0
+col = 0
+span = 3
+name = { de = "GitHub", en = "GitHub" }
+text = { de = "Code und Prüfungen", en = "code and checks" }
+
+[[box]]
+id = "visitor"
+kind = "person"
+row = 0
+col = 3
+span = 3
+name = { de = "Besucher", en = "Visitor" }
+text = { de = "im Browser", en = "in the browser" }
+
+[[box]]
+id = "flux"
+kind = "container"
+row = 1
+col = 0
+span = 3
+name = { de = "Auslieferung", en = "Delivery" }
+tech = "Flux (GitOps)"
+
+[[box]]
+id = "gate"
+kind = "container"
+row = 1
+col = 3
+span = 3
+name = { de = "Eingang", en = "Entrance" }
+tech = "Traefik"
+covers = ["chart:traefik"]
+
+[[box]]
+id = "apps"
+kind = "container"
+row = 2
+col = 0
+span = 6
+name = { de = "Anwendungen", en = "Applications" }
+parts = [
+  { de = "WuffChat", en = "WuffChat", covers = ["app:dogbot"] },
+  { de = "klarflux und Demo", en = "klarflux and demo", covers = ["app:klarflux", "app:klarflux-demo"] },
+  { de = "Website", en = "Website", covers = ["app:sites"] },
+  { de = "Weiterleitungen", en = "Redirects", covers = ["app:redirects"] },
+]
+covers = ["platform:apps"]
+
+[[box]]
+id = "services"
+kind = "container"
+row = 3
+col = 0
+span = 6
+name = { de = "Gemeinsame Dienste", en = "Shared services" }
+parts = [
+  { de = "Anmeldung", en = "Sign-in", covers = ["platform:sign-in", "chart:oauth2-proxy"] },
+  { de = "Datenbank", en = "Database", covers = ["platform:database"] },
+  { de = "Zertifikate", en = "Certificates", covers = ["chart:cert-manager", "platform:platform-controllers", "platform:platform-config"] },
+  { de = "Messdaten", en = "Metrics and logs", covers = ["platform:monitoring", "chart:alloy", "chart:kube-state-metrics"] },
+]
+
+[[box]]
+id = "cloud"
+kind = "external"
+row = 4
+col = 0
+span = 3
+name = { de = "Hetzner Cloud", en = "Hetzner Cloud" }
+text = { de = "Server aus Terraform", en = "server from Terraform" }
+covers = ["provider:hcloud", "server:k3s"]
+
+[[box]]
+id = "watch"
+kind = "external"
+row = 4
+col = 3
+span = 3
+name = { de = "Überwachung", en = "Monitoring" }
+text = { de = "Grafana, Prometheus", en = "Grafana, Prometheus" }
+covers = ["monitoring:grafana", "monitoring:prometheus", "monitoring:loki"]
+
+[[edge]]
+from = "git"
+to = "flux"
+proof = "flux:reads-git"
+[[edge]]
+from = "visitor"
+to = "gate"
+proof = "ingress-class:traefik"
+[[edge]]
+from = "flux"
+to = "apps"
+label = { de = "aktualisiert", en = "updates" }
+proof = "platform:apps"
+[[edge]]
+from = "gate"
+to = "apps"
+label = { de = "leitet weiter", en = "forwards" }
+proof = "ingress-class:traefik"
+[[edge]]
+from = "apps"
+to = "services"
+label = { de = "nutzen", en = "use" }
+proof = "reaches:database"
+[[edge]]
+from = "services"
+to = "watch"
+proof = "chart:alloy"
+[[edge]]
+from = "git"
+to = "cloud"
+via = "left"
+proof = "ci:terraform-apply"
+
+[ignore]
+"provider:aws" = "keeps the Terraform state, a detail"
+"provider:tailscale" = "network, a detail"
+"monitoring:pushgateway" = "part of the monitoring, a detail"
+"monitoring:blackbox" = "part of the monitoring, a detail"
+"monitoring:umami-db" = "visitor figures, a detail"
+"monitoring:umami" = "visitor figures, a detail"
+"monitoring:umami-maintenance" = "visitor figures, a detail"
+"monitoring:umami-filter" = "visitor figures, a detail"

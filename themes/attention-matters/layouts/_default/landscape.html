@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- /* All applications in one picture (pictures/attention-matters.toml, drawn by tools/pictures.py),
+       then a few words on how to read it. The names in the picture lead to the applications. */ -}}
+<article class="landscape-page">
+  {{ partial "head.html" (dict "back" (site.GetPage "/projekte") "title" .Title "lead" .Description) }}
+  <div class="sheet diagram">{{ partial (printf "pictures/attention-matters.%s.html" .Language.Lang) . }}</div>
+  <div class="prose">{{ .Content }}</div>
+  {{ partial "contact-invite.html" . }}
+</article>
+{{ end }}

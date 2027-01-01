@@ -35,10 +35,10 @@ repo:
 architecture:
   facts:
     type: "KI-Automatisierung"
-    runtime: "GitHub Actions"
-    tech: "Python · Google Workspace APIs"
+    runtime: "Container auf fruehlux"
+    tech: "Python · PostgreSQL"
     model: "Claude Haiku 5.5"
-    gdpr: "PII nur bei Bewerbung"
+    gdpr: "Anmeldung, Profil und Bewerbung"
     cost: "… € / Bewerbung"
   decisions:
     - { label: "Google Sheets als UI", adr: "ADR-0002", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0002-google-sheets-as-user-interface.md" }
