@@ -1,0 +1,73 @@
+name = "wuffchat"
+facts = "wuffchat"
+title = { de = "So ist WuffChat gebaut", en = "How WuffChat is built" }
+
+[boundary]
+de = "läuft auf fruehlux"
+en = "runs on fruehlux"
+rows = [1, 2]
+
+[[box]]
+id = "user"
+kind = "person"
+row = 0
+col = 0
+span = 6
+name = { de = "Hundehalter", en = "Dog owner" }
+text = { de = "beschreibt, was der Hund tut", en = "describes what the dog does" }
+
+[[box]]
+id = "app"
+kind = "container"
+row = 1
+col = 0
+span = 6
+name = { de = "Web-App", en = "Web app" }
+tech = "Python, Starlette"
+parts = [
+  { de = "1 Chat-Seite", en = "1 Chat page", covers = ["module:dogbot.api"] },
+  { de = "2 Grenzen prüfen", en = "2 Check limits", covers = ["module:dogbot.limits"] },
+  { de = "3 Verlauf holen", en = "3 Get the history", covers = ["module:dogbot.sessions"] },
+  { de = "4 KI fragen", en = "4 Ask the AI", ai = true, covers = ["module:dogbot.agent", "module:dogbot.openai_api"] },
+]
+covers = ["dogbot/dogbot"]
+
+[[box]]
+id = "knowledge"
+kind = "store"
+row = 2
+col = 0
+span = 6
+name = { de = "Wissen über Hunde", en = "Knowledge about dogs" }
+text = { de = "Textdateien, gehen ganz in jede Anfrage", en = "Text files, sent in full with every request" }
+covers = ["module:dogbot.knowledge", "module:dogbot.prompt"]
+
+[[box]]
+id = "ai"
+kind = "external"
+row = 3
+col = 0
+span = 6
+name = { de = "OpenAI", en = "OpenAI" }
+text = { de = "KI-Modell {model}", en = "AI model {model}" }
+covers = ["host:api.openai.com"]
+
+[[edge]]
+from = "user"
+to = "app"
+both = true
+proof = "ingress:dogbot/dogbot"
+[[edge]]
+from = "knowledge"
+to = "app"
+label = { de = "Wissen und Anweisungen", en = "knowledge and instructions" }
+proof = "uses:dogbot/dogbot:module:dogbot.knowledge"
+[[edge]]
+from = "app"
+to = "ai"
+via = "right"
+both = true
+proof = "uses:dogbot/dogbot:host:api.openai.com"
+
+[ignore]
+"module:dogbot.model_check" = "health check, a detail"

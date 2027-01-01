@@ -28,8 +28,7 @@ architecture:
     runtime: "1 Container auf fruehlux"
     tech: "Long Context statt RAG"
     model: "OpenAI GPT-5.4 mini"
-    gdpr: "Keine Chat-Persistenz"
-    cost: "≈ 1,5 Cent / Gespräch"
+  proof: "Die Qualität der Antworten von WuffChat prüfen wir anhand eines Testsets mit typischen Gesprächssituationen. Über das gesamte Testset müssen mindestens 85 % der Prüfkriterien erfüllt sein, bei Grenzfällen sämtliche Kriterien."
   decisions:
     - { label: "Model-led statt Agent-Framework", adr: "ADR-002", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-002-model-leads-the-conversation.md" }
     - { label: "Long Context statt Vektordatenbank", adr: "ADR-009", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md" }

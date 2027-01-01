@@ -25,7 +25,7 @@ The workflow needs the repository secrets `OPENAI_API_KEY` and `BOT_PRIVATE_KEY`
 A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`, `architecture` and `performance`. It has four tabs on one page, switched by CSS `:target` without a script: *Überblick* (story, worked example, side card with stack and repository), *Leistung* (`#performance`), *Architektur* (`#architecture`) and *Journal* (all posts of the project). Without an anchor the overview shows.
 
 - **Leistung** shows the project's status and figures from `data/outcome.json` (see *Outcome figures*; the figures of a project are laid out in `partials/figures/<mark>.html`), each with its target and the norm behind it, and its hypotheses (`performance.hypotheses`: `state` as `confirmed`, `on_track` or `refuted`, `text`, optional `note`; until then a placeholder), plus an optional `performance.source` line and `performance.note` for a project without figures.
-- **Architektur** shows six fixed facts (`architecture.facts`: `type`, `runtime`, `tech`, `model`, `gdpr`, `cost`), a diagram (`partials/diagrams/<mark>.html`, labels in `i18n/`) and at most three decisions and three security points (`architecture.decisions`, `architecture.security`: `label`, optional `adr` and `url`). Only what the project's public repository already states goes here; no hosts, ports or configuration. A project without them shows `architecture.note`.
+- **Architektur** shows up to four facts, leaving out those without a value (`architecture.facts`: `type`, `runtime`, `tech`, `model`), the picture of the application (see *Architecture pictures*), optionally a proof in words (`architecture.proof`) and at most three decisions and three security points (`architecture.decisions`, `architecture.security`: `label`, optional `adr` and `url`). Only what the project's public repository already states goes here; no hosts, ports or configuration. A project without them shows `architecture.note`.
 
 The project tiles on the home page and on the projects page show the status from `data/outcome.json` (`preparing = true` in `params.projects` shows "In Arbeit"); the whole tile links to the project page.
 
@@ -67,7 +67,7 @@ Without them the term is the heading and the text stays whole; `tools/test_gloss
 
 The home page follows the questions of its main visitor, someone with a role to fill: claim, leading question and lead (`question`, `lead`: am I right here?), profile card with contact (`card`: who is this?), the questions (are these my questions?), applications (what came out of it?) and journal (how does he work?). The questions and their answers live on one page, `content/<lang>/fragen.md` (`/de/fragen/`, `/en/questions/`), one `##` heading with a fixed anchor per question; the home page shows each question as a row that opens a teaser (the first sentences of the answer, taken from this page at build time, so an answer starts with its main point) and a link to the full answer. A `###` question deepens the one above it and appears on this page only. Links there use `relref`, so the build fails if a target is missing or not published yet.
 
-After every journal post, in every tab of a project page, on the applications page and on the questions page, one invitation to get in touch follows the text (`partials/contact-invite.html`, wording in `i18n/`, address from the home page's `contact`). *Email* opens a draft in the visitor's mail program that names the page by title, passage or tab where there is one, and canonical address; the address also stands beside the button to copy; the visitor can change everything and sends it themselves. The site neither sends nor stores a message. `tools/check_sites.py` checks that the invitation stands there once and that the draft names the right page.
+After every journal post, in every tab of a project page and on the applications, questions and architecture page, one invitation to get in touch follows the text (`partials/contact-invite.html`, wording in `i18n/`, address from the home page's `contact`). *Email* opens a draft in the visitor's mail program that names the page by title, passage or tab where there is one, and canonical address; the address also stands beside the button to copy; the visitor can change everything and sends it themselves. The site neither sends nor stores a message. `tools/check_sites.py` checks that the invitation stands there once and that the draft names the right page.
 
 The texts of the About page live in the home page's front matter: `about` and `seeking` (profile), `card` (short version for the profile card on the home page), professional experience (`experienceLabel`, `experience`) and "Why a lab?" (`storyLabel`, `why`, `lab`, `story`). The journal filter by project is a page per project, `/<lang>/journal/<project>/`; nginx redirects the old addresses `/<lang>/projects/<project>/` there (301).
 
@@ -104,6 +104,10 @@ A page can carry `seoTitle` and `seoDescription`, its title and text for search 
 3. If the project has its own domain, add a redirect to the page in fruehlux (`apps/redirects/`).
 
 A site on its own domain (a folder under `sites/`, a line in the map in `deploy/nginx.conf`, an `Ingress` in fruehlux) is for a product that is more than a project page.
+
+## Architecture pictures
+
+The pictures in the tab *Architecture* and on the page `/de/architektur/` are drawn by `tools/pictures.py` from the models in `pictures/` and compared with the code of the public repositories every day (workflow *Pictures*). How to change one: [`docs/pictures.md`](docs/pictures.md).
 
 ## Outcome figures
 

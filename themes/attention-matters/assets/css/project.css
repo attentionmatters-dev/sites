@@ -60,6 +60,8 @@
 .facts6 > div:nth-child(-n+2) { border-top: 0; }
 .facts6 > div:nth-child(odd) { border-right: 1px solid var(--line); }
 .facts6 dd { margin: 2px 0 0; font-weight: 600; font-size: 0.95rem; }
+.proof { margin: var(--space-3) var(--space-6) 0; font-size: 0.95rem; color: var(--tx2); }
+.landscape-page .sheet { padding-bottom: var(--space-4); margin-bottom: var(--space-6); }
 .diagram { padding: var(--space-4) var(--space-4) 0; }
 .diagram svg { width: 100%; height: auto; max-width: 30rem; margin: 0 auto; font: 12px var(--font-body); }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 var(--space-6); padding: 0; }
@@ -71,18 +73,19 @@ a.chip:hover { text-decoration: underline; }
 .dg-box { fill: var(--inner); }
 .dg-hl { fill: var(--card); stroke: var(--t); stroke-width: 2.5; }
 .dg-sub { fill: color-mix(in srgb, var(--t) 18%, var(--card)); }
+.dg-plan { fill: none; stroke: var(--mu); stroke-dasharray: 4 4; }
 .dg-dark { fill: var(--am-night); stroke: var(--line); }
-.dg-a { stroke: var(--mu); stroke-width: 1.5; }
-.dg-head, .dg-person { fill: var(--mu); }
+.dg-a { fill: none; stroke: var(--mu); stroke-width: 1.5; }
+.dg-head { fill: var(--mu); }
 .diagram text { fill: var(--tx); }
 .diagram .dg-t { font-weight: 600; font-size: 14px; }
 .diagram .dg-b { font-weight: 600; }
 .diagram .dg-x { fill: var(--tx2); }
-.diagram .dg-m { fill: var(--mu); font-size: 11px; }
-.diagram .dg-s { font-size: 11px; }
+.diagram .dg-m { fill: var(--mu); font-size: 12.5px; }
+.diagram .dg-s { font-size: 12.5px; }
 .diagram .dg-c { text-anchor: middle; }
 .diagram .dg-inv { fill: #FFFFFF; }
-.diagram .dg-inv2 { fill: var(--am-grey); font-size: 11px; }
+.diagram a .dg-t { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Hypotheses: a traffic light with three lights, one of them lit */
 .signal { display: inline-flex; gap: 3px; padding: 3px 4px; border-radius: 999px; background: #2B2F36; box-shadow: 0 0 0 1px var(--line); align-self: start; margin-top: 3px; }

@@ -35,11 +35,9 @@ repo:
 architecture:
   facts:
     type: "AI automation"
-    runtime: "GitHub Actions"
-    tech: "Python · Google Workspace APIs"
+    runtime: "Container on fruehlux"
+    tech: "Python · PostgreSQL"
     model: "Claude Haiku 5.5"
-    gdpr: "PII only when applying"
-    cost: "… € / application"
   decisions:
     - { label: "Google Sheets as UI", adr: "ADR-0002", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0002-google-sheets-as-user-interface.md" }
     - { label: "Deterministic pipeline, AI only for judgements", adr: "ADR-0004", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md" }
@@ -54,6 +52,6 @@ performance:
     - { state: "confirmed", text: "An application takes much less time: an hour at most instead of half a day.", note: "My own experience, not measured." }
     - { state: "refuted", text: "Roles from job alert e-mails can also be found on the employers' career pages." }
   source: "Precision: share of the decided roles from the last 20 shortlists that I selected for an application."
-sourceHash: "a42332b4677cc031"
+sourceHash: "f5953c5f8c13a114"
 machineTranslated: true
 ---

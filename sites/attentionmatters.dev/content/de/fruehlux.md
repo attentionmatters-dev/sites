@@ -27,8 +27,6 @@ architecture:
     runtime: "1 VM, Hetzner Cloud (EU)"
     tech: "Kubernetes (k3s) · IaC · GitOps"
     model: "–"
-    gdpr: "Log-Retention 14 Tage"
-    cost: "≈ 17 € / Monat"
   decisions:
     - { label: "Single-Node-Kubernetes statt Managed Service", adr: "ADR-0009", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0009-k3s-on-hetzner-cloud.md" }
     - { label: "GitOps, Secrets mit SOPS", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0017-gitops-with-flux-and-sops.md" }
