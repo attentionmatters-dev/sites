@@ -1,0 +1,3 @@
+{{- /* The figure Indi, decoration without alternative text. Takes the pose: friendly (welcome), explaining or
+       skeptical (assets/images/indi/<pose>.webp). Once per page, where no photo or project mark has this place. */ -}}
+{{- with resources.Get (printf "images/indi/%s.webp" .) }}<img class="indi" src="{{ .RelPermalink }}" width="270" height="270" alt="">{{ else }}{{ errorf "figure %q not found" . }}{{ end -}}

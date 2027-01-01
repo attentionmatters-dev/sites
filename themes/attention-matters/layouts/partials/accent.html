@@ -1,0 +1,5 @@
+{{- /* A text with its accent in italics. Takes text and accent: words that occur in the text. Without an
+       accent, or where the words are not in the text, the text stays plain. */ -}}
+{{- $text := htmlEscape .text -}}
+{{- with .accent }}{{ $a := htmlEscape . }}{{ $text = replace $text $a (printf `<em class="accent">%s</em>` $a) 1 }}{{ end -}}
+{{- $text | safeHTML -}}

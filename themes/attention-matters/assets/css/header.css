@@ -1,0 +1,70 @@
+/* Top bar and main navigation. One <nav> in three forms: in the bar on wide screens, a tab bar at
+   the bottom on phones, a labelled menu in between and with enlarged text. The limits are in rem,
+   so they move with the reader's text size. No script: the menu is a popover. */
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line-soft); padding-top: env(safe-area-inset-top, 0px); }
+.top .in { width: 89%; max-width: var(--page-width); min-height: 5.125rem; margin: 0 auto; display: flex; align-items: center; gap: var(--space-4); }
+.brand { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; margin-right: auto; text-decoration: none; --mark-cutout: var(--bg); }
+.brand svg { width: 2.75rem; color: var(--tx); }
+.wordmark { font: 800 1.375rem var(--font-wordmark); white-space: nowrap; }
+.lang { display: inline-flex; align-items: center; font: 700 0.875rem var(--font-code); }
+.lang > * { display: grid; place-items: center; min-height: 44px; padding: 0 0.3rem; font-style: normal; }
+.lang a { min-width: 44px; justify-items: start; padding-left: 0.3rem; color: var(--mu); text-decoration: none; }
+.lang a:first-child { justify-items: end; padding: 0 0.3rem 0 0; }
+.lang a:hover { color: var(--tx); text-decoration: underline; }
+.contact, .menu, .cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 999px; background: var(--tx); color: var(--bg); font: 800 1rem var(--font-body); text-decoration: none; cursor: pointer; }
+.contact svg { display: none; }
+
+/* Wide screens: links in the bar */
+.nav { all: unset; display: flex; gap: 1.4rem; margin-right: auto; }
+.nav a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+.nav a:hover { text-decoration: underline; }
+.nav a[aria-current] { font-weight: 800; text-decoration: underline var(--am-yellow) 3px; text-underline-offset: 0.55em; }
+.nav .ti, .menu { display: none; }
+
+/* Tablets and enlarged text: labelled menu */
+@media (max-width: 62rem) {
+  .menu { display: inline-flex; background: none; color: var(--tx); box-shadow: inset 0 0 0 1px var(--mu); }
+  .nav:not(:popover-open) { display: none; }
+  .nav:popover-open { position: fixed; inset: calc(5.5rem + env(safe-area-inset-top, 0px)) var(--space-4) auto auto; flex-direction: column; gap: 0; min-width: min(15rem, 100vw - 2rem); max-height: calc(100dvh - 6.5rem); overflow-y: auto; padding: var(--space-2); background: var(--card); color: var(--tx); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 12px 40px rgba(28, 31, 36, 0.25); }
+  .nav a { justify-content: flex-start; gap: var(--space-3); min-height: 48px; padding: 0 var(--space-3); }
+  .nav .ti { display: block; }
+}
+
+@media (max-width: 40rem) {
+  .top .in { flex-wrap: wrap; gap: 0 var(--space-2); min-height: 4.0625rem; }
+  .brand { gap: 0.5rem; }
+  .brand svg { width: 2.125rem; }
+  .wordmark { font-size: 1.0625rem; }
+  .contact, .menu { padding: 0 0.875rem; font-size: 0.875rem; }
+  .lang { font-size: 0.8125rem; }
+  .lang a, .lang a:first-child { justify-items: center; }
+  /* Phones: only the language to switch to; the page itself shows the current one */
+  .lang [aria-current], .lang i { display: none; }
+}
+
+/* Phones: tab bar at the bottom, as long as five labels fit */
+@media (min-width: 20rem) and (max-width: 40rem) {
+  :root { --tab-h: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: calc(var(--tab-h) + var(--space-4)); }
+  .menu { display: none; }
+  .nav:not(:popover-open), .nav:popover-open { position: fixed; inset: auto 0 0; z-index: 10; display: flex; flex-direction: row; gap: 0; min-width: 0; margin: 0; padding: var(--space-1) 2px calc(var(--space-1) + env(safe-area-inset-bottom, 0px)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--bg); box-shadow: none; }
+  .nav a { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 2px; min-width: 44px; min-height: 3.5rem; padding: 0 2px; font-size: 0.75rem; }
+  .nav a[aria-current] { text-decoration: none; }
+  .nav .ti { display: grid; place-items: center; width: 3rem; height: 1.75rem; border-radius: 999px; }
+  .nav a[aria-current] .ti { background: var(--mark); }
+}
+
+/* Small phones: the contact button keeps its name for screen readers and shows the envelope */
+@media (min-width: 20rem) and (max-width: 23.5rem) {
+  .contact { width: 44px; padding: 0; }
+  .contact svg { display: block; }
+  .contact span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* Very little room (text at 200 % on a phone): the bar scrolls away instead of covering the text */
+@media (max-width: 19.99rem) {
+  .top { position: static; }
+  .top .in { padding: var(--space-2) 0; }
+  .brand { flex-basis: 100%; }
+  .wordmark { white-space: normal; }
+}

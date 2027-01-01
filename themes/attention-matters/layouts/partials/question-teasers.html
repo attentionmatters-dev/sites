@@ -15,7 +15,8 @@
   {{- end }}
   <li><details>
     <summary class="row"><span class="tx"><span class="tt">{{ $q.Title }}</span></span><span class="chev" aria-hidden="true">›</span></summary>
-    <p class="teaser">{{ strings.TrimSpace $teaser }} <a href="{{ $page.RelPermalink }}#{{ $q.ID }}" aria-label="{{ T "more" }}: {{ $q.Title }}">{{ T "more" }} <span aria-hidden="true">›</span></a></p>
+    <div class="teaser">{{ strings.TrimSpace $teaser }}
+      <a href="{{ $page.RelPermalink }}#{{ $q.ID }}" aria-label="{{ T "more" }}: {{ $q.Title }}">{{ T "more" }} <span aria-hidden="true">›</span></a></div>
   </details></li>
   {{- end }}
 </ul>

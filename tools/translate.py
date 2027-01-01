@@ -42,9 +42,12 @@ and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
   Translate only the values of these keys: title, seoTitle, seoDescription, description, question,
   lead, lab, why, storyLabel, story, about, experienceLabel, experience, outcome, label, text,
-  summary, alt, note, source, and under architecture.facts: type, runtime, tech, model, gdpr, cost.
+  summary, alt, note, source, short, titleAccent, outcomeAccent, questionAccent, and under
+  architecture.facts: type, runtime, tech, model, gdpr, cost.
   Keep every other value as it is (dates, projects, tags, layout, mark,
   project, url, name, icon, favicon, repo, stack, cta url, adr, norm).
+- titleAccent, outcomeAccent and questionAccent repeat words of title, outcome and
+  question: write exactly the words that your translation of that value uses there.
 - Keep Markdown structure, links and their targets, image paths, code blocks,
   inline code, commands, file names and Hugo shortcodes ({{< ... >}}) as they
   are; translate the visible text and the title attribute of shortcodes.

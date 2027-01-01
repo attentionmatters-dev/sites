@@ -1,0 +1,8 @@
+{{- /* One post or glossary entry as a list row. */ -}}
+{{ if eq .Section "journal" }}{{ partial "post-row.html" . }}{{ else -}}
+<li><a class="row" href="{{ .RelPermalink }}">
+  <span class="ico">{{ partial "icon.html" "glossary" }}</span>
+  <span class="tx"><span class="tt">{{ .Title }}</span><span class="mt">{{ .Parent.Title }}</span></span>
+  <span class="chev" aria-hidden="true">›</span>
+</a></li>
+{{- end }}

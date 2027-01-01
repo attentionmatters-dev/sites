@@ -20,7 +20,7 @@ nginx sends a path without a language prefix (`/`, `/fruehlux/`, old links) to `
 
 The workflow needs the repository secrets `OPENAI_API_KEY` and `BOT_PRIVATE_KEY` and the variable `BOT_CLIENT_ID`. The last two belong to the GitHub App `am-sites-bot`, installed on this repository only (contents and pull requests: write), which issues a token per run.
 
-A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`, `architecture` and `performance`. It has four tabs on one page, switched by CSS `:target` without a script: *Überblick* (repository, stack, story), *Leistung* (`#performance`), *Architektur* (`#architecture`) and *Journal* (all posts of the project). Without an anchor the overview shows.
+A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`, `architecture` and `performance`. It has four tabs on one page, switched by CSS `:target` without a script: *Überblick* (story, worked example, side card with stack and repository), *Leistung* (`#performance`), *Architektur* (`#architecture`) and *Journal* (all posts of the project). Without an anchor the overview shows.
 
 - **Leistung** shows the project's status and figures from `data/outcome.json` (see *Outcome figures*; the figures of a project are laid out in `partials/figures/<mark>.html`), each with its target and the norm behind it, and its hypotheses (`performance.hypotheses`: `state` as `confirmed`, `on_track` or `refuted`, `text`, optional `note`; until then a placeholder), plus an optional `performance.source` line and `performance.note` for a project without figures.
 - **Architektur** shows six fixed facts (`architecture.facts`: `type`, `runtime`, `tech`, `model`, `gdpr`, `cost`), a diagram (`partials/diagrams/<mark>.html`, labels in `i18n/`) and at most three decisions and three security points (`architecture.decisions`, `architecture.security`: `label`, optional `adr` and `url`). Only what the project's public repository already states goes here; no hosts, ports or configuration. A project without them shows `architecture.note`.
@@ -45,11 +45,27 @@ A failed run leaves the published text in place, and every change is a pull requ
 
 ## Navigation and look
 
-The pages follow the light or dark mode of the device. On phones they behave like an app: a bottom tab bar with the four areas Start, Projects, Journal and About (`/de/`, `/de/projekte/`, `/de/journal/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/journal/`, `/en/about/`), a back link and a large title on sub pages, swipeable project cards. Wider screens show the same areas in the header. The contact button is on every page. Each project keeps its colour on cards, journal rows and filters. All of it is plain CSS; no script.
+The pages follow the light or dark mode of the device. Five areas lead through them: Start, Applications, Glossary, Journal and About (`/de/`, `/de/projekte/`, `/de/glossar/`, `/de/journal/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/glossary/`, `/en/journal/`, `/en/about/`). There is one navigation in three forms (`css/header.css`): in the header on wide screens, a tab bar at the bottom on phones, a labelled menu in between and when enlarged text leaves too little room. A page below an area starts with a link back to it. Each project keeps its colour on cards, journal rows and filters. All of it is plain HTML and CSS; no script.
+
+The look is called "Magazin und Welle"; its rules and drawings live in the design system. Every page starts with a warm field closed by one band of four parallel strands in the project colours (`partials/wave.html`, from the design system). Below, a reading column stands beside one coloured card (`.cols`, `.card`), on phones the card follows the text. Lists are rows with lines. Playfair Display (bold italic) stresses a few words only: `titleAccent` on the home page and `outcomeAccent` on a project page name words of the title or outcome (`partials/accent.html`), and the headings of the side cards use it.
+
+The figure Indi stands once in the head of a page (`partials/indi.html`): friendly where visitors arrive (home, applications, journal), explaining on glossary pages and posts, skeptical on the questions page. Pages with a project mark or the portrait in that place, and the legal pages, go without.
+
+A glossary term links to the worked example of an application that carries its key (`example.id` in the application's front matter), the example links to the posts that use it, the card beside it back to the term, and every post links to its application (`partials/practice-card.html`). A term's side column also lists every post and entry that links to it, newest first.
+
+A glossary entry can carry more, all of it optional and written in the editorial process, never derived from the text:
+
+| Front matter | Shown as |
+| --- | --- |
+| `question`, `questionAccent` | Heading in the reader's words and the words of it in italics; the term moves to the line above |
+| `short` | Definition below the heading, with the term marked; take it out of the text, so that it stands on the page once |
+| `figure` | Pose of Indi beside the term, `themes/attention-matters/assets/images/indi/<figure>.webp`; `explaining` without it |
+
+Without them the term is the heading and the text stays whole; `tools/test_glossary_page.py` builds both forms.
 
 The home page follows the questions of its main visitor, someone with a role to fill: claim, leading question and lead (`question`, `lead`: am I right here?), profile card with contact (`card`: who is this?), the questions (are these my questions?), applications (what came out of it?) and journal (how does he work?). The questions and their answers live on one page, `content/<lang>/fragen.md` (`/de/fragen/`, `/en/questions/`), one `##` heading with a fixed anchor per question; the home page shows each question as a row that opens a teaser (the first sentences of the answer, taken from this page at build time, so an answer starts with its main point) and a link to the full answer. A `###` question deepens the one above it and appears on this page only. Links there use `relref`, so the build fails if a target is missing or not published yet.
 
-After every journal post, on the applications page and on the questions page, one invitation to get in touch follows the text (`partials/contact-invite.html`, wording in `i18n/`, address from the home page's `contact`). *Email* opens a draft in the visitor's mail program that names the page by title and canonical address; the visitor can change everything and sends it themselves. The site neither sends nor stores a message. `tools/check_sites.py` checks that the invitation stands there once and that the draft names the right page.
+After every journal post, in every tab of a project page, on the applications page and on the questions page, one invitation to get in touch follows the text (`partials/contact-invite.html`, wording in `i18n/`, address from the home page's `contact`). *Email* opens a draft in the visitor's mail program that names the page by title, passage or tab where there is one, and canonical address; the address also stands beside the button to copy; the visitor can change everything and sends it themselves. The site neither sends nor stores a message. `tools/check_sites.py` checks that the invitation stands there once and that the draft names the right page.
 
 The texts of the About page live in the home page's front matter: `about` and `seeking` (profile), `card` (short version for the profile card on the home page), professional experience (`experienceLabel`, `experience`) and "Why a lab?" (`storyLabel`, `why`, `lab`, `story`). The journal filter by project is a page per project, `/<lang>/journal/<project>/`; nginx redirects the old addresses `/<lang>/projects/<project>/` there (301).
 
@@ -71,7 +87,7 @@ A page can carry `seoTitle` and `seoDescription`, its title and text for search 
 
 | Path | Content |
 | --- | --- |
-| `themes/attention-matters/` | Shared theme: design tokens, fonts (Fira Sans, Fira Code, SIL Open Font License, self-hosted), brand marks, layouts. Source of truth for the design is `docs/brand/` in the brand repository. |
+| `themes/attention-matters/` | Shared theme: design tokens, fonts (Fira Sans, Fira Code, Playfair Display, SIL Open Font License, self-hosted), brand marks, layouts. Source of truth for the design is `docs/brand/` in the brand repository. |
 | `sites/<domain>/` | One Hugo project per domain: `hugo.toml` (title, mark, languages, projects, menus) and `content/de/`, `content/en/`. |
 | `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`, permanently to German for requests without one, such as search engines (ADR-0039 in fruehlux); strict Content-Security-Policy (scripts and connections only from the own domain). |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |

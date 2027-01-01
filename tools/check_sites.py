@@ -23,8 +23,9 @@ Checks every site in the given output directory (one folder per domain):
 - every page without ``noindex`` has a title and a description for search
   results that no other page of its language shares;
 - the invitation to get in touch stands exactly once after every journal post,
-  on the applications and on the questions page and nowhere else, and its mail
-  draft names the page by its canonical address, without query or fragment.
+  on the applications and on the questions page, once in every tab of an
+  application and nowhere else, and its mail draft names the page by its canonical
+  address, without query or fragment.
 
 Usage: ``python3 tools/check_sites.py <output-dir>``
 """
@@ -40,8 +41,10 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 INVITED = re.compile(
-    r"(de|en)/(journal/\d{4}-\d\d-\d\d-[^/]+|projekte|projects|fragen|questions)/index\.html"
+    r"(de|en)/(journal/\d{4}-\d\d-\d\d-[^/]+|projekte|projects|fragen|questions)"
+    r"/index\.html"
 )
+TABS = ("overview", "performance", "architecture", "journal")
 COUNTER = "/js/count.js"
 
 
@@ -172,7 +175,9 @@ def check_invitation(site: Path) -> list[str]:
         collector = Collector()
         collector.feed(page.read_text(encoding="utf-8"))
         drafts = [ref for _, ref in collector.refs if ref.startswith("mailto:") and "?" in ref]
-        expected = 1 if INVITED.fullmatch(rel) else 0
+        # An application shows one tab at a time, each with its own invitation.
+        expected = len(TABS) if set(TABS) <= collector.ids.keys() else 0
+        expected = 1 if INVITED.fullmatch(rel) else expected
         if len(drafts) != expected:
             problems.append(
                 f"{site.name}/{rel}: {len(drafts)} invitations with a mail draft, "

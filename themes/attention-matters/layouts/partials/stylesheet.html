@@ -1,0 +1,2 @@
+{{- /* A style sheet, with a mark of its content in the address: a browser never pairs a new page with an old sheet. */ -}}
+{{- with resources.Get . }}<link rel="stylesheet" href="{{ .RelPermalink }}?v={{ substr (sha256 .Content) 0 8 }}">{{ else }}{{ errorf "style sheet %q not found" . }}{{ end -}}

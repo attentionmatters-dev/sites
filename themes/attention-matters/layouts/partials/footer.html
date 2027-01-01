@@ -1,5 +1,11 @@
+{{- /* Left the way back to the list this page belongs to, right the legal pages. */ -}}
+{{- $back := site.Home }}{{ $label := T "home" -}}
+{{- if eq .Layout "project-page" }}{{ $back = site.GetPage "/projekte" }}{{ $label = T "allApplications" }}
+{{- else if and .IsPage (eq .Section "glossar") }}{{ $back = site.GetPage "/glossar" }}{{ $label = T "allTerms" }}
+{{- else if or (eq .Kind "term") (and .IsPage (eq .Section "journal")) }}{{ $back = site.GetPage "/journal" }}{{ $label = T "allPosts" }}{{ end -}}
 <footer>
+  <span>{{ if not .IsHome }}<a href="{{ $back.RelPermalink }}"><span aria-hidden="true">‹ </span>{{ $label }}</a>{{ end }}</span>
   {{- if .Params.machineTranslated }}<span class="muted">{{ T "machineTranslated" }}</span>{{ end }}
   {{ with site.Params.stance }}<span class="stance">{{ . }}</span>{{ end }}
-  <span>{{ with site.GetPage "/glossar" }}<a href="{{ .RelPermalink }}">{{ T "glossary" }}</a> · {{ end }}{{ range $i, $l := site.Params.legal }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</span>
+  <span class="legal">{{ range site.Params.legal }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</span>
 </footer>
