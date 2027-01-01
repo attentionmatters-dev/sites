@@ -430,11 +430,11 @@ text = "828c00949361"
 [journal."2026-12-11-wuffchat-probegespraeche"]
 date = "2026-12-11"
 projects = ["WuffChat"]
-sources = [ "dogbot#80",
-  "dogbot#83",
-  "fruehlux#86",
-  "fruehlux#96",
-  "fruehlux:docs/architecture/adr/0027-release-wuffchat-without-login.md",
+sources = [
+  "dogbot:tests/test_api.py",
+  "dogbot:tests/test_limits.py",
+  "dogbot:docs/adr/ADR-008-runtime-model-openai.md",
+  "fruehlux:apps/dogbot/ingress.yaml",
   "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
 ]
 state = "reviewed"
@@ -498,11 +498,11 @@ text = "847c32e0e3d4"
 date = "2026-12-12"
 projects = ["WuffChat"]
 sources = [
-  "dogbot#73",
-  "dogbot#83",
-  "dogbot#84",
   "dogbot#86",
-  "fruehlux#96",
+  "dogbot:docs/adr/ADR-005-test-set-as-quality-yardstick.md",
+  "dogbot:docs/hypotheses.md",
+  "dogbot:tests/test_limits.py",
+  "fruehlux:apps/dogbot/ingress.yaml",
   "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
 ]
 state = "reviewed"
@@ -910,7 +910,7 @@ text = "6fe9bb58480a"
 
 [glossary."rate-limiting"]
 sources = [
-  "dogbot:docs/deployment/requirements.md",
+  "dogbot:tests/test_limits.py",
 ]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
