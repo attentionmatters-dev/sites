@@ -1,15 +1,21 @@
 ---
 title: "OpenID Connect (OIDC)"
-description: "What is OIDC in CI pipelines? A method that lets a pipeline sign in with a cloud provider without a stored key."
+seoTitle: "What is OIDC in CI pipelines?"
+description: "With OIDC, a CI pipeline signs in to a cloud provider without a stored key. What the ID card says and what it does not permit."
 match: ["OIDC"]
-sourceHash: "fb16482c5f5e0f49"
+sourceHash: "f06463dded3d2e07"
 machineTranslated: true
 ---
 
-OpenID Connect, or OIDC for short, is an identity standard. In CI pipelines, it allows a workflow to sign in with a cloud provider without any permanent key being stored anywhere. For each run, the pipeline receives a short-lived, signed token, and the provider checks which repository it comes from and which branch.
+OpenID Connect, or OIDC for short, is a standard that lets one service confirm to another who is signing in. In a CI pipeline, that is, the automated process that checks and delivers software, a run that is set up for it can use it to identify itself to a cloud provider, without a permanent key being stored for it.
 
-It is like a visitor pass at the gate. Instead of handing out a master key, the gate calls the host, checks the invitation, and issues a pass that expires in the evening.
+It is like a day pass for a visit to another company. Your own employer issues it, the gate checks it and only opens the doors that were agreed. In the evening it is no longer valid.
 
-Because no permanent key is stored, none can be stolen either. The permissions are tied to a role with narrow conditions.
+Two things happen here that are easily confused:
 
-The trust anchor is the connection between GitHub and the provider, set up once.
+- **Who are you?** The ID card, a signed token, says for example: I am a run from this repository.
+- **What may you do?** The operator sets this beforehand at the cloud provider, usually through a role, and the provider enforces it. It checks the ID card and only then issues temporary access with exactly these permissions. The ID card itself contains no permissions in the cloud.
+
+That is why a short-lived ID card does not help much if the role behind it allows too much. Just as important is the condition that decides which run gets it at all, for example only one from a particular repository and branch. This requires a provider that supports OIDC. Otherwise another way is needed, ideally also with short-lived credentials and always with as few permissions as possible.
+
+The post [An ID instead of a key](/en/journal/2026-11-25-klarflux-anmelden-ohne-schluessel/) shows an example of both steps.

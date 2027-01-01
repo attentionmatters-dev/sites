@@ -1,31 +1,36 @@
 ---
 title: "A key no one copies any more"
-description: "How we automated the rebuild of the fruehlux cluster: a fixed SOPS key for the platform, sealed with AWS KMS, deployed by the pipeline."
+seoTitle: "Automating key management when rebuilding a server"
+description: "When a server is rebuilt, nobody should have to copy a key any more. How the pipeline does this with SOPS and AWS KMS, and where a person approves."
 date: 2026-12-18
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "gitops", "sops", "aws-kms", "secrets", "automatisierung", "postmortem"]
-sourceHash: "844a2c73a5584b22"
+tags: ["fruehlux", "gitops", "sops", "aws-kms", "secrets", "automatisierung", "post-mortem"]
+sourceHash: "538278069a2605e1"
 machineTranslated: true
 ---
 
 ## Context
 
-On 11 December, after a planned rebuild of the cluster, none of my sites was properly reachable for about half an hour. I noticed it because of a certificate warning in the browser. The cause was a single value that had to be copied across by hand.
+If a person has to transfer a key after every rebuild, it goes wrong at some point. For fruehlux, my cloud platform, that point came on 11 December: an outdated value slipped through, and after the rebuild none of my sites was properly reachable for about another half an hour.
 
-The application secrets are stored encrypted in the fruehlux repository, and {{< g "flux" >}}Flux{{< /g >}} decrypts them in the cluster with {{< g "sops" >}}SOPS{{< /g >}}. Until then, each new server generated its own key for this. After every rebuild, I therefore had to read it out over SSH, add it to GitHub and have everything re-encrypted. On my phone and under time pressure, an old value slipped through, Flux could not decrypt anything, and not a single app rolled out.
+The key opens the secrets of the applications, which are stored in Git, encrypted with {{< g "sops" >}}SOPS{{< /g >}}. Until now, every new server created its own, and afterwards everything had to be encrypted again. It was as if a hotel had to cut all its room keys again after every renovation and hand them out at reception by hand.
 
 ## Approach
 
-It was as if a hotel had to recut every room key after each renovation and hand them out manually at reception. First, we wrote a {{< g "post-mortem" >}}post-mortem{{< /g >}}, without looking for someone to blame. The direct cause was the old value. The real cause was that a person had to copy a value and nobody checked whether it matched the cluster.
+The first decision was a fixed key for the whole platform. A check makes sure that [all secrets in Git are encrypted for exactly this key](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_sops_recipients.py). It stays valid longer than one per server and therefore has to be better protected. So the question is where it is kept.
 
-After that, we weighed up the options. If the key stays per server, everything has to be re-encrypted after every rebuild. But if there is a fixed key for the platform, the question is where it can be kept safely. A GitHub secret is common for smaller platforms. But I would have had to enter it manually once, and access to it is not logged. So I opted for AWS KMS: the key lives sealed in the repository, only the pipeline’s apply role may unseal it, and every access is recorded in CloudTrail. The trust anchor is the {{< g "oidc" >}}OIDC{{< /g >}} connection between GitHub and AWS, which was already there.
+A secret in GitHub would have been the easy way. But I would have had to paste the key in by hand once, and there is no comparable log there of when it is used. So now the key itself is stored encrypted in Git, sealed with AWS KMS, a service for key management. Only the part of the pipeline that changes the platform may open it, and every unsealing is logged at AWS. What happens to the opened key afterwards, this log does not show.
 
-Along the way, we noticed the next bit of manual work. The AWS bootstrap needed a temporary access key for each run, and on my phone I mixed up values and entered them in the wrong place (to be fair, it took four attempts). Today that now runs via an OIDC role too and only starts after my approval.
+This pipeline installs the key itself after a rebuild. To do so, it signs in to AWS with a short-lived ID card via {{< g "oidc" >}}OIDC{{< /g >}}. That connection already existed.
+
+Not everything should run without me. The basic setup at AWS determines which permissions the pipeline has there. For this, too, I had to copy credentials by hand until now, with the same danger of getting it wrong. The copying normally goes away, but every run waits for my approval. Otherwise the pipeline could extend its own permissions.
 
 ## Result
 
-A rebuild is now one click on *Destroy* and one on *{{< g "terraform" >}}Terraform{{< /g >}}*. The pipeline deploys the key into the cluster via Tailscale and only turns green when Flux reports all components as ready. On the first run with the sealed key, it was red, because of a login component that no app used any more. The new check no longer let it through, so we removed it. The first complete rebuild this way still lies ahead.
+As of today, the sealed key is in Git, and the pipeline installs it. The first run with the sealed key failed all the same. The pipeline now only reports success when all building blocks of the platform are ready, and one login component that no application used any more never had been. This was already known, it had just never stopped a run before. We removed it.
 
-**What I take away from this:** Every value a person copies during a deployment is a mistake waiting to happen. Secrets management with a fixed key sealed with KMS, and a readiness check in the deployment, replace that manual work, and a secret zero stays only where trust already exists, such as with OIDC.
+A rebuild now needs two runs to be started and no copied value. The first complete one this way is still to come. A rebuild already depended on AWS before, and now key management joins as another building block.
+
+**What I take away from this:** In secrets management, it pays to separate two things that are easily confused: copying values, which a machine does better, and approving permissions, which stays with a person. This includes a readiness check that only turns green when the applications really are ready.

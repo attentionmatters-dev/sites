@@ -1,29 +1,34 @@
 ---
 title: "Ein Schlüssel, den niemand mehr kopiert"
-description: "Wie wir den Neuaufbau des fruehlux-Clusters automatisiert haben: ein fester SOPS-Schlüssel für die Plattform, versiegelt mit AWS KMS, eingespielt von der Pipeline."
+seoTitle: "Schlüsselverwaltung beim Server-Neuaufbau automatisieren"
+description: "Beim Neuaufbau eines Servers soll niemand mehr einen Schlüssel kopieren. Wie die Pipeline das mit SOPS und AWS KMS übernimmt und wo ein Mensch zustimmt."
 date: 2026-12-18
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "gitops", "sops", "aws-kms", "secrets", "automatisierung", "postmortem"]
+tags: ["fruehlux", "gitops", "sops", "aws-kms", "secrets", "automatisierung", "post-mortem"]
 ---
 
 ## Kontext
 
-Am 11. Dezember war nach einem geplanten Neuaufbau des Clusters rund eine halbe Stunde lang keine meiner Seiten richtig erreichbar. Bemerkt habe ich es an einer Zertifikatswarnung im Browser. Die Ursache war ein einziger Wert, der von Hand übertragen werden musste.
+Wenn nach jedem Neuaufbau ein Mensch einen Schlüssel übertragen muss, geht das irgendwann schief. Bei fruehlux, meiner Cloud-Plattform, war es am 11. Dezember so weit: Ein veralteter Wert ging durch, und nach dem Neuaufbau war noch rund eine halbe Stunde lang keine meiner Seiten richtig erreichbar.
 
-Die Secrets der Anwendungen liegen bei fruehlux verschlüsselt im Repository, und {{< g "flux" >}}Flux{{< /g >}} entschlüsselt sie im Cluster mit {{< g "sops" >}}SOPS{{< /g >}}. Bisher erzeugte jeder neue Server dafür einen eigenen Schlüssel. Nach jedem Neuaufbau musste ich ihn deshalb per SSH auslesen, in GitHub eintragen und alles neu verschlüsseln lassen. Am Handy und unter Zeitdruck ging dabei ein alter Wert durch, Flux konnte nichts entschlüsseln und rollte keine einzige App aus.
+Der Schlüssel öffnet die Geheimnisse der Anwendungen, die mit {{< g "sops" >}}SOPS{{< /g >}} verschlüsselt in Git liegen. Jeder neue Server erzeugte bisher seinen eigenen, und danach musste alles neu verschlüsselt werden. Das war, als müsste ein Hotel nach jeder Renovierung alle Zimmerschlüssel neu prägen und an der Rezeption von Hand verteilen.
 
 ## Vorgehen
 
-Das war, als müsste ein Hotel nach jeder Renovierung alle Zimmerschlüssel neu prägen und an der Rezeption von Hand verteilen. Zuerst haben wir ein {{< g "post-mortem" >}}Postmortem{{< /g >}} geschrieben, und zwar ohne Schuldfrage. Die direkte Ursache war der alte Wert. Die eigentliche Ursache war, dass ein Mensch einen Wert kopieren musste und niemand prüfte, ob er zum Cluster passt.
+Die erste Entscheidung war ein fester Schlüssel für die ganze Plattform. Eine Prüfung stellt sicher, dass [alle Geheimnisse in Git für genau diesen Schlüssel verschlüsselt sind](https://github.com/attentionmatters-dev/fruehlux/blob/main/tools/check_sops_recipients.py). Er gilt länger als einer pro Server und muss deshalb besser geschützt sein. Also stellt sich die Frage, wo er liegt.
 
-Danach haben wir die Optionen abgewogen. Bleibt der Schlüssel pro Server, muss nach jedem Neuaufbau neu verschlüsselt werden. Gibt es dagegen einen festen Schlüssel für die Plattform, stellt sich die Frage, wo er sicher liegt. Ein GitHub-Secret ist bei kleinen Plattformen üblich. Ich hätte ihn aber einmal von Hand einfügen müssen, und Zugriffe darauf werden nicht protokolliert. Deshalb habe ich mich für AWS KMS entschieden: Der Schlüssel liegt versiegelt im Repository, nur die Apply-Rolle der Pipeline darf ihn entsiegeln, und jeder Zugriff steht in CloudTrail. Der Vertrauensanker ist die {{< g "oidc" >}}OIDC{{< /g >}}-Verbindung zwischen GitHub und AWS, die es ohnehin schon gab.
+Ein Geheimnis in GitHub wäre der einfache Weg gewesen. Ich hätte den Schlüssel aber einmal von Hand einfügen müssen, und ein vergleichbares Protokoll darüber, wann er benutzt wird, gibt es dort nicht. Deshalb liegt er nun selbst verschlüsselt in Git, versiegelt mit AWS KMS, einem Dienst zur Schlüsselverwaltung. Nur der Teil der Pipeline, der die Plattform verändert, darf ihn öffnen, und jedes Entsiegeln wird bei AWS protokolliert. Was danach mit dem geöffneten Schlüssel geschieht, zeigt dieses Protokoll nicht.
 
-Unterwegs fiel uns die nächste Handarbeit auf. Der AWS-Bootstrap brauchte für jeden Lauf einen temporären Zugriffsschlüssel, und am Handy habe ich dabei Werte vertauscht und am falschen Ort eingetragen (zugegebenermaßen brauchte es vier Anläufe). Heute läuft auch er über eine OIDC-Rolle und startet erst nach meiner Freigabe.
+Diese Pipeline setzt den Schlüssel nach einem Neuaufbau selbst ein. Dafür meldet sie sich bei AWS mit einem kurzlebigen Ausweis über {{< g "oidc" >}}OIDC{{< /g >}} an. Diese Verbindung gab es schon.
+
+Nicht alles sollte ohne mich laufen. Die Grundeinrichtung bei AWS legt fest, welche Rechte die Pipeline dort hat. Auch dafür musste ich bisher Zugangsdaten von Hand kopieren, mit derselben Gefahr, sich zu vertun. Das Kopieren entfällt im Normalfall, aber jeder Lauf wartet auf meine Freigabe. Sonst könnte sich die Pipeline ihre Rechte selbst erweitern.
 
 ## Ergebnis
 
-Ein Neuaufbau ist jetzt ein Klick auf *Destroy* und einer auf *{{< g "terraform" >}}Terraform{{< /g >}}*. Die Pipeline spielt den Schlüssel über Tailscale in den Cluster ein und ist erst grün, wenn Flux alle Bausteine als bereit meldet. Beim ersten Lauf mit dem versiegelten Schlüssel war sie rot, und zwar wegen eines Login-Bausteins, den keine App mehr nutzte. Die neue Prüfung ließ ihn nicht mehr durchgehen, also haben wir ihn entfernt. Der erste komplette Neuaufbau auf diesem Weg steht noch aus.
+Seit heute liegt der versiegelte Schlüssel in Git, und die Pipeline setzt ihn ein. Der erste Lauf mit dem versiegelten Schlüssel schlug trotzdem fehl. Die Pipeline meldet nur noch Erfolg, wenn alle Bausteine der Plattform bereit sind, und ein Login-Baustein, den keine Anwendung mehr nutzte, war es nie gewesen. Bekannt war das schon, es hatte bisher nur keinen Lauf gestoppt. Wir haben ihn entfernt.
 
-**Was ich daraus mitnehme:** Jeder Wert, den ein Mensch bei einem Deployment kopiert, ist ein Fehler mit Ansage. Secrets Management mit einem festen, per KMS versiegelten Schlüssel und eine Readiness-Prüfung im Deployment ersetzen diese Handarbeit, und ein Secret Zero bleibt nur dort, wo ohnehin schon Vertrauen besteht, etwa bei OIDC.
+Ein Neuaufbau braucht jetzt zwei gestartete Läufe und keinen kopierten Wert. Der erste vollständige auf diesem Weg steht noch aus. Von AWS hing ein Neuaufbau schon vorher ab, jetzt kommt die Schlüsselverwaltung als weiterer Baustein dazu.
+
+**Was ich daraus mitnehme:** Beim Secrets Management lohnt es sich, zwei Dinge zu trennen, die leicht verwechselt werden: das Kopieren von Werten, das eine Maschine besser kann, und die Freigabe von Rechten, die bei einem Menschen bleibt. Dazu gehört eine Readiness-Prüfung, die erst grün wird, wenn die Anwendungen wirklich bereit sind.
