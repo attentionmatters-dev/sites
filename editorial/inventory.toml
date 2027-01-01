@@ -34,16 +34,15 @@ text = "1a03e1ebe669"
 date = "2026-11-25"
 projects = ["klarflux"]
 sources = [
-  "klarflux#53",
+  "klarflux:.github/workflows/google-access.yml",
   "klarflux#56",
-  "klarflux#57",
 ]
 state = "reviewed"
 question = "Wie greift eine Pipeline auf Google Cloud zu, ohne dass irgendwo ein Schlüssel liegt?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "7cc54282db50"
+text = "f1a2f288d65d"
 
 [journal."2026-11-27-klarflux-quote-429"]
 date = "2026-11-27"
@@ -454,9 +453,6 @@ text = "11e87f28c43d"
 date = "2026-12-12"
 projects = ["fruehlux"]
 sources = [
-  "fruehlux#102",
-  "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
-  "fruehlux:docs/architecture/adr/0028-platform-sops-key-installed-by-pipeline.md",
   "fruehlux:tools/check_sops_recipients.py",
 ]
 state = "reviewed"
@@ -464,7 +460,7 @@ question = "Was lerne ich aus einem Ausfall, statt nur den Fehler zu beheben?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "62b240e4ab4b"
+text = "088889e8c6dc"
 
 [journal."2026-12-12-wann-ist-eine-plattform-stabil"]
 date = "2026-12-12"
@@ -545,8 +541,6 @@ text = "d00608a5310c"
 date = "2026-12-18"
 projects = ["fruehlux"]
 sources = [
-  "fruehlux#102",
-  "fruehlux:docs/architecture/adr/0031-aws-bootstrap-through-oidc-with-owner-approval.md",
   "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
   "fruehlux:tools/check_sops_recipients.py",
 ]
@@ -555,7 +549,7 @@ question = "Wie automatisiere ich den Umgang mit Schlüsseln beim Neuaufbau?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "e97bd9a4abfa"
+text = "46ce7d378bcc"
 
 [journal."2026-12-19-klarflux-titel-triage"]
 date = "2026-12-19"
@@ -831,8 +825,7 @@ text = "3d06316ab1ed"
 
 [glossary."oidc"]
 sources = [
-  "fruehlux:docs/architecture/adr/0014-ci-credentials-and-apply-pipeline.md",
-  "fruehlux:docs/architecture/adr/0031-aws-bootstrap-through-oidc-with-owner-approval.md",
+  "klarflux:.github/workflows/google-access.yml",
 ]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
@@ -840,7 +833,7 @@ question = "Was ist OIDC in CI-Pipelines?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "1cd198122bcd"
+text = "03ca48a0c9c7"
 
 [glossary."post-mortem"]
 sources = [
@@ -942,7 +935,6 @@ text = "95d54e01648a"
 
 [glossary."sops"]
 sources = [
-  "fruehlux:docs/architecture/adr/0017-gitops-with-flux-and-sops.md",
   "fruehlux:tools/check_sops_recipients.py",
 ]
 state = "reviewed"

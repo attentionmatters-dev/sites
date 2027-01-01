@@ -19,7 +19,7 @@ Das ist, als zöge ein Empfänger immer wieder um, und jemand müsste dem Absend
 
 ## Vorgehen
 
-Behoben war der Fehler schnell, ein zweiter Lauf mit dem richtigen Wert genügte. Damit wäre aber nur dieser eine Ausfall erledigt gewesen. Im {{< g "post-mortem" >}}Post-Mortem{{< /g >}} ([hier nachzulesen](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/postmortems/2026-12-11-sops-key-mismatch.md)) haben wir deshalb gefragt, warum der Ablauf den Fehler zugelassen hat, und nicht, wer ihn gemacht hat.
+Behoben war der Fehler schnell, ein zweiter Lauf mit dem richtigen Wert genügte. Damit wäre aber nur dieser eine Ausfall erledigt gewesen. Im {{< g "post-mortem" >}}Post-Mortem{{< /g >}} haben wir deshalb gefragt, warum der Ablauf den Fehler zugelassen hat, und nicht, wer ihn gemacht hat.
 
 Zwei Antworten waren entscheidend: Ein Mensch musste einen Wert kopieren, und nichts prüfte, ob er zum laufenden Server passt. Daraus wurden drei Änderungen:
 

@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "google", "github-actions", "sicherheit", "workload-identity-federation"]
-sourceHash: "cd98726a303d5fd4"
+sourceHash: "3dad36c378915909"
 machineTranslated: true
 ---
 
@@ -21,7 +21,7 @@ The usual way would be a key for a service account, that is, a Google account fo
 
 Instead, we set up workload identity federation, a method I admittedly did not know before. Access takes three steps:
 
-1. **ID card:** GitHub issues every run a short-lived, signed ID card. It says which repository the run comes from, that is, which code store.
+1. **ID card:** A run that is set up for it receives a short-lived, signed ID card from GitHub. It says which repository the run comes from, that is, which code store.
 2. **Check:** Google checks the signature and a condition that I have set. Only runs from exactly this repository get in.
 3. **Access for a limited time:** Only then does the run receive access, which expires after a short time.
 
@@ -29,7 +29,7 @@ The ID card only says who is at the door. What they may do is a second decision.
 
 ## Result
 
-For access to Google, there is no permanent key in GitHub that someone could steal or that I have to renew. That is not entirely without risk. Anyone who can change the code in this repository can also use its ID card. So the protection shifts to who is allowed to change something there.
+For access to Google, there is no permanent key in GitHub that someone could steal or that I have to renew. That is not entirely without risk. Anyone who gets their own code into a workflow that may request the ID card and meets the condition at Google can also use it. So the protection shifts to who is allowed to change something there.
 
 Something else came to light during the setup. Our access check reported success although Google had rejected the request. It [now fails when the access fails](https://github.com/attentionmatters-dev/klarflux/pull/56).
 

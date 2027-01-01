@@ -7,7 +7,7 @@ draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "post-mortem", "sops"]
-sourceHash: "363726c2c0bc8421"
+sourceHash: "ab64623f0fb7e5ca"
 machineTranslated: true
 ---
 
@@ -21,7 +21,7 @@ It is as if a recipient kept moving house, and someone had to give the sender th
 
 ## Approach
 
-The error was quickly fixed, a second run with the right value was enough. But that would only have dealt with this one outage. So in the {{< g "post-mortem" >}}post-mortem{{< /g >}} ([available here](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/postmortems/2026-12-11-sops-key-mismatch.md)), we asked why the process had allowed the error, and not who had made it.
+The error was quickly fixed, a second run with the right value was enough. But that would only have dealt with this one outage. So in the {{< g "post-mortem" >}}post-mortem{{< /g >}}, we asked why the process had allowed the error, and not who had made it.
 
 Two answers were decisive: a person had to copy a value, and nothing checked whether it matched the running server. This led to three changes:
 
