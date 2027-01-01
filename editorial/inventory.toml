@@ -59,10 +59,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Was passiert, wenn der Cloud-Anbieter die Quote für ein KI-Modell nicht freischaltet?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "054793792dba"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "57845321a250"
 
 [journal."2026-11-30-klarflux-quellen"]
 date = "2026-11-30"
@@ -81,10 +81,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Woran liegt es, wenn eine KI Daten schlecht bewertet: am Modell oder an der Quelle?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "3bdd78739e72"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "5dd1a18c14a1"
 
 [journal."2026-12-02-neuausrichtung"]
 date = "2026-12-02"
@@ -458,10 +458,10 @@ sources = [
 ]
 state = "reviewed"
 question = "Wie behält man die Kosten einer KI-Anwendung im Griff?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "06615ce838b2"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "a15728c3308e"
 
 [journal."2026-12-12-neuaufbau-und-schluessel"]
 date = "2026-12-12"
@@ -973,11 +973,12 @@ sources = [
   "klarflux:docs/research/spikes/0001-first-full-text-source.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist ein Spike in der Softwareentwicklung?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "fbaa01de820b"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "6a21a9345224"
 
 [glossary."sycophancy"]
 sources = [

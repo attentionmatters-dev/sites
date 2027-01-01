@@ -1,6 +1,7 @@
 ---
 title: "Jede Quelle weiß etwas anderes über eine Stelle"
-description: "Wie Job-Alerts, ATS-Schnittstellen, schema.org-Daten und Remote-Jobboards klarflux unterschiedlich viel über eine Stelle verraten."
+seoTitle: "KI bewertet schlecht: Liegt es am Modell oder an den Daten?"
+description: "Bewertet eine KI Daten schlecht, lohnt zuerst der Blick auf die Quelle: Steht dort überhaupt, was das Modell beurteilen soll? Ein Vergleich aus klarflux."
 date: 2026-11-30
 draft: false
 textLang: "de"
@@ -10,16 +11,26 @@ tags: ["klarflux", "quellen", "daten", "jobsuche", "schema-org"]
 
 ## Kontext
 
-Ein Modell, das nur „Senior Consultant, Berlin“ sieht, kann nur raten. Innerhalb einer Woche sind in klarflux zu den LinkedIn-Alerts vier weitere Arten von Quellen dazugekommen. Überrascht hat mich dabei weniger der Aufwand pro Quelle als die Frage, wie unterschiedlich viel die Quellen über eine Stelle verraten. Es ist wie bei Zeugen eines Unfalls: Jeder hat etwas anderes gesehen, und am verlässlichsten berichtet, wer selbst beteiligt war.
+Wenn eine KI schlecht urteilt, gerät schnell das Modell in Verdacht. Davor lohnt eine einfachere Frage: Stand in den Daten überhaupt, was sie beurteilen sollte?
+
+Bei klarflux, einer Software für die Jobsuche, war die Antwort zunächst nein. Ein Sprachmodell soll dort einschätzen, ob eine Stelle zum Profil des Nutzers passt. Die erste Quelle waren E-Mail-Benachrichtigungen von LinkedIn, und die nennen nur Titel, Arbeitgeber und Ort. Aus „Senior Consultant, Berlin“ lässt sich aber nicht ablesen, was jemand dort den ganzen Tag tut. Das Modell hat also Titel beurteilt und nicht Stellen.
 
 ## Vorgehen
 
-Wir haben für jedes Format einen eigenen Leser gebaut. Die Job-Alerts von LinkedIn oder der Bundesagentur für Arbeit liefern nur Titel, Arbeitgeber, Ort und einen Link, und die Portale selbst liest klarflux nicht, weil ihre Nutzungsbedingungen das verbieten. Die Jobboards der Bewerbermanagement-Systeme (ATS) Ashby, Greenhouse und Lever haben offizielle, offene Schnittstellen mit der kompletten Anzeige. Viele Karriereseiten listen ihre Stellen in einer Sitemap mit strukturierten Daten nach schema.org, weil Googles Jobsuche genau die ausliest, sodass ein einziger Parser viele Arbeitgeber abdeckt. Remote-Jobboards wie Himalayas liefern ebenfalls Text und lassen sich nach Land abfragen.
+Wir haben deshalb nicht das Modell getauscht, sondern [die Quellen verglichen](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0023-first-full-text-source.md): Liefern sie den ganzen Text der Anzeige, und ist das automatische Lesen erlaubt?
 
-Dahinter steht eine Regel ([ADR-0019](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): Portale verteilen nur Hinweise auf Stellen, die eigentliche Stelle gehört dem Arbeitgeber. Bei Arbeitgebern, die klarflux direkt beobachtet, kommt der Text deshalb vom Original. Für Stellen aus Alerts fehlt dieser Schritt noch.
+Es ist wie bei Zeugen eines Unfalls. Der eine hat nur den Knall gehört, der andere stand daneben. Den ersten länger zu befragen bringt wenig.
+
+Benachrichtigungen per E-Mail enthalten nur die Eckdaten, und die Seiten von Portalen wie LinkedIn liest klarflux nicht automatisch, weil deren Nutzungsbedingungen das verbieten. Mehr wissen die Arbeitgeber selbst. Manche Karriereseiten bieten ein Verzeichnis ihrer offenen Stellen an, das für Programme gedacht ist, und dort steht der ganze Text, oft in einem einheitlichen, maschinenlesbaren Format (schema.org). Auch mehrere Systeme, mit denen Firmen ihre Bewerbungen verwalten, haben dafür offene Schnittstellen.
+
+Das passt zu einer Regel, die schon vorher feststand ([ADR-0019](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): Ein Portal gibt den Hinweis auf eine Stelle, maßgeblich ist das Original beim Arbeitgeber.
 
 ## Ergebnis
 
-Ein neuer Arbeitgeber ist seitdem nur eine Zeile im Sheet, weil es den Code pro Format gibt und nicht pro Arbeitgeber. Offen ist dagegen recht hartnäckig der Ort: Mal steht dort „Remote“, mal „Berlin (Vor Ort)“, mal nur ein Land oder gleich fünf Städte, und was davon Präsenz im Büro bedeutet, ist noch nicht gelöst.
+Ende November liest klarflux mehrere Arten von Quellen, die den ganzen Text mitbringen. Für jedes Format gibt es einen eigenen Leser, ein weiterer Arbeitgeber mit einem bekannten Format braucht deshalb meist keinen neuen Code.
 
-**Was ich daraus mitnehme:** Die Qualität einer KI-Bewertung hängt auch an der Datenquelle, nicht nur am Modell. Offizielle ATS-APIs und strukturierte Daten nach schema.org (JobPosting) sind verlässlicher als Scraping, und ein Adapter pro Format hält die Datenintegration klein.
+Zwei Lücken kennen wir bereits. Stellen aus Benachrichtigungen kommen weiter ohne Text. Und beim Ort schreiben die Quellen Unterschiedliches, mal „Remote“, mal nur ein Land, mal mehrere Städte.
+
+Um wie viel die Urteile durch den Text besser werden, haben wir damit noch nicht gemessen. Der Vergleich zeigt nur, welche Quelle dem Modell genug zu lesen gibt. Mit vollständigen Daten kann es immer noch falsch liegen, dann ist das Modell oder die Anweisung an der Reihe.
+
+**Was ich daraus mitnehme:** Vor dem Modellwechsel steht die Prüfung der Datenqualität, zuerst der Vollständigkeit: Enthält jeder Datensatz die Angaben, nach denen das Modell urteilen soll? Offizielle Schnittstellen und strukturierte Daten nach schema.org (JobPosting) liefern sie eher als ein kurzer Hinweis per E-Mail, und ein Adapter pro Format hält die Datenintegration überschaubar.

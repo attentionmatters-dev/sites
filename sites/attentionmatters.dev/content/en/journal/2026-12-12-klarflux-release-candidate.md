@@ -1,29 +1,34 @@
 ---
 title: "Almost done, and the next gap the very same day"
-description: "How klarflux 1.0.0-rc.1 got a budget cap for AI costs, and which bug only real-world use uncovered."
+seoTitle: "Limiting AI costs: a budget cap for LLM calls"
+description: "A budget cap limits the AI costs of an application. What it counts, what keeps running at the limit, and why it says nothing about the value of the spending."
 date: 2026-12-12
 draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "release", "budget", "llm", "jobsuche"]
-sourceHash: "05680c7c2b160d96"
+sourceHash: "23718463949d6290"
 machineTranslated: true
 ---
 
 ## Context
 
-Real-world use finds the bugs that a test set does not. On 12 December, klarflux got version `1.0.0-rc.1`, the first {{< g "release-candidate" >}}Release Candidate{{< /g >}}, in other words a state we consider finished enough to check in real use. Before that, klarflux still had to fulfil a promise from its principles: AI costs have a fixed upper limit. Until then, each step only had its own limit per run. The month was limited only by the provider’s limit; klarflux itself knew nothing about it.
+In an application with a language model every call costs money, and a limit per task says nothing yet about the total at the end of the month. Until December that was also the case at klarflux, software for the job search. Each step had its own limit per run, and the month as a whole was bounded only by the limit at the provider. klarflux itself did not know that limit.
+
+Before the first {{< g "release-candidate" >}}release candidate{{< /g >}} on 12 December, klarflux was therefore meant to know its limit itself and deal with it in an orderly way.
 
 ## Approach
 
-We built a fixed budget cap per month, like a household account that checks before every purchase what is still left for the month. Before each run, klarflux adds up the costs for the current month, and all AI steps share what is left. If the cap is reached, klarflux keeps collecting jobs and applies my decisions, but no longer calls a model. From 80 per cent onwards, the summary shows the usage.
+We built a [budget cap for the month](https://github.com/attentionmatters-dev/klarflux/blob/main/src/klarflux/budget.py). It works like a household ledger: before each run klarflux adds up the AI costs that the previous runs of the calendar month have recorded. All steps that call a model share the rest, and it is checked again before every batch, that is, every request covering several jobs. From 80 percent on, the summary of the run shows the consumption.
 
-On the morning of the same day, the daily run had lost more than half of the role fit answers. The cause was an output limit: the answers for a batch of 20 jobs were cut off, and a cut-off answer could no longer be read at all. Now each job has twice as much room, which costs nothing extra, because only written tokens are paid for. If an answer is still cut off, klarflux keeps all the complete entries, and the rest is reassessed in the next run.
+When the cap is reached, klarflux does not stop. It keeps collecting new jobs, takes over the user's decisions and continues the shortlist. Only the model is no longer asked, and the run counts as incomplete so that it is noticed.
 
-The second gap was older. Listings from email alerts come without text and therefore never get a “fits”. A new step is meant to look up the same job on the employer’s job board at Greenhouse, Ashby and Lever, via their official interfaces and entirely in code: the employer name is used to generate possible names of the job board, and the title has to match exactly once.
+The cap has limits. A batch that is already running can still exceed it. It also counts only regular operation and not the tests we use to evaluate the model. The limit at the provider therefore stays in place as the outer bound.
 
-## Outcome
+## Result
 
-klarflux now has a release candidate with a clear cost cap, and a lost batch is no longer counted as the result of the day. If the new step finds an alert listing on the employer’s site, it is to get a proper assessment with text, with its own cost limit. How often that succeeds, the next runs will have to show.
+With the cap, klarflux received version `1.0.0-rc.1`. On the very same day a gap showed up that no budget finds: in the daily run, more than half of the answers to the question whether a job fits the profile were lost. The model's answers were longer than allowed and were cut off, and klarflux could not read anything at all from an answer that was cut off. It had been paid for all the same.
 
-**What I take from this:** a monthly budget across all LLM calls in operation, with graceful degradation, is more reliable than limits per step. Outputs with a fixed token limit need parsing that can make partial use of cut-off answers, and it is often only real-world use that shows exactly such bugs.
+Now there is more room per job. If an answer is cut off anyway, klarflux keeps the complete entries and later asks again only for the rest.
+
+**What I take away from this:** A budget belongs over all LLM calls in operation, not just on the single step, and it has to be settled beforehand what keeps running without the model (graceful degradation). The budget does not show what the money achieved. That takes a second figure, such as the share of usable answers.
