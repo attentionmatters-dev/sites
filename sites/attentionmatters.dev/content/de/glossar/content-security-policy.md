@@ -11,4 +11,6 @@ Das ist wie eine Gästeliste am Eingang einer Veranstaltung. Wer nicht draufsteh
 
 Diese Website erlaubt zum Beispiel nur Inhalte von ihrer eigenen Adresse. Baut jemand versehentlich eine Schriftart oder ein Skript von einem fremden Server ein, lädt der Browser beides nicht. Auch Skripte, die jemand direkt in den Quelltext einschleust, führt der Browser bei dieser Regel nicht aus.
 
-Eine CSP ersetzt aber keine sorgfältig gebaute Seite. Sie verhindert nicht, dass fremder Code in eine Seite gerät, und eine zu großzügige Regel schützt kaum. Deshalb ist sie nur die zweite Schicht. Die erste: Texte von Besuchern oder aus einem Sprachmodell zeigt die Seite gar nicht erst als Code an, sondern als reinen Text. Wie beides zusammenspielt, zeigt der Beitrag [Wie findet man die Schwachstellen im eigenen System?](/de/journal/2026-12-20-bedrohungsmodelle/)
+Eine CSP ersetzt aber keine sorgfältig gebaute Seite. Sie verhindert nicht, dass fremder Code in eine Seite gerät, und eine zu großzügige Regel schützt kaum. Deshalb ist sie nur eine zusätzliche Schicht.
+
+Bei WuffChat, meinem öffentlichen Chatbot, sind es zwei: Die Chatseite zeigt die Texte der Besucher und die Antworten des Sprachmodells gar nicht erst als Code an, sondern als reinen Text. Dahinter liegt eine eigene CSP, falls das einmal nicht greift. Wie beides zusammenspielt, zeigt der Beitrag [Wie findet man die Schwachstellen im eigenen System?](/de/journal/2026-12-20-bedrohungsmodelle/)

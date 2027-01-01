@@ -259,13 +259,13 @@ text = "6de2ec0347a0"
 [journal."2026-12-09-klarflux-fremde-daten"]
 date = "2026-12-09"
 projects = ["klarflux"]
-sources = ["klarflux#260"]
+sources = ["klarflux:src/klarflux/batching.py"]
 state = "reviewed"
 question = "Wie schütze ich eine KI-Anwendung vor Anweisungen in fremden Texten?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "38cf70075d09"
+text = "8a94c5f645be"
 
 [journal."2026-12-09-klarflux-no-gos"]
 date = "2026-12-09"
@@ -586,9 +586,8 @@ date = "2026-12-20"
 publish_date = "2026-12-25T00:00:00+01:00"
 projects = ["Attention Matters"]
 sources = [
-  "fruehlux#127",
-  "fruehlux#129",
-  "fruehlux:docs/architecture/threat-model.md",
+  "fruehlux:SECURITY.md",
+  "dogbot:docs/adr/ADR-010-lean-chat-ui.md",
 ]
 state = "reviewed"
 question = "Wie finde ich Sicherheitsrisiken, bevor etwas passiert?"
@@ -721,7 +720,7 @@ question = "Was ist eine Content Security Policy?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "311d51bb4946"
+text = "eabaf9f8b035"
 
 [glossary."defense-in-depth"]
 sources = [
@@ -734,7 +733,7 @@ question = "Was ist Defense in Depth?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "28b628668ea4"
+text = "8e3636528e60"
 
 [glossary."evaluation"]
 sources = [
@@ -876,10 +875,7 @@ text = "2387db99d3dc"
 note = "The application page has no passage on recall, so the entry links the journal post."
 
 [glossary."prompt-injection"]
-sources = [
-  "klarflux#260",
-  "klarflux:src/klarflux/batching.py",
-]
+sources = ["klarflux:src/klarflux/batching.py"]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist Prompt Injection?"
@@ -1012,16 +1008,14 @@ result = "rewritten"
 text = "f037a7bf572b"
 
 [glossary."threat-modeling"]
-sources = [
-  "fruehlux:docs/architecture/threat-model.md",
-]
+sources = ["dogbot:tests/test_limits.py"]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist Threat Modeling?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "9f6e851e6686"
+text = "3af118c37add"
 
 [glossary."totmannschalter"]
 sources = [

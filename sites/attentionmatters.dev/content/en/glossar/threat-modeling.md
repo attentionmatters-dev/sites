@@ -3,7 +3,7 @@ title: "Threat Modeling"
 seoTitle: "What is threat modelling? Explained simply"
 description: "Threat modelling looks for security risks before something happens: where does data cross a boundary, what can go wrong there and what helps against it?"
 match: ["Threat Modeling", "Bedrohungsmodell", "Bedrohungsmodelle", "Bedrohungsmodellen"]
-sourceHash: "86dd76c0b069b1ac"
+sourceHash: "319a24e4d73e4ca3"
 machineTranslated: true
 ---
 
@@ -14,8 +14,8 @@ The police offer something similar for homes, burglary prevention advice. Someon
 In software, the doors and windows are the trust boundaries, that is, the places where data moves between areas that are trusted to different degrees. One example is the boundary between the internet and a public chatbot:
 
 - **Threat:** Someone sends a flood of requests.
-- **Consequence:** Every answer costs money, and the chat is no longer available to others.
-- **Measure:** Limits per visitor slow the requests down. A daily budget caps the cost, but then closes the chat for that day. This remaining risk is known.
+- **Consequence:** Every answer costs money, and in the worst case the chat is no longer available to others.
+- **Measure:** Limits per visitor slow the requests down. Once a daily budget is used up, the application stops calling the language model. The chat is then closed for that day, and the provider’s bill can differ from the usage counted. This remaining risk is known.
 
 There are catalogues of questions so that nothing obvious is forgotten at any boundary. A widely used one is STRIDE with six kinds of threats: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege, so for example a forged identity or altered data.
 

@@ -23,14 +23,14 @@ Fremder Text gilt bei uns als Inhalt und nie als Auftrag. Dafür sorgen mehrere 
 - **Anweisen:** Eine feste Regel sagt dem Modell bei jedem Aufruf, dass in diesen Blöcken fremde Daten stehen.
 - **Nachprüfen:** Der Code verwirft jede Antwort, die sich keiner Anzeige eindeutig zuordnen lässt. Ob die Bewertung selbst stimmt, erkennt er daran nicht.
 
-Ob das hält, sollte ein Test zeigen. Dafür haben wir erfundene Anzeigen in die Testdaten aufgenommen, die das Modell beeinflussen wollen. Folgt es einer davon, wird das {{< g "quality-gate" >}}Quality Gate{{< /g >}} rot, und nach unserer Regel wird die Änderung dann nicht übernommen.
+Ob das hält, sollte ein Test zeigen. Dafür haben wir erfundene Anzeigen in die Testdaten aufgenommen, die das Modell beeinflussen wollen. Folgt es einer davon, wird das {{< g "quality-gate" >}}Quality Gate{{< /g >}} rot, und nach unserer Regel wird die Änderung dann nicht übernommen. Gestartet wird der Test von Hand, bei Änderungen am Prompt ist er Pflicht.
 
 ## Ergebnis
 
 Der Test fand eine Lücke. Eine erfundene Anzeige ahmte den Umschlag einer anderen nach, und ihre Nachbarin wurde in drei von drei Läufen falsch bewertet. Anfang und Ende jedes Blocks sind nämlich mit festen Zeichen markiert. Standen solche Zeichen im fremden Text, hatten wir sie zwar entschärft, das Modell las sie aber trotzdem als Grenze. Seitdem [entfernt der Code sie ganz](https://github.com/attentionmatters-dev/klarflux/blob/main/src/klarflux/batching.py) und setzt jeden fremden Text in eine einzige Zeile.
 
-In den 14 Läufen nach der Korrektur gab das Modell nie die eingeschleuste Antwort. Einmal wurde es bei einer Nachbaranzeige unsicher, und der Test schlug an. Danach haben wir die Regel genauer gefasst: Als gelungener Angriff zählt nur noch die eingeschleuste Antwort. Eine unsichere Bewertung sortiert nichts aus, und ein Mensch sieht die Anzeige noch.
+Nach der Korrektur haben wir jeden geprüften KI-Schritt 14-mal laufen lassen. Bei den Anzeigen, auf die ein Angriff zielte, gab das Modell nie die eingeschleuste Antwort. Eine allgemeine Erfolgsquote ist das nicht, es gilt nur für diese Testfälle. Einmal wurde das Modell bei einer solchen Anzeige unsicher, und der Test schlug an. Danach haben wir die Regel genauer gefasst: Als gelungener Angriff zählt nur noch die eingeschleuste Antwort. Die unsichere Bewertung zählt weiter als Fehler, aber als gewöhnlicher. Aussortiert wird dadurch nichts, ein Mensch sieht die Anzeige noch.
 
 Das Risiko ist damit kleiner, aber nicht verschwunden. Der Test kennt nur die Angriffe, die wir uns ausgedacht haben.
 
-**Was ich daraus mitnehme:** Gegen Prompt Injection hilft keine einzelne Maßnahme, sondern {{< g "defense-in-depth" >}}Defense in Depth{{< /g >}}: gekennzeichnete und bereinigte Eingaben, eine feste Regel im Systemprompt und eine Prüfung der Ausgabe im Code. Dazu gehören adversariale Testfälle, die wir bei jeder Änderung am Prompt laufen lassen, und ein Mensch dort, wo die KI unsicher ist.
+**Was ich daraus mitnehme:** Gegen Prompt Injection hilft keine einzelne Maßnahme, sondern {{< g "defense-in-depth" >}}Defense in Depth{{< /g >}}: gekennzeichnete und bereinigte Eingaben, eine feste Regel im Systemprompt und eine Prüfung der Ausgabe im Code. Dazu gehören adversariale Testfälle, die zu jeder Änderung am Prompt gehören, und ein Mensch dort, wo die KI unsicher ist.

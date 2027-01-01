@@ -12,8 +12,8 @@ Die Polizei bietet für Wohnungen etwas Ähnliches an, die Einbruchschutzberatun
 Bei Software sind die Türen und Fenster die Vertrauensgrenzen, also Stellen, an denen Daten zwischen Bereichen wechseln, denen man unterschiedlich weit vertraut. Ein Beispiel ist die Grenze zwischen dem Internet und einem öffentlichen Chatbot:
 
 - **Bedrohung:** Jemand schickt massenhaft Anfragen.
-- **Folge:** Jede Antwort kostet Geld, und für andere ist der Chat nicht mehr erreichbar.
-- **Maßnahme:** Grenzen pro Besucher bremsen die Anfragen. Ein Tagesbudget deckelt die Kosten, schließt den Chat dann aber für diesen Tag. Dieses Restrisiko ist bekannt.
+- **Folge:** Jede Antwort kostet Geld, und im schlimmsten Fall ist der Chat für andere nicht mehr erreichbar.
+- **Maßnahme:** Grenzen pro Besucher bremsen die Anfragen. Ist ein Tagesbudget aufgebraucht, ruft die Anwendung das Sprachmodell nicht mehr auf. Der Chat ist dann für diesen Tag zu, und die Rechnung des Anbieters kann vom gezählten Verbrauch abweichen. Dieses Restrisiko ist bekannt.
 
 Damit man an keiner Grenze etwas Naheliegendes vergisst, gibt es Fragenkataloge. Verbreitet ist STRIDE mit sechs Arten von Bedrohungen: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service und Elevation of Privilege, also zum Beispiel eine gefälschte Identität oder veränderte Daten.
 
