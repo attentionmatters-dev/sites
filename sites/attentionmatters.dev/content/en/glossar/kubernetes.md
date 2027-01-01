@@ -3,13 +3,13 @@ title: "Kubernetes"
 seoTitle: "What is Kubernetes? A simple explanation"
 description: "Kubernetes runs applications in containers: you describe what should be running, and Kubernetes keeps it running. With an example and limits."
 match: ["Kubernetes"]
-sourceHash: "657a5f5791412938"
+sourceHash: "2dd44dadee033756"
 machineTranslated: true
 ---
 
 Kubernetes is a system that runs applications on one or more servers. For this, the applications are packed into containers, that is, packages with everything they need to run. You describe what should be running, and Kubernetes makes sure it stays that way.
 
-An example: two copies of a website should be running. For each of them, Kubernetes looks for a server with enough free computing power and memory and starts it there. If one crashes, Kubernetes restarts it without anyone stepping in.
+An example: two copies of a website should be running. Each runs in what is called a pod, and for each pod it is stated how much computing power and memory it needs and which conditions apply. Kubernetes uses this to choose a suitable server. If a copy crashes, Kubernetes restarts or replaces it, depending on the settings, without anyone stepping in.
 
 It is like the shift manager in a restaurant. The plan says two people should be serving in the evening. If someone drops out, the manager finds a replacement, and the plan stays the same.
 

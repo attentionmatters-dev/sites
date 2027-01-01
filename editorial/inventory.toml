@@ -218,31 +218,27 @@ text = "d105ffcb5872"
 date = "2026-12-09"
 projects = ["fruehlux"]
 sources = [
-  "fruehlux:.github/workflows/terraform.yml",
+  "fruehlux:tools/install_tools.sh",
 ]
 state = "reviewed"
 question = "Wie baue ich einen Kubernetes-Cluster auf, ohne ihn nach außen zu öffnen?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "fb262d46a573"
+text = "826ffb01d05c"
 
 [journal."2026-12-09-dogbot-laeuft"]
 date = "2026-12-09"
 projects = ["fruehlux", "WuffChat"]
 sources = [
-  "dogbot#64",
-  "dogbot#66",
-  "fruehlux#52",
-  "fruehlux:.github/workflows/update-images.yml",
-  "fruehlux:apps/dogbot/deployment.yaml",
+  "fruehlux:tools/update_image_tag.py",
 ]
 state = "reviewed"
 question = "Wie kommt eine Anwendung nachvollziehbar in den Betrieb?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "911b485f5630"
+text = "bd9b3c3eec67"
 
 [journal."2026-12-09-klarflux-fremde-daten"]
 date = "2026-12-09"
@@ -728,7 +724,7 @@ text = "2972ac0b8f37"
 
 [glossary."flux"]
 sources = [
-  "fruehlux:clusters/fruehlux/apps.yaml",
+  "fruehlux:tools/check_sops_recipients.py",
 ]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
@@ -736,12 +732,11 @@ question = "Was ist Flux?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "a5f2cae9e187"
+text = "a9712c33f1e5"
 
 [glossary."gitops"]
 sources = [
-  "fruehlux:clusters/fruehlux/apps.yaml",
-  "dogbot:docs/adr/ADR-007-hosting-on-fruehlux.md",
+  "fruehlux:tools/update_image_tag.py",
 ]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
@@ -749,7 +744,7 @@ question = "Was ist GitOps?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "c5f7d5728fb7"
+text = "38a6a207d5fa"
 
 [glossary."groundedness"]
 sources = [
@@ -779,7 +774,7 @@ note = "Links the decision directly: the klarflux page shows the shadow mode, no
 
 [glossary."kubernetes"]
 sources = [
-  "fruehlux:apps/dogbot/deployment.yaml",
+  "fruehlux:apps/kustomization.yaml",
 ]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
@@ -787,7 +782,7 @@ question = "Was ist Kubernetes?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "0f6c94aff035"
+text = "73c9d3ba9439"
 
 [glossary."llm-as-a-judge"]
 sources = [
@@ -964,7 +959,7 @@ note = "The application page has no passage on this, so the entry links the jour
 
 [glossary."terraform"]
 sources = [
-  "fruehlux:docs/architecture/adr/0003-terraform-remote-state-management.md",
+  "fruehlux:tools/install_tools.sh",
 ]
 state = "reviewed"
 note = "The application page has no passage on this, so the entry links the journal post."
@@ -972,7 +967,7 @@ question = "Was ist Terraform?"
 recipe = 2
 reviewed = "2027-01-01"
 result = "rewritten"
-text = "168c1feef38c"
+text = "889196389014"
 
 [glossary."testset"]
 sources = [
