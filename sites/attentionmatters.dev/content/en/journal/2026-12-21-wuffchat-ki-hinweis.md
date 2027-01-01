@@ -1,34 +1,35 @@
 ---
 title: "How can you tell that you are talking to an AI?"
-description: "How WuffChat implements and checks the transparency duty from Art. 50 of the EU AI Act: an AI notice in the chat, a test in the repository, and a black-box check in monitoring that looks every minute."
+seoTitle: "AI notice under the EU AI Act: test and monitoring"
+description: "The EU AI Act requires transparency for chatbots. How WuffChat tests its AI notice before delivery and checks it every minute in operation."
 date: 2026-12-21
 publishDate: 2026-12-23T00:00:00+01:00
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "eu-ai-act", "transparenz", "monitoring", "prometheus", "synthetic-monitoring"]
-sourceHash: "60f23c902d257c3d"
+sourceHash: "ce50348c304d47a3"
 machineTranslated: true
 ---
 
 ## Context
 
-Anyone talking to a chatbot should know that there is no human on the other side. That is what the transparency duty in Art. 50 of the EU AI Act requires. With WuffChat, this is especially important, because Balu tells the story from a dog’s point of view and because it is sometimes about an animal’s health.
+Anyone talking to a chatbot should know that no human is answering. Art. 50 of the EU AI Act is about this transparency, too, and that was the reason to safeguard the notice technically. At WuffChat, my chatbot for dog owners, this matters to me in particular, because the one answering there is Balu, a dog who tells things from his own point of view.
 
-But a notice that is added once can disappear again just as easily, for example through a new version of the site. It is like the sign above the emergency exit: it is not enough that it was hanging there when we moved in; someone has to check regularly whether it is still there.
+Building in the notice once is easy. But it can disappear again with the next change to the page without anyone noticing. It is like the sign at the emergency exit: someone has to check regularly whether it is still hanging there.
 
 ## Approach
 
-First, we built the notice itself. Under the chat header, before the first message, it now says: “Balu is an AI and not a human. His answers do not replace a visit to the vet.” I approved the wording.
+The notice stands above the conversation, before the first message. It is in German and says that Balu is an AI and not a human, and that his answers do not replace a visit to the vet. I approved the wording. It is checked in two places.
 
-Then we checked in two places whether the sign was still hanging there. A test in the repository checks before every release that the published page contains the German sentence for “Balu is an AI” before the chat area. In production, a Blackbox Exporter, which looks at the site from the outside like a visitor, regularly loads the real page and searches for the same sentence. If it is missing for more than 30 minutes, an alert goes to my phone. This is called Synthetic Monitoring: a programme plays the visitor and checks what they would see.
+Before delivery, a test checks that the page contains the sentence "Balu ist eine KI" ("Balu is an AI") and that it comes before the chat area. In operation, [a probe](https://github.com/attentionmatters-dev/fruehlux/blob/main/monitoring/blackbox/blackbox.yml) loads the real page from outside and looks for the same sentence. If it is missing for 30 minutes, I get an alert on my phone. This kind of monitoring is called synthetic monitoring: a program checks what a visitor would get.
 
-In the first draft, the round took place every 15 minutes. But Prometheus, which stores the results, treats a metric as gone after five minutes without a new measurement. It is as if the entry in the inspection log were only valid for five minutes, while the round only comes every fifteen. In between, the log looks empty, and because the rule deliberately treats an empty log as an alert, it could have triggered even though the sign was hanging there. That is why the probe now checks every minute.
+The first version of the probe had a flaw. It ran every 15 minutes, but Prometheus, which stores the results, regards a reading as stale after five minutes in the default setting used here. Between two rounds it therefore looked as if nobody had checked. And because missing data deliberately counts as a problem, the alert could have come although the sign was hanging. Since then the probe has run every minute.
 
 ## Result
 
-The notice is in the chat, and two checks keep it there: the test before release and the probe in production. Whether the notice is there is also part of WuffChat’s public metrics. The probe only loads the static page and does not start a conversation, so it does not count against visitors’ trial conversations either.
+The test is meant to prevent a change from removing the notice. The probe is meant to report it if the notice is missing on the real page anyway. It only loads the page and starts no conversation.
 
-The notice can mainly disappear through a change in the code, and the test usually catches that already. The probe is the second safety net for everything that happens between the repository and production.
+Both checks look for a sentence in the source of the page. Whether it is easy to read and whether visitors notice it, they cannot tell, a person has to look at that. And they certainly do not answer whether an application meets all obligations of the AI Act.
 
-**What I take away from this:** a regulatory duty only becomes reliable when it is checked as a test and as Synthetic Monitoring. And if an alert rule treats missing data as an error, the probe has to run more often than Prometheus considers a metric current.
+**What I take away from this:** A requirement such as transparency is more likely to stay fulfilled if it is checked automatically, before delivery as a test and in operation as synthetic monitoring. If an alert rule treats missing data as an error, the probe has to run more often than Prometheus, with its own setting, considers a reading current.

@@ -1,6 +1,7 @@
 ---
 title: "Ein Chat ohne Framework"
-description: "Warum die Chat-Oberfläche von WuffChat aus statischem HTML ohne Build-Schritt besteht, mit strenger Content Security Policy."
+seoTitle: "Chat-Oberfläche: Braucht es dafür ein Framework?"
+description: "Wie viel Technik braucht eine Chat-Oberfläche? Bei WuffChat reichte eine statische Seite ohne Framework und Build. Wann das passt und wann nicht mehr."
 date: 2026-12-10
 draft: false
 textLang: "de"
@@ -10,18 +11,22 @@ tags: ["wuffchat", "frontend", "adr", "sicherheit", "csp"]
 
 ## Kontext
 
-Eine Oberfläche, die nur Nachrichten hin und her schickt, braucht kein Framework, so wie ein Briefkasten keinen Gabelstapler braucht. Aus V2 gab es ein React-Frontend, das aber für die alte Zustandsmaschine gebaut war, mit npm, einem Build-Schritt und eigenen Abhängigkeiten, die man aktuell halten muss. V3 hat nur noch eine Schnittstelle: Nachricht schicken, Antwort bekommen.
+Wie viel Technik eine Oberfläche braucht, hängt davon ab, was sie können muss. Die von WuffChat, einem Chatbot für Hundehalter, muss wenig: eine Nachricht schicken, eine Antwort anzeigen und sagen, wenn etwas nicht geht.
+
+Aus der alten Version gab es schon eine Oberfläche mit React, einem Framework, also einem fertigen Baukasten für Oberflächen. Sie war aber für einen anderen Ablauf gebaut und brachte einen Build-Schritt und eigene Abhängigkeiten mit, die jemand aktuell halten muss. Ich stand also vor der Wahl, sie umzubauen oder klein neu anzufangen.
 
 ## Vorgehen
 
-Ich habe mich deshalb für eine neue, möglichst schlanke Oberfläche entschieden ([ADR-010](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): eine statische Seite aus HTML, CSS und einfachem JavaScript, ohne Framework, ohne npm und ohne Build-Schritt.
+Ich habe mich für den Neuanfang entschieden, so schlank wie möglich ([ADR-010](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)). Es ist wie beim Packen für eine Tageswanderung: Der große Rucksack ist nicht falsch, aber man trägt ihn den ganzen Weg, auch wenn nur die Brotdose drin ist.
 
-Die Seite liefert die Chat-API selbst aus, aus demselben Container. Damit gibt es keine zweite Auslieferung und keine Freigaben zwischen verschiedenen Domains. Im Browser liegt nur die Kennung des Gesprächs, der Verlauf bleibt auf dem Server. Antworten erscheinen als reiner Text, nie als HTML, und eine strenge {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} erlaubt nur Inhalte von der eigenen Adresse.
+Entschieden ist eine statische Seite aus HTML, CSS und einfachem JavaScript. Was im Repository liegt, geht unverändert an den Browser, es wird nichts übersetzt oder zusammengebaut. Ausgeliefert wird die Seite vom selben Programm, das auch die Nachrichten annimmt. Damit entfällt eine zweite Auslieferung, und Seite und Schnittstelle haben denselben Origin, also dasselbe Protokoll, denselben Host und denselben Port.
+
+Das macht auch eine Schutzregel einfach. Eine {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} sagt dem Browser, woher er Inhalte laden darf, und hier genügt der eigene Origin. Antworten des Modells erscheinen als reiner Text und nicht als HTML, und den Gesprächsverlauf verwaltet der Server, der Browser merkt sich nur eine Kennung.
 
 ## Ergebnis
 
-Herausgekommen ist eine Seite mit hellem und dunklem Modus, die für das Smartphone ausgelegt ist. Tests prüfen, dass das Skript nur mit der eigenen Schnittstelle spricht und keine Schlüssel in den ausgelieferten Dateien stehen. Es gibt keine Frontend-Toolchain, die gepflegt oder auf Sicherheitslücken geprüft werden muss.
+*Nachtrag vom 11. Dezember:* Die Entscheidung fiel am 10. Dezember, am Tag darauf war die Oberfläche fertig. Entstanden ist eine Seite mit hellem und dunklem Modus, die auch in der Breite eines Smartphones funktioniert. Automatische Tests prüfen unter anderem, dass das Skript nur die eigene Schnittstelle anspricht und dass die ausgelieferten Dateien keine Muster von Schlüsseln enthalten. Wie die Seite aussieht und sich bedienen lässt, prüfen wir von Hand im Browser.
 
-Der Preis steht im {{< g "adr" >}}ADR{{< /g >}}: Mit einfachem JavaScript bleibt die Oberfläche bei Nachrichtenliste, Eingabe und Hinweisen. Alles Aufwendigere bräuchte eine neue Entscheidung.
+Die Grenze steht in der Entscheidung gleich mit drin: Nachrichtenliste, Eingabe und Hinweise gehen so gut, für mehr braucht es eine neue Entscheidung. Ein Anlass wären zum Beispiel mehrere Ansichten, die denselben Stand zeigen müssen, denn dafür bringt ein Framework vieles mit, was wir sonst selbst bauen müssten.
 
-**Was ich daraus mitnehme:** Vanilla JavaScript ohne Build-Schritt senkt Angriffsfläche und Wartungsaufwand, solange die Oberfläche klein bleibt. Wenn API und Frontend aus demselben Origin kommen, entfallen CORS-Freigaben, und eine strenge Content Security Policy wird einfach.
+**Was ich daraus mitnehme:** Für eine Oberfläche mit einer Ansicht und einer Schnittstelle kann Vanilla JavaScript ohne Build-Schritt genügen, und es entfällt eine Frontend-Toolchain, die Pflege braucht. Kommen Seite und API vom selben Origin, sind keine CORS-Freigaben nötig. Den Punkt, an dem die schlanke Lösung nicht mehr reicht, schreibe ich am besten schon in die Entscheidung.

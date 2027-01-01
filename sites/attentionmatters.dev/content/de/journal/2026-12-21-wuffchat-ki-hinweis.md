@@ -1,6 +1,7 @@
 ---
 title: "Woran erkennt man, dass man mit einer KI spricht?"
-description: "Wie WuffChat die Transparenzpflicht aus Art. 50 EU AI Act umsetzt und prüft: ein KI-Hinweis im Chat, ein Test im Repository und eine Blackbox-Probe im Monitoring, die jede Minute nachschaut."
+seoTitle: "KI-Hinweis nach dem EU AI Act: Test und Monitoring"
+description: "Der EU AI Act verlangt Transparenz bei Chatbots. Wie WuffChat seinen KI-Hinweis vor der Auslieferung testet und im Betrieb jede Minute prüft."
 date: 2026-12-21
 publishDate: 2026-12-23T00:00:00+01:00
 draft: false
@@ -11,22 +12,22 @@ tags: ["wuffchat", "eu-ai-act", "transparenz", "monitoring", "prometheus", "synt
 
 ## Kontext
 
-Wer mit einem Chatbot spricht, soll wissen, dass auf der anderen Seite kein Mensch sitzt. So verlangt es die Transparenzpflicht in Art. 50 des EU AI Act. Bei WuffChat ist das besonders wichtig, weil Balu als Hund aus seiner eigenen Sicht erzählt und weil es dabei mitunter auch um die Gesundheit eines Tieres geht.
+Wer mit einem Chatbot spricht, soll wissen, dass dort kein Mensch antwortet. Um diese Transparenz geht es auch in Art. 50 des EU AI Act, und das war der Anlass, den Hinweis technisch abzusichern. Bei WuffChat, meinem Chatbot für Hundehalter, ist mir das besonders wichtig, weil dort Balu antwortet, ein Hund, der aus seiner eigenen Sicht erzählt.
 
-Ein Hinweis, der einmal eingebaut ist, kann allerdings genauso wieder verschwinden, etwa durch eine neue Version der Seite. Es ist wie mit dem Schild am Notausgang: Es reicht nicht, dass es beim Einzug hing, jemand muss regelmäßig nachsehen, ob es noch da ist.
+Den Hinweis einmal einzubauen ist leicht. Er kann aber mit der nächsten Änderung an der Seite wieder verschwinden, ohne dass es jemand merkt. Es ist wie mit dem Schild am Notausgang: Jemand muss regelmäßig nachsehen, ob es noch hängt.
 
 ## Vorgehen
 
-Zuerst haben wir den Hinweis selbst gebaut. Unter dem Kopf des Chats, noch vor der ersten Nachricht, steht jetzt: „Balu ist eine KI und kein Mensch. Seine Antworten ersetzen keinen Besuch beim Tierarzt.“ Den Wortlaut habe ich freigegeben.
+Der Hinweis steht über dem Gespräch, noch vor der ersten Nachricht: „Balu ist eine KI und kein Mensch. Seine Antworten ersetzen keinen Besuch beim Tierarzt.“ Den Wortlaut habe ich freigegeben. Nachgesehen wird an zwei Stellen.
 
-Danach haben wir an zwei Stellen nachgesehen, ob das Schild hängt. Ein Test im Repository prüft vor jedem Release, dass die ausgelieferte Seite den Satz „Balu ist eine KI“ vor dem Chatbereich enthält. Im Betrieb lädt ein Blackbox Exporter, der von außen auf die Seite schaut wie ein Besucher, regelmäßig die echte Seite und sucht denselben Satz. Fehlt er länger als 30 Minuten, kommt ein Alarm auf mein Handy. Das nennt man Synthetic Monitoring: Ein Programm spielt den Besucher und prüft, was er sehen würde.
+Vor der Auslieferung prüft ein Test, dass die Seite den Satz „Balu ist eine KI“ enthält und dass er vor dem Chatbereich kommt. Im Betrieb ruft [eine Probe](https://github.com/attentionmatters-dev/fruehlux/blob/main/monitoring/blackbox/blackbox.yml) die echte Seite von außen auf und sucht denselben Satz. Fehlt er 30 Minuten lang, bekomme ich einen Alarm auf das Handy. Diese Art der Überwachung heißt Synthetic Monitoring: Ein Programm schaut nach, was ein Besucher bekäme.
 
-Beim ersten Entwurf kam der Rundgang alle 15 Minuten. Prometheus, das die Ergebnisse speichert, behandelt einen Messwert aber nach fünf Minuten ohne neue Messung als verschwunden. Es ist, als gälte der Eintrag im Prüfbuch nur fünf Minuten, während der Rundgang nur alle fünfzehn kommt. Dazwischen sieht das Prüfbuch leer aus, und weil die Regel ein leeres Prüfbuch absichtlich als Alarm wertet, hätte sie auch dann melden können, wenn das Schild hing. Deshalb prüft die Probe jetzt jede Minute.
+Die erste Fassung der Probe hatte einen Fehler. Sie lief alle 15 Minuten, aber Prometheus, das die Ergebnisse speichert, betrachtet einen Messwert in der hier genutzten Standardeinstellung nach fünf Minuten als veraltet. Zwischen zwei Rundgängen sah es also so aus, als hätte niemand nachgesehen. Und weil fehlende Daten absichtlich als Problem gelten, hätte der Alarm kommen können, obwohl das Schild hing. Seitdem läuft die Probe jede Minute.
 
 ## Ergebnis
 
-Der Hinweis steht im Chat, und zwei Prüfungen halten ihn dort: der Test vor dem Release und die Probe im Betrieb. Ob der Hinweis da ist, gehört außerdem zu den öffentlichen Kennzahlen von WuffChat. Die Probe lädt nur die statische Seite und startet kein Gespräch, sie zählt also auch nicht gegen die Probegespräche der Besucher.
+Der Test soll verhindern, dass eine Änderung den Hinweis entfernt. Die Probe soll es melden, wenn er auf der echten Seite trotzdem fehlt. Sie lädt nur die Seite und beginnt kein Gespräch.
 
-Verschwinden kann der Hinweis vor allem durch eine Änderung im Code, und die fängt meist schon der Test ab. Die Probe ist das zweite Netz für alles, was zwischen Repository und Betrieb passiert.
+Beide Prüfungen suchen einen Satz im Quelltext der Seite. Ob er gut lesbar ist und ob Besucher ihn wahrnehmen, erkennen sie nicht, das muss ein Mensch ansehen. Und ob eine Anwendung alle Pflichten aus dem AI Act erfüllt, beantworten sie erst recht nicht.
 
-**Was ich daraus mitnehme:** Eine Pflicht aus der Regulierung wird erst dann verlässlich, wenn sie als Test und als Synthetic Monitoring geprüft wird. Und wenn eine Alarmregel fehlende Daten als Fehler wertet, muss die Probe öfter laufen, als Prometheus einen Messwert als aktuell betrachtet.
+**Was ich daraus mitnehme:** Eine Anforderung wie die Transparenz bleibt eher erfüllt, wenn sie automatisch geprüft wird, vor der Auslieferung als Test und im Betrieb als Synthetic Monitoring. Wertet eine Alarmregel fehlende Daten als Fehler, muss die Probe häufiger laufen, als Prometheus einen Messwert in der eigenen Einstellung für aktuell hält.

@@ -1,29 +1,34 @@
 ---
 title: "A chat without a framework"
-description: "Why the WuffChat chat interface consists of static HTML without a build step, with a strict Content Security Policy."
+seoTitle: "Chat UI: do you need a framework for it?"
+description: "How much technology does a chat UI need? For WuffChat a static page without framework or build was enough. When that fits and when it no longer does."
 date: 2026-12-10
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "frontend", "adr", "sicherheit", "csp"]
-sourceHash: "22b5c3324e440597"
+sourceHash: "971a5f8a5c2820c3"
 machineTranslated: true
 ---
 
 ## Context
 
-An interface that only sends messages back and forth does not need a framework, just as a letterbox does not need a forklift. V2 had a React frontend, but it was built for the old state machine, with npm, a build step and its own dependencies that need to be kept up to date. V3 only has one interface left: send a message, get a reply.
+How much technology a user interface needs depends on what it has to do. The one for WuffChat, a chatbot for dog owners, has little to do: send a message, show an answer and say when something does not work.
+
+There was already an interface from the old version, built with React, a framework, that is, a ready-made construction kit for interfaces. But it was made for a different flow, and it brought a build step and dependencies of its own that someone has to keep current. So I had the choice of rebuilding it or starting small again.
 
 ## Approach
 
-I therefore decided on a new interface that is as lean as possible ([ADR-010](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): a static page made up of HTML, CSS and simple JavaScript, without a framework, without npm and without a build step.
+I decided on the fresh start, as lean as possible ([ADR-010](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)). It is like packing for a day hike: the big backpack is not wrong, but you carry it all the way, even if only the lunch box is in it.
 
-The chat API serves the page itself, from the same container. That means there is no second deployment and no permissions to set up between different domains. In the browser, only the conversation ID is stored; the history stays on the server. Replies appear as plain text, never as HTML, and a strict {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} allows content only from the site's own address.
+The decision is for a static page of HTML, CSS and plain JavaScript. What is in the repository goes to the browser unchanged, nothing is compiled or bundled. The page is delivered by the same program that also receives the messages. That removes a second deployment, and page and interface have the same origin, that is, the same protocol, host and port.
+
+It also makes one protection rule simple. A {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} tells the browser where it may load content from, and here its own origin is enough. The model's answers appear as plain text and not as HTML, and the server manages the conversation history, while the browser remembers only an identifier.
 
 ## Result
 
-The result is a page with light and dark mode, designed for smartphones. Tests check that the script only talks to its own interface and that there are no keys in the delivered files. There is no frontend toolchain that needs to be maintained or checked for security vulnerabilities.
+*Update of 11 December:* The decision was made on 10 December, and the interface was finished the day after. The result is a page with light and dark mode that also works at the width of a smartphone. Automated tests check, among other things, that the script talks only to our own interface and that the delivered files contain no key patterns. How the page looks and handles is something we check by hand in the browser.
 
-The price is stated in the {{< g "adr" >}}ADR{{< /g >}}: with simple JavaScript, the interface stays limited to the message list, input and hints. Anything more complex would need a new decision.
+The decision states its limit right away: a message list, input and notices work well this way, anything more needs a new decision. One occasion would be several views that have to show the same state, because a framework brings much for that which we would otherwise have to build ourselves.
 
-**What I take away from this:** Vanilla JavaScript without a build step reduces the attack surface and maintenance overhead, as long as the interface stays small. If API and frontend come from the same origin, CORS permissions are unnecessary, and a strict Content Security Policy becomes easy.
+**What I take away from this:** For an interface with one view and one endpoint, vanilla JavaScript without a build step can be enough, and a frontend toolchain that needs care is no longer required. If page and API come from the same origin, no CORS permissions are needed. The point at which the lean solution is no longer enough is best written into the decision itself.
