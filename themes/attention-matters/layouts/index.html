@@ -1,7 +1,7 @@
 {{ define "main" }}
 <header class="field home-head">
   <div>
-    <div class="claim-row"><h1 class="ptitle claim"{{ with .Params.titleLang }} lang="{{ . }}"{{ end }}>{{ partial "accent.html" (dict "text" .Title "accent" .Params.titleAccent) }}</h1>{{ partial "indi.html" "friendly" }}</div>
+    <div class="claim-row"><h1 class="ptitle claim"{{ with .Params.titleLang }} lang="{{ . }}"{{ end }}>{{ partial "accent.html" (dict "text" .Title "accent" .Params.titleAccent) }}</h1>{{ partial "indi.html" "waving" }}</div>
     {{ with .Params.question }}<h2 class="ask"><mark>{{ . }}</mark></h2>{{ end }}
     {{ range .Params.lead }}<p>{{ . }}</p>{{ end }}
   </div>
