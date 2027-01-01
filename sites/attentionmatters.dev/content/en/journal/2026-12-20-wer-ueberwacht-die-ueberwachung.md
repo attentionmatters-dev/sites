@@ -8,7 +8,7 @@ draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "monitoring", "observability", "prometheus", "grafana", "alerting", "dead-mans-switch"]
-sourceHash: "489b832f0e503f67"
+sourceHash: "0e90f0cc207e95e6"
 machineTranslated: true
 ---
 
@@ -30,10 +30,10 @@ Our chain has three links:
 
 ## Result
 
-The chain has been in operation since 20 December. Beforehand, we tried it out on a test system, still without the external service: the first sign of life arrived about a minute after the start.
+The chain has been in operation since 20 December. Beforehand, we tried it out on a test system, still without the external service: the first sign of life arrived about a minute after the start. That shows that the signal is sent. It does not yet play through an outage up to the message to me.
 
-However, the sign of life only says that the monitoring is working. Whether the applications are well has to be checked by other rules, for example whether a website answers. Nor does it notice a rule that is set up wrongly.
+However, the sign of life only says that the path on which it is sent works, and not that every rule and every notification does. Whether the applications are well has to be checked by other rules, for example whether a website answers. Nor does it notice a rule that is set up wrongly.
 
-And the chain ends somewhere. If the external service fails at the same time as the monitoring, or if the message does not reach me, I learn nothing. This gap remains, because someone would have to watch a third system, too. And even the separate monitoring needs looking after.
+And the chain ends somewhere. If the external service fails at the same time as the monitoring, or if the route by which both notify me is disrupted, I learn nothing. This gap remains, because someone would have to watch a third system, too. And even the separate monitoring needs looking after.
 
-**What I take away from this:** Monitoring belongs on separate infrastructure, and it needs a dead man’s switch at an independent service. The heartbeat must come from the alerting chain itself and not just from the server it runs on. It proves that the monitoring is working, and not that the applications are healthy.
+**What I take away from this:** If you want to notice that a server has failed, you need monitoring on separate infrastructure and a dead man’s switch at an independent service. The heartbeat must come from the alerting chain itself and not just from the server it runs on. It only shows that this one path works, and not that the whole monitoring is working or that the applications are healthy.

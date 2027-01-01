@@ -28,10 +28,10 @@ Bei uns hat die Kette drei Glieder:
 
 ## Ergebnis
 
-Seit dem 20. Dezember ist die Kette in Betrieb. Vorab haben wir sie auf einem Testsystem ausprobiert, noch ohne den externen Dienst: Das erste Lebenszeichen kam etwa eine Minute nach dem Start an.
+Seit dem 20. Dezember ist die Kette in Betrieb. Vorab haben wir sie auf einem Testsystem ausprobiert, noch ohne den externen Dienst: Das erste Lebenszeichen kam etwa eine Minute nach dem Start an. Das zeigt, dass das Signal verschickt wird. Ein Ausfall bis zur Nachricht an mich ist damit noch nicht durchgespielt.
 
-Das Lebenszeichen sagt allerdings nur, dass die Überwachung arbeitet. Ob es den Anwendungen gut geht, müssen andere Regeln prüfen, zum Beispiel, ob eine Website antwortet. Auch eine falsch eingestellte Regel bemerkt es nicht.
+Das Lebenszeichen sagt allerdings nur, dass der Weg funktioniert, auf dem es verschickt wird, und nicht, dass jede Regel und jede Benachrichtigung arbeitet. Ob es den Anwendungen gut geht, müssen andere Regeln prüfen, zum Beispiel, ob eine Website antwortet. Auch eine falsch eingestellte Regel bemerkt es nicht.
 
-Und irgendwo endet die Kette. Fällt der externe Dienst zur selben Zeit aus wie die Überwachung oder kommt die Nachricht nicht bei mir an, erfahre ich nichts. Diese Lücke bleibt, denn auch ein drittes System müsste wieder jemand überwachen. Und schon die getrennte Überwachung will gewartet werden.
+Und irgendwo endet die Kette. Fällt der externe Dienst zur selben Zeit aus wie die Überwachung oder ist der Weg gestört, auf dem mich beide benachrichtigen, erfahre ich nichts. Diese Lücke bleibt, denn auch ein drittes System müsste wieder jemand überwachen. Und schon die getrennte Überwachung will gewartet werden.
 
-**Was ich daraus mitnehme:** Monitoring gehört auf getrennte Infrastruktur, und es braucht einen Dead Man’s Switch bei einem unabhängigen Dienst. Der Heartbeat muss aus der Alarmkette selbst kommen und nicht nur vom Server, auf dem sie läuft. Er belegt, dass die Überwachung arbeitet, und nicht, dass die Anwendungen gesund sind.
+**Was ich daraus mitnehme:** Wer den Ausfall eines Servers bemerken will, braucht ein Monitoring auf getrennter Infrastruktur und einen Dead Man’s Switch bei einem unabhängigen Dienst. Der Heartbeat muss aus der Alarmkette selbst kommen und nicht nur vom Server, auf dem sie läuft. Er belegt nur, dass dieser eine Weg funktioniert, und nicht, dass die ganze Überwachung arbeitet oder die Anwendungen gesund sind.

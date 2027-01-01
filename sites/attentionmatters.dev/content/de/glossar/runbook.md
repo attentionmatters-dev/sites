@@ -13,8 +13,8 @@ Ein guter Eintrag führt durch vier Schritte:
 
 - **Anzeichen:** Was sieht man? Zum Beispiel: Eine Website antwortet nicht.
 - **Prüfung:** Woran liegt es? Antworten die anderen Seiten noch, ist wahrscheinlich nur diese eine Anwendung betroffen.
-- **Maßnahme:** Was hilft? Wurde die Anwendung kurz vorher geändert, zum Beispiel diese Änderung zurücknehmen.
-- **Kontrolle:** Hat es geholfen? Die Seite antwortet wieder, und der Alarm hat sich von selbst aufgelöst. Wenn nicht, steht dort, wie es weitergeht oder wen man dazuholt.
+- **Maßnahme:** Was hilft? Wurde die Anwendung kurz vorher geändert, ist das ein Hinweis, aber noch kein Grund, die Änderung zurückzunehmen. Erst wenn die Prüfung ihn bestätigt und der Weg zurück geeignet ist, wird sie rückgängig gemacht.
+- **Kontrolle:** Hat es geholfen? Entscheidend ist, dass die Seite bei einem Aufruf wieder richtig antwortet, und nicht nur, dass der Alarm verschwunden ist. Wenn nicht, steht dort, wie es weitergeht oder wen man dazuholt.
 
 Ein Runbook kann mit jeder Änderung am System veralten. Ob es noch stimmt, zeigt am besten eine angekündigte Übung, bei der jemand kontrolliert einen Fehler auslöst und ihn nach dem Runbook behebt. Und es deckt nur ab, womit man gerechnet hat.
 

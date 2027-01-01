@@ -8,7 +8,7 @@ draft: false
 textLang: "de"
 projects: ["Attention Matters"]
 tags: ["kpi", "outcome", "dora", "lead-time", "verfuegbarkeit", "monitoring", "evaluation"]
-sourceHash: "571739049325e1c0"
+sourceHash: "46fa87ec5082457c"
 machineTranslated: true
 ---
 
@@ -24,17 +24,17 @@ A number only goes up front if it says something about what reaches the user and
 
 For fruehlux, my cloud platform, there are two:
 
-- **Availability:** the share of checks in the last 30 days in which the sites answered. Measuring only began on 20 December. The target is 99 per cent. If the value is below that, we need to find out what is disturbing operation.
-- **Time to live** (lead time for changes): how long it takes on average until a change that has been checked and accepted is delivered. For comparison, there are the levels from the DORA report, an annual study on the performance of software teams. If the number grows noticeably, delivery is the first place to look.
+- **Availability:** the share of successful checks per address in the last 30 days. Successful means that the address answers from the outside over HTTPS with a valid certificate. The target is 99 per cent. If the value is below that, we need to find out what is disturbing operation. Measuring only began on 20 December, so the window has hardly been filled yet.
+- **Time to live** (lead time for changes): how long it takes on average from the change on the application’s main branch until its delivery is approved. This approximates the metric of the same name in the DORA report, an annual study on the performance of software teams, and does not cover the whole way into operation. If the number grows noticeably, delivery is the first place to look.
 
-For WuffChat, it is the quality of the answers: the share of criteria met in a weekly {{< g "evaluation" >}}evaluation{{< /g >}}. The target is 85 per cent, and below that there is to be an alert. Then there are checks with a yes or no, for example that the chatbot gives no risky advice.
+For WuffChat, it is to be the quality of the answers: the share of criteria met in a weekly {{< g "evaluation" >}}evaluation{{< /g >}} with fixed test scenarios, not in real conversations. The target is 85 per cent, and below that there is to be an alert. On 21 December, both are planned and not built yet. Then there are checks with a yes or no, for example whether the chatbot gives risky advice in the tests. That is a test result, not a guarantee.
 
-[Everything else stays in the garage](https://github.com/attentionmatters-dev/fruehlux/pull/159), for example utilisation and error rates. These values are not unimportant, but they help with finding a cause and not with judging from the outside.
+[Everything else stays in the garage](https://github.com/attentionmatters-dev/fruehlux/pull/159), for example utilisation and error rates. These values help with finding a cause, not with judging from the outside.
 
 ## Result
 
-The project pages now have a *Performance* section where these numbers are to appear as soon as they have been measured. A first analysis for fruehlux showed an average of around 79 minutes until a change was delivered, calculated over 30 days. According to the DORA report 2024, that is the highest level for this one metric, for which less than a day is enough.
+The project pages now have a *Performance* section where these numbers are to appear as soon as they have been measured. A first analysis for fruehlux showed an average of around 79 minutes from the change until its delivery was approved, calculated over the preceding 30 days. For its strongest group, the DORA report 2024 gives less than one day. Our number is below that, but this is not a rating: the report forms its groups from four metrics and measures the whole way.
 
-You should not read too much into it. Here, one person works with AI on small applications, and that can only be compared with a software team to a limited extent. Also, the measurement only starts once a change has been accepted, and it ends when the delivery has been approved. The time before that and the last few minutes until the new version answers are missing. And the numbers are updated only once a day, which is enough for a trend.
+You should not read too much into it. Here, one person works with AI on small applications, and that can only be compared with a software team to a limited extent. Also, the time before a change is accepted and the last few minutes until the new version answers are missing.
 
 **What I take away from this:** A public metric needs a decision that depends on it, a reference period and a value to compare it with. Outcome KPIs such as availability, lead time for changes or answer quality belong up front, technical metrics belong in the monitoring. And next to a benchmark belongs a note on what the comparison is good for and what it is not.

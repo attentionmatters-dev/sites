@@ -9,9 +9,10 @@ Ein Post-Mortem ist die schriftliche Aufarbeitung eines Vorfalls, zum Beispiel e
 
 Die Luftfahrt arbeitet seit Langem so. Nach einem Zwischenfall fragt man nicht zuerst, wer schuld ist, sondern welche Anzeige, welche Checkliste oder welche Absprache versagt hat. Wer keine Schuldzuweisung fürchten muss, meldet Fehler eher, auch kleine.
 
-Drei Teile gehören zusammen:
+Vier Teile gehören zusammen:
 
 - **Zeitlicher Ablauf:** Was geschah wann, und wie wurde es bemerkt?
+- **Auswirkung:** Wer oder was war betroffen, und wie lange?
 - **Ursachen:** Was hat den Fehler ausgelöst, und warum hat der Prozess ihn nicht verhindert? Meist kommen mehrere Dinge zusammen.
 - **Maßnahmen:** Was wird geändert, damit es sich möglichst nicht wiederholt, und woran erkennt man, dass es wirkt? Zum Beispiel übernimmt die Pipeline einen Wert, den vorher jemand kopieren musste.
 
