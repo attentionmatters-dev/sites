@@ -1,34 +1,41 @@
 ---
 title: "How do you find the weak spots in your own system?"
-description: "How we created threat models for fruehlux, WuffChat and klarflux using STRIDE, with data flows and trust boundaries, and why open vulnerabilities do not belong in public repositories."
+seoTitle: "Find security risks before something happens"
+description: "Where does data flow, and where does it cross a boundary? How a threat model leads from this question to a risk and a measure, shown with an example."
 date: 2026-12-20
 publishDate: 2026-12-25T00:00:00+01:00
 draft: false
 textLang: "de"
 projects: ["Attention Matters"]
-tags: ["security", "threat-modeling", "stride", "owasp", "llm", "claude-code", "open-source"]
-sourceHash: "63bc60f7d5b00720"
+tags: ["security", "threat-modeling", "stride", "llm", "open-source"]
+sourceHash: "afd267c2ced0dc1a"
 machineTranslated: true
 ---
 
 ## Context
 
-There were security measures in all projects, but they were scattered around: a table here, an {{< g "adr" >}}ADR{{< /g >}} there, a rule in the pipeline somewhere else. So it was hard to tell whether anything was missing. On top of that, the repositories for fruehlux, WuffChat and klarflux are public, and anyone can read along.
+My three projects, the platform fruehlux, the chatbot WuffChat and the job search klarflux, already had security measures, but they were scattered: a table here, a decision there, a rule in the pipeline somewhere else. That made it hard to say whether anything was missing.
 
-The police offer home security advice for flats and houses. Someone walks around the building once, notes every door and window, and asks of each one: how could someone get in here, and what keeps them out? That is exactly what a {{< g "threat-modeling" >}}threat model{{< /g >}} is.
+The police offer burglary prevention advice for homes. Someone walks around the house once and asks at every door and every window: how would you get in here, and what keeps you from doing so? For software, such a tour is called {{< g "threat-modeling" >}}threat modelling{{< /g >}}, and what comes out of it is a threat model.
 
 ## Approach
 
-First we defined a shared standard for all projects. Each model starts with a data flow diagram: what data flows where, and where does it cross a trust boundary, for example from the internet into the cluster or from the pipeline to AWS? Those are the doors and windows. For each of them, we go through the six categories of STRIDE, a widely used Microsoft method: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service and Elevation of Privilege. Each threat is listed with its risk, and each measure we have built with evidence that it really exists.
+Instead of looking for weak spots, we first draw which data flows where. The interesting places are those where it crosses a trust boundary, that is, leaves an area we control or comes in from outside. Those are the doors and windows.
 
-fruehlux is the base model, with 16 data flows and more than 20 threats. WuffChat builds on that and adds only its own flows, as well as the OWASP Top 10 for LLM Applications, which describe typical attacks on language models such as {{< g "prompt-injection" >}}Prompt Injection{{< /g >}}. klarflux has moved its existing security page into the new format.
+At each of these boundaries we go through the same six questions. They come from STRIDE, a widely used method: Can someone pretend to be someone else? Change data? Deny something? Read something that is not meant for them? Bring the service down? Gain rights?
 
-We made a mistake during the work: in a public issue, details of an open vulnerability were briefly visible. It is as if we had pinned the note about the open cellar window to the front door. Since then, a fixed rule has applied in all repositories: open vulnerabilities are tracked privately only, and publicly it says “open risk, tracked privately”. To make sure the rule is not forgotten, we built it as a hook in Claude Code. It holds public texts with security terms until I have decided.
+An example from WuffChat:
+
+- **Data flow and boundary:** The language model’s answer travels from our server to the visitor’s browser. There it leaves the area we control.
+- **Threat and risk:** If the answer contains program code, the browser could run it. We rated the risk as low, but the spot is secured all the same.
+- **Measure:** The page shows answers [only as plain text](https://github.com/attentionmatters-dev/dogbot/blob/main/app/dogbot/static/app.js). In addition, a {{< g "content-security-policy" >}}content security policy{{< /g >}} allows the browser to load content only from our own address.
+
+Every measure that has been put in place comes with evidence, for example the place in the code. Some risks I accept deliberately, and that decision is written down there too.
 
 ## Result
 
-All three projects now have a threat model in the same format, and we track the open issues separately and privately.
+All three projects now have a threat model in the same format. Such a model is never complete, because it only contains what someone has thought of. That is why the template for every code change asks whether the threat model changes too, for example because of a new service.
 
-Because software changes all the time, checking the model belongs in every pull request that changes a trust boundary or introduces a new service or access path. The hook is a simple keyword search: it misses vulnerabilities described in other words, and sometimes stops harmless texts too.
+We made a mistake along the way: in a public issue, that is, a task entry anyone can read, details of an open vulnerability were briefly visible. It is as if the note about the open cellar window were pinned to the front door. Since then, all three projects follow the rule that [open vulnerabilities are tracked privately only](https://github.com/attentionmatters-dev/fruehlux/blob/main/SECURITY.md).
 
-**What I take away from this:** Threat modelling with STRIDE becomes manageable when you work along the trust boundaries of a data flow diagram and back up each measure with evidence. If you develop in public, you also need a fixed process for open vulnerabilities: track them privately, fix them first, then write about them, and keep a SECURITY.md that shows others how to report issues.
+**What I take away from this:** Threat modelling starts with a data flow diagram and the trust boundaries in it. With STRIDE, each boundary yields concrete threats, and each of them needs a decision, for example to mitigate or to accept it, along with evidence. If you develop in public, you also need a fixed path for open vulnerabilities: track them privately, fix them first, then write about them.

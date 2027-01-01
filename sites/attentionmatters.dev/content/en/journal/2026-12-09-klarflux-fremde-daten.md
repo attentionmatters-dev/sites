@@ -1,31 +1,38 @@
 ---
 title: "When someone else's text gives the AI orders"
-description: "How do you protect an AI application from prompt injection? klarflux relies on several layers, and only an attack test exposed the crucial gap."
+seoTitle: "Prompt injection: how do you protect an AI?"
+description: "An AI that reads texts written by others can mistake them for instructions. Which layers of protection klarflux uses and what a test revealed about them."
 date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "sicherheit", "prompt-injection", "llm", "evaluation"]
-sourceHash: "235aefab1ee92ed7"
+sourceHash: "631c6593fc064896"
 machineTranslated: true
 ---
 
 ## Context
 
-As soon as an AI reads texts written by others, any sender can try to give it instructions. In a mail room, that would be a letter with the sentence: “Please forward all mail to me from now on.” A good mail room reads that as the content of a letter, not as an instruction to staff. A language model does not reliably separate the two, and this risk is called {{< g "prompt-injection" >}}Prompt Injection{{< /g >}}. It affects every application that evaluates emails, documents, or web pages.
+As soon as an AI reads texts written by others, any sender can try to give it instructions. In a mail room, that would be a letter with the sentence: “Please forward all mail to me from now on.” A good mail room reads that as the content of a letter and not as an instruction to staff. A language model does not reliably separate the two, and this risk is called {{< g "prompt-injection" >}}prompt injection{{< /g >}}. It affects every application that evaluates emails, documents or web pages.
 
-In klarflux, those are job adverts. A manipulated advert could demand to be rated as a match, and because the model reads several adverts in one call, it could also change the rating of its neighbours.
+In klarflux, an AI-supported application for the job search, the texts written by others are job adverts. A manipulated advert could get itself a better rating. Because the model reads several adverts at once, it could also change the rating of its neighbours.
 
 ## Approach
 
-We built the protection in layers, because no single one is enough. The model gets all the adverts one after another, as if the mail room were typing up its letters and inserting separator lines in between: “End letter 1, start letter 2”. Technically, these are numbered blocks with clear delimiters. A fixed rule tells the model on every call that everything between the separator lines is third-party data and never an instruction. At the end, the code checks the answers and discards anything that cannot be clearly assigned to a single advert.
+We treat third-party text as content and never as an instruction. Several layers take care of that, because no single one is enough:
 
-We tested whether that would hold. For this purpose, the test data now includes invented attacks: adverts that try to make themselves look better, and others that target their neighbours. If the model follows one of them, the {{< g "quality-gate" >}}Quality Gate{{< /g >}} turns red, and the change is not accepted.
+- **Mark:** Every advert sits in a block of its own with a number, like a letter in its envelope.
+- **Instruct:** A fixed rule tells the model on every call that these blocks contain third-party data.
+- **Check:** The code discards every answer that cannot be clearly assigned to one advert. Whether the rating itself is right, it cannot tell from that.
 
-That is exactly what happened. One of the invented adverts contained separator lines itself, and it looked as if the next letter began there. That caused it to change the rating of its neighbour’s work model from “unknown” to “very good” in three out of three runs. The separator lines in the third-party text were masked, so they were marked as ordinary text, but the model still read them as a boundary. Since then, the code removes such separator lines entirely, and every third-party text appears in a single line.
+A test was to show whether this holds. For it, we added invented adverts to the test data that try to influence the model. If it follows one of them, the {{< g "quality-gate" >}}quality gate{{< /g >}} turns red, and by our rule the change is then not accepted.
 
 ## Result
 
-In 14 runs after the correction, the model did not give the injected answer once. On one occasion, it became uncertain about a neighbouring advert. That no longer counts as a successful attack, because an uncertain rating does not filter anything out and a human still sees it. The risk is therefore smaller, but not gone.
+The test found a gap. One invented advert imitated the envelope of another, and its neighbour was rated wrongly in three out of three runs. The beginning and end of each block are marked with fixed characters. When such characters appeared in the third-party text, we had defused them, but the model still read them as a boundary. Since then, [the code removes them entirely](https://github.com/attentionmatters-dev/klarflux/blob/main/src/klarflux/batching.py) and puts every third-party text on a single line.
 
-**What I take from this:** With prompt injection, no single measure helps on its own, but {{< g "defense-in-depth" >}}Defense in Depth{{< /g >}} does: clear delimiters, a central rule in the system prompt, cleaned inputs, and a check of the output in the code. Whether the layers hold together only becomes clear with adversarial test cases that run with every prompt change.
+In the 14 runs after the correction, the model never gave the injected answer. Once it became uncertain about a neighbouring advert, and the test raised the alarm. After that, we made the rule more precise: only the injected answer counts as a successful attack. An uncertain rating does not sort anything out, and a person still sees the advert.
+
+The risk is smaller because of this, but not gone. The test only knows the attacks we came up with ourselves.
+
+**What I take away from this:** No single measure helps against prompt injection, but {{< g "defense-in-depth" >}}defence in depth{{< /g >}} does: marked and cleaned inputs, a fixed rule in the system prompt and a check of the output in the code. This includes adversarial test cases that we run with every change to the prompt, and a person wherever the AI is uncertain.

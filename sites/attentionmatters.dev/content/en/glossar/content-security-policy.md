@@ -1,13 +1,16 @@
 ---
 title: "Content Security Policy"
-description: "What is a Content Security Policy? A rule in the browser that sets where a page may load scripts, images and styles from."
+seoTitle: "What is a content security policy (CSP)?"
+description: "A content security policy (CSP) tells the browser where a web page may load scripts, images and styles from. What it prevents and what it does not."
 match: ["Content Security Policy"]
-sourceHash: "998333286540a0f3"
+sourceHash: "9858322b8bc8837a"
 machineTranslated: true
 ---
 
-A Content Security Policy, or CSP for short, is a header sent by the server. It defines which sources the browser may allow scripts, styles, images and connections from. The browser blocks everything else, even if it is in the HTML.
+A content security policy, or CSP for short, is a rule that a website gives the browser as an HTTP header. It sets the addresses from which the page may load scripts, images, styles (CSS) and other content. Whatever the rule does not allow, the browser blocks, even if it is in the source code of the page.
 
 It is like a guest list at the entrance to an event. If you are not on it, you do not get in, no matter how convincing you look.
 
-A strict CSP allows only content from its own address and no scripts that are written directly in the HTML. That makes injected code largely ineffective and, as a side effect, stops a page from quietly loading third parties. It becomes straightforward when the page and the interface come from the same address.
+This website, for example, only allows content from its own address. If someone accidentally includes a font or a script from a third-party server, the browser loads neither. Under this rule, the browser does not run scripts that someone injects directly into the source code either.
+
+But a CSP is no substitute for a carefully built page. It does not stop foreign code from getting into a page, and a rule that is too generous hardly protects at all. That is why it is only the second layer. The first one: the page never displays texts from visitors or from a language model as code, but as plain text. How the two work together is shown in the post [How do you find the weak spots in your own system?](/en/journal/2026-12-20-bedrohungsmodelle/)

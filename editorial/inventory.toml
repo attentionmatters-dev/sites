@@ -264,10 +264,10 @@ projects = ["klarflux"]
 sources = ["klarflux#260"]
 state = "reviewed"
 question = "Wie schütze ich eine KI-Anwendung vor Anweisungen in fremden Texten?"
-recipe = 1
-reviewed = "2026-12-22"
+recipe = 2
+reviewed = "2027-01-01"
 result = "rewritten"
-text = "8ca3aa4c1cea"
+text = "38cf70075d09"
 
 [journal."2026-12-09-klarflux-no-gos"]
 date = "2026-12-09"
@@ -590,15 +590,14 @@ projects = ["Attention Matters"]
 sources = [
   "fruehlux#127",
   "fruehlux#129",
-  "dogbot#94",
-  "klarflux#336",
+  "fruehlux:docs/architecture/threat-model.md",
 ]
 state = "reviewed"
 question = "Wie finde ich Sicherheitsrisiken, bevor etwas passiert?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "fc3f37e150d7"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "0cb889bdeff2"
 
 [journal."2026-12-20-wer-ueberwacht-die-ueberwachung"]
 date = "2026-12-20"
@@ -716,26 +715,28 @@ text = "59d08dda92cf"
 [glossary."content-security-policy"]
 sources = [
   "sites:deploy/nginx.conf",
-  "dogbot:docs/architecture/threat-model.md",
+  "dogbot:docs/adr/ADR-010-lean-chat-ui.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist eine Content Security Policy?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "578034e56252"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "311d51bb4946"
 
 [glossary."defense-in-depth"]
 sources = [
-  "dogbot:docs/architecture/threat-model.md",
-  "dogbot:docs/deployment/requirements.md",
+  "dogbot:tests/test_limits.py",
+  "dogbot:tests/test_api.py",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist Defense in Depth?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "cffc00828007"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "28b628668ea4"
 
 [glossary."evaluation"]
 sources = [
@@ -878,15 +879,16 @@ note = "The application page has no passage on recall, so the entry links the jo
 
 [glossary."prompt-injection"]
 sources = [
-  "klarflux:docs/architecture/threat-model.md",
-  "dogbot:docs/architecture/threat-model.md",
+  "klarflux#260",
+  "klarflux:src/klarflux/batching.py",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist Prompt Injection?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "dea66bad8781"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "7e66c21036a9"
 
 [glossary."quality-gate"]
 sources = [
@@ -1014,14 +1016,14 @@ text = "f037a7bf572b"
 [glossary."threat-modeling"]
 sources = [
   "fruehlux:docs/architecture/threat-model.md",
-  "klarflux:docs/architecture/threat-model.md",
 ]
 state = "reviewed"
+note = "The application page has no passage on this, so the entry links the journal post."
 question = "Was ist Threat Modeling?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "9dec14fa64c1"
+recipe = 2
+reviewed = "2027-01-01"
+result = "rewritten"
+text = "9f6e851e6686"
 
 [glossary."totmannschalter"]
 sources = [
