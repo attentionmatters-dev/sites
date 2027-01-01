@@ -455,7 +455,6 @@ date = "2026-12-12"
 projects = ["fruehlux"]
 sources = [
   "fruehlux#102",
-  "fruehlux#109",
   "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
   "fruehlux:docs/architecture/adr/0028-platform-sops-key-installed-by-pipeline.md",
   "fruehlux:tools/check_sops_recipients.py",
@@ -547,8 +546,6 @@ date = "2026-12-18"
 projects = ["fruehlux"]
 sources = [
   "fruehlux#102",
-  "fruehlux#109",
-  "fruehlux#120",
   "fruehlux:docs/architecture/adr/0031-aws-bootstrap-through-oidc-with-owner-approval.md",
   "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
   "fruehlux:tools/check_sops_recipients.py",
