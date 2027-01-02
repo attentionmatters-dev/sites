@@ -2,11 +2,11 @@
   "fruehlux": {
     "availability_30d_percent": {
       "measured_since": "2026-12-20",
-      "overall": 99.79
+      "overall": 99.89
     },
     "critical_findings": 0,
     "deployment": {
-      "average_30d_minutes": 5
+      "average_30d_minutes": 4
     },
     "rebuild": {
       "date": "2026-12-30",
@@ -19,7 +19,7 @@
     "run_success_percent": 100,
     "status": "up"
   },
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "wuffchat": {
     "quality": {
       "percent": 90.1,
